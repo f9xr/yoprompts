@@ -4,7 +4,8 @@ title: Resources
 body-class: page
 description: >-
   Prompting fundamentals and free resources from YoPrompts: the five techniques
-  that fix most bad output, how to write your own prompts, and where to go next.
+  that fix most bad output, what AGENTS.md and DESIGN.md are each for, how to
+  write your own prompts, and where to go next.
 ---
 
 <script type="application/ld+json">
@@ -131,6 +132,101 @@ description: >-
           hollow.
         </p>
 
+        <h2 id="context-files">Context files: AGENTS.md and DESIGN.md</h2>
+
+        <p>
+          The five basics fix one conversation. A context file fixes every
+          conversation, because the agent reads it before you type anything.
+          Two files do most of the work, and they answer different questions.
+        </p>
+
+        <h3>AGENTS.md is for how the repository works</h3>
+
+        <p>
+          AGENTS.md holds the mechanics: how to install, how to run one test and
+          the whole suite, which command you run before committing, how a pull
+          request should be titled. It is a README written for a tool that will
+          execute it, kept at one predictable path in the repository so the
+          agent never has to be told where to look.
+        </p>
+
+        <p>
+          Every line should be a command the agent can run, not a preference it
+          has to interpret. &ldquo;Use pnpm build before committing&rdquo;
+          saves repeating that sentence in every session. See the
+          <a href="{{ '/agent-files/agents-md/' | relative_url }}">AGENTS.md
+          entry</a> for the canonical example, and
+          <a href="{{ '/agent-files/claude-md/' | relative_url }}">Anthropic's
+          CLAUDE.md</a> for a security-sensitive version of the same shape.
+        </p>
+
+        <h3>DESIGN.md is for how the product looks</h3>
+
+        <p>
+          DESIGN.md holds the visual contract: the tokens as data - hex values,
+          type scale, radii, spacing - plus prose about when each is allowed.
+          The split matters. Tokens alone leave the agent guessing at intent;
+          prose alone leaves it inventing hex codes.
+        </p>
+
+        <p>
+          Keep code conventions out of it. If a rule is about how to build, it
+          belongs in AGENTS.md; DESIGN.md is only about what the result looks
+          and feels like. The
+          <a href="{{ '/agent-files/design-md-spec/' | relative_url }}">DESIGN.md
+          format spec</a> describes the section order and how a consumer should
+          treat anything it does not recognise.
+        </p>
+
+        <h3>Which one to write first</h3>
+
+        <p>
+          Write AGENTS.md first. An agent that cannot install, test or build
+          cannot verify anything it changes, including a redesign. Once the
+          repository runs, a design file has something to be applied to and a
+          check that proves it worked.
+        </p>
+
+        <p>
+          Written in the other order, DESIGN.md tends to describe components
+          the repository does not have yet, and the agent quietly invents them.
+        </p>
+
+        <h3>How to keep both short</h3>
+
+        <ul>
+          <li>
+            One page is the target. A file that lists twenty commands nobody
+            runs teaches an agent to skim.
+          </li>
+          <li>
+            Write the rule, not the essay. Add the reason only where a
+            reasonable agent would otherwise do the opposite.
+          </li>
+          <li>
+            Delete anything a linter, formatter or CI check already enforces.
+            Restating it wastes the agent's attention.
+          </li>
+          <li>
+            Name where the file stops being authoritative. If a job is checked
+            somewhere else, say so, so a human still looks.
+          </li>
+          <li>
+            Stay narrow. A file that covers an entire stack becomes a worse
+            copy of the documentation - the
+            <a href="{{ '/agent-files/cursor-rules/' | relative_url }}">Cursor
+            rules collection</a> shows both the good narrow entries and the
+            bloated ones.
+          </li>
+        </ul>
+
+        <p>
+          More real-world examples, including files published by design systems
+          and framework teams, are in the
+          <a href="{{ '/agent-files/' | relative_url }}">agent files
+          collection</a>.
+        </p>
+
         <h2>Writing your own</h2>
 
         <p>
@@ -165,6 +261,7 @@ description: >-
             <span class="tag-mono">Output shape</span>
             <span class="tag-mono">Constraint order</span>
             <span class="tag-mono">Graceful failure</span>
+            <span class="tag-mono">Context files</span>
           </div>
         </div>
 
