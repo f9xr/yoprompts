@@ -1069,107 +1069,28 @@
   }
 
   /* ---------------------------------------------------------------------
-     GitHub star counts. One loader for the whole site so every card agrees,
-     requests are capped at three at a time, and a rate-limited reply stops
-     the queue instead of hammering a 403 wall.
+     GitHub star counts. The counts are build data: scripts/fetch_stars.py
+     writes _data/github_stars.json and the templates render every number, so
+     a page load makes no GitHub requests and no visitor can hit the
+     unauthenticated 60-per-hour wall. All that is left in the browser is
+     ranking the trending grid from the counts already in the markup.
      ------------------------------------------------------------------ */
 
   function initStars() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-stars][data-repo]'));
-    if (!nodes.length) { return; }
+    var grid = document.getElementById('trending-grid');
+    if (!grid) { return; }
 
-    var CACHE_KEY = 'yop_skill_stars_v1';
-    var MAX_AGE = 6 * 60 * 60 * 1000;
-    var LIMIT = 3;
-    var cache = {};
-    var now = Date.now();
-    var pending = [];
-    var busy = 0;
-    var stopped = false;
-    var status = document.querySelector('[data-trending-status]');
-
-    try { cache = JSON.parse(window.localStorage.getItem(CACHE_KEY) || '{}'); }
-    catch (error) { cache = {}; }
-
-    function format(count) {
-      if (count >= 1000) { return (count / 1000).toFixed(count >= 10000 ? 0 : 1) + 'k'; }
-      return String(count);
+    function count(card) {
+      var node = card.querySelector('[data-stars-count]');
+      var value = node ? parseInt(node.getAttribute('data-stars-count'), 10) : 0;
+      return isNaN(value) ? 0 : value;
     }
 
-    function paint(repo, stars) {
-      each(document.querySelectorAll('[data-stars][data-repo="' + repo + '"] [data-stars-value]'), function (node) {
-        node.textContent = format(stars);
-      });
-    }
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-skill-card]'));
+    if (!cards.length) { return; }
 
-    function sortTrending() {
-      var grid = document.getElementById('trending-grid');
-      if (!grid) { return; }
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-skill-card]'));
-      cards.sort(function (a, b) {
-        var aRepo = a.getAttribute('data-repo');
-        var bRepo = b.getAttribute('data-repo');
-        var aStars = aRepo && cache[aRepo] ? cache[aRepo].stars : 0;
-        var bStars = bRepo && cache[bRepo] ? cache[bRepo].stars : 0;
-        return bStars - aStars;
-      });
-      cards.forEach(function (card) { grid.appendChild(card); });
-    }
-
-    var repos = {};
-    nodes.forEach(function (node) { repos[node.getAttribute('data-repo')] = true; });
-    Object.keys(repos).forEach(function (repo) {
-      if (cache[repo]) { paint(repo, cache[repo].stars); }
-    });
-    sortTrending();
-
-    function next() {
-      if (stopped) { return; }
-      if (!pending.length) {
-        if (!busy && status) { status.textContent = 'Live from GitHub'; }
-        return;
-      }
-
-      var repo = pending.shift();
-      busy += 1;
-
-      fetch('https://api.github.com/repos/' + repo, { headers: { Accept: 'application/vnd.github+json' } })
-        .then(function (response) {
-          if (response.status === 403 || response.status === 429) {
-            stopped = true;
-            if (status) { status.textContent = 'GitHub rate limit reached'; }
-            return null;
-          }
-          return response.ok ? response.json() : null;
-        })
-        .then(function (data) {
-          if (data && typeof data.stargazers_count === 'number') {
-            cache[repo] = { stars: data.stargazers_count, ts: now };
-            paint(repo, data.stargazers_count);
-            try { window.localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (error) {}
-            sortTrending();
-          }
-        })
-        .catch(function () {})
-        .then(function () {
-          busy -= 1;
-          next();
-        });
-
-      if (busy < LIMIT) { next(); }
-    }
-
-    Object.keys(repos).forEach(function (repo) {
-      if (!cache[repo] || now - cache[repo].ts > MAX_AGE) { pending.push(repo); }
-    });
-
-    if (!pending.length) {
-      if (status) { status.textContent = 'Stars from cache'; }
-      return;
-    }
-
-    if (status) { status.textContent = 'Loading stars'; }
-    next();
+    cards.sort(function (a, b) { return count(b) - count(a); });
+    cards.forEach(function (card) { grid.appendChild(card); });
   }
 
   /* ---------------------------------------------------------------------

@@ -127,11 +127,12 @@ seo:
         <p class="eyebrow-mono">Ranked by GitHub stars</p>
         <h2 class="display-md section-head__title" id="trending-skills-title">Trending skills</h2>
         <p class="body-lg section-head__lede">
-          Star counts are read live from each skill's public GitHub repository
-          and sorted in the browser. No vanity install counts.
+          Star counts are pulled from each skill's public GitHub repository
+          when this site is built, then ranked here. No vanity install counts,
+          and no request to GitHub from your browser.
         </p>
       </div>
-      <span class="eyebrow-mono eyebrow-mono--muted" data-trending-status>Loading stars</span>
+      <span class="eyebrow-mono eyebrow-mono--muted" data-trending-status>Updated {{ site.data.github_stars.updated | date: "%b %-d, %Y" }}</span>
     </div>
     <div class="grid grid-3" id="trending-grid">
       {%- for skill in skills -%}

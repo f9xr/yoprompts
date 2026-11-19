@@ -1,0 +1,12 @@
+{%- comment -%}
+  Formatted star count for a repository, read from the build-time snapshot in
+  _data/github_stars.json. Nothing here touches the network: one scheduled or
+  CI run of scripts/fetch_stars.py feeds every card on the site.
+
+  Expects:
+    include.repo   "owner/name"
+
+  Formats exactly like the old browser loader: 987, 1.2k, 143k.
+{%- endcomment -%}
+{%- assign star_count = site.data.github_stars.stars[include.repo] -%}
+{%- if star_count == nil -%}--{%- elsif star_count >= 10000 -%}{{ star_count | divided_by: 1000 }}k{%- elsif star_count >= 1000 -%}{{ star_count | divided_by: 1000 }}.{{ star_count | modulo: 1000 | divided_by: 100 }}k{%- else -%}{{ star_count }}{%- endif -%}

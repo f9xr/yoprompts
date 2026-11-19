@@ -102,9 +102,10 @@ layout: default
         {%- if page.version -%}<span class="meta-mono meta-inline">{% include icon.html name='tag' class='icon--xs' %}v{{ page.version }}</span>{%- endif -%}
         {%- if page.license -%}<span class="meta-mono meta-inline">{% include icon.html name='scale' class='icon--xs' %}{{ page.license }}</span>{%- endif -%}
         {%- if repo != "" -%}
-        <span class="meta-mono skill-stars" data-stars data-repo="{{ repo }}" title="GitHub stars">
+        {%- assign star_count = site.data.github_stars.stars[repo] | default: 0 -%}
+        <span class="meta-mono skill-stars" data-stars data-repo="{{ repo }}" data-stars-count="{{ star_count }}" title="GitHub stars">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-          <span data-stars-value>--</span> stars
+          <span data-stars-value>{% include star-count.html repo=repo %}</span> stars
         </span>
         {%- endif -%}
       </div>
@@ -326,9 +327,9 @@ layout: default
           <a class="body-sm skill-repo-link" href="https://github.com/{{ repo }}" target="_blank" rel="noopener noreferrer">{{ repo }}</a>
           <div class="skill-repo-stats" data-repo="{{ repo }}">
             <span class="meta-mono">Stars</span>
-            <span class="meta-mono skill-stars" data-stars data-repo="{{ repo }}">
+            <span class="meta-mono skill-stars" data-stars data-repo="{{ repo }}" data-stars-count="{{ star_count }}">
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-              <span data-stars-value>--</span>
+              <span data-stars-value>{% include star-count.html repo=repo %}</span>
             </span>
           </div>
         </div>

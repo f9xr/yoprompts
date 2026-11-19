@@ -11,6 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Star counts are build data, not browser requests. The tokened API call
+      # keeps every count current without the anonymous 60-per-hour limit.
+      - name: Refresh GitHub stars
+        run: python3 scripts/fetch_stars.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
