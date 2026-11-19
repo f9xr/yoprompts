@@ -5,10 +5,12 @@
    exactly; do not introduce values that are not defined there.
 
    Rules of the system:
-     - {canvas} is the only page surface. There is no light mode.
-     - Weight 400 for all display type. The brand never bolds.
-     - {rounded.pill} on every interactive element.
-     - No shadows. Hairline borders carry all elevation.
+     - {canvas} #fafafa is the page; {canvas-elevated} #ffffff is every card.
+     - Ink #171717 carries headings, body, primary CTAs and borders.
+     - Display type is weight 600 with tight negative tracking.
+     - Marketing buttons are pills; nav and app controls are 6px squares.
+     - Colour lives in the hero mesh gradient and small illustration accents.
+     - Depth is a 1px hairline plus, at most, a whisper shadow.
 
    File map
      01  Tokens
@@ -44,65 +46,82 @@
 /* 01  Tokens ============================================================= */
 
 :root {
-  /* Native controls, scrollbars and form widgets follow the dark canvas. */
-  color-scheme: dark;
+  /* Native controls, scrollbars and form widgets follow the light canvas. */
+  color-scheme: light;
 
-  /* Brand & accent.
-     Three-colour palette: deep forest canvas, cream ink, one signal green.
-     The four illustrative accents below are tints and shades of those three
-     rather than independent hues, so artwork stays inside the palette. */
-  --primary: #ffeddd;
-  --on-primary: #142721;
-  --accent-sunset: #30e373;
-  --accent-sunset-soft: #8bf3b1;
-  --accent-dusk: #2fb96b;
-  --accent-twilight: #b8f5cd;
-  --accent-breeze: #b7d9c6;
-  --accent-midnight: #0f211b;
-
-  /* The one exception to the three-colour rule. Risk and failure states need
-     a hue that cannot be read as the green accent, and cream cannot carry
-     "this is wrong" on its own. Everything else stays inside the palette. */
-  --signal-risk: #ff9d7a;
+  /* Ink & canvas. The system is a black-and-white duet: ink carries
+     headings, body, primary CTA fills and borders on a near-white sheet. */
+  --ink: #171717;
+  --ink-hover: #000000;
+  --body: #4d4d4d;
+  --body-mid: #8f8f8f;
+  --faint: #a1a1a1;
 
   /* Surface */
-  --canvas: #142721;
-  --canvas-soft: #1b3329;
-  --canvas-card: #193027;
-  --canvas-mid: #2c4b3c;
-  --hairline: #263f33;
-  --hairline-strong: rgba(255, 237, 221, 0.25);
+  --canvas: #fafafa;
+  --canvas-soft: #f2f2f2;
+  --canvas-card: #ffffff;
+  --canvas-mid: #ebebeb;
+  --hairline: #ebebeb;
+  --hairline-strong: #d4d4d4;
 
-  /* Text */
-  --ink: #ffeddd;
-  --ink-hover: #fff6ec;
-  --body: #d6c8ba;
-  --body-mid: #93a99c;
+  /* Primary CTA fill. */
+  --primary: #171717;
+  --on-primary: #ffffff;
 
-  /* Type families.
-     universalSans is proprietary; DESIGN.md names Inter as the closest
-     open-source substitute, Geist Mono its documented mono companion
-     (JetBrains Mono is the alternate used here, as Geist Mono is not
-     available on Google Fonts). */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    monospace;
+  /* Link plus the chromatic family. These are mesh-gradient stops and small
+     illustration accents only, never chrome. */
+  --link: #0070f3;
+  --link-deep: #0761d1;
+  --link-soft: #d3e5ff;
+  --violet: #7928ca;
+  --cyan: #50e3c2;
+  --pink: #ff0080;
+  --magenta: #eb367f;
+  --amber: #f9cb28;
+
+  /* Legacy accent aliases. Components written for the retired forest palette
+     keep their class names; the values now resolve into the Geist set. */
+  --accent-sunset: var(--link);
+  --accent-sunset-soft: var(--cyan);
+  --accent-dusk: var(--violet);
+  --accent-twilight: var(--link);
+  --accent-breeze: var(--body);
+  --accent-midnight: var(--canvas-soft);
+
+  --signal-risk: #ee0000;
+  --selection: var(--link-soft);
+
+  /* Type families. Geist is the system face; Inter is its documented
+     substitute and JetBrains Mono the fallback for Geist Mono. */
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
 
   /* Spacing: base unit 4px */
-  --spacing-xxs: 2px;
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 12px;
-  --spacing-lg: 16px;
-  --spacing-xl: 24px;
-  --spacing-2xl: 32px;
-  --spacing-3xl: 48px;
-  --spacing-4xl: 64px;
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 40px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+  --spacing-section: 128px;
 
-  /* Shapes */
-  --rounded-sm: 8px;
-  --rounded-pill: 9999px;
+  /* Shapes: 6px for functional chrome, 12-16px for content cards, pills for
+     marketing CTAs and category tabs. */
+  --rounded-xs: 6px;
+  --rounded-sm: 12px;
+  --rounded-md: 16px;
+  --rounded-pill: 100px;
+  --rounded-full: 9999px;
+
+  /* Depth: hairline first, whisper shadow at most. */
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 2px rgba(0, 0, 0, 0.03), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
 
   /* Layout */
   --container: 1200px;
@@ -230,14 +249,14 @@ hr {
 }
 
 ::selection {
-  background: var(--accent-dusk);
-  color: var(--primary);
+  background: var(--selection);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
-  border-radius: var(--rounded-xs, 2px);
+  border-radius: var(--rounded-xs);
 }
 
 :target {
@@ -247,60 +266,60 @@ hr {
 
 /* 03  Typography ======================================================== */
 
-/* Display ladder: weight 400 throughout, with the aggressive negative
-   tracking that gives the brand its gathered precision. */
+/* Display ladder: weight 600 with the tight negative tracking the system is
+   built around — the larger the heading, the tighter the tracking. */
 .display-xl {
-  font: 400 96px / 96px var(--font-sans);
+  font: 600 48px / 52px var(--font-sans);
   letter-spacing: -2.4px;
 }
 
 .display-lg {
-  font: 400 72px / 72px var(--font-sans);
-  letter-spacing: -1.8px;
+  font: 600 40px / 44px var(--font-sans);
+  letter-spacing: -1.6px;
 }
 
 .display-md {
-  font: 400 48px / 48px var(--font-sans);
-  letter-spacing: -1.2px;
+  font: 600 32px / 40px var(--font-sans);
+  letter-spacing: -1.28px;
 }
 
 .display-sm {
-  font: 400 32px / 36px var(--font-sans);
-  letter-spacing: -0.6px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .display-xs {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: 0;
+  font: 600 16px / 24px var(--font-sans);
+  letter-spacing: -0.2px;
 }
 
 .body-lg {
-  font: 400 18px / 28px var(--font-sans);
-  letter-spacing: 0;
-}
-
-.body-md {
   font: 400 16px / 24px var(--font-sans);
   letter-spacing: 0;
 }
 
-.body-sm {
+.body-md {
   font: 400 14px / 20px var(--font-sans);
   letter-spacing: 0;
 }
 
-/* The brand's signature label style: every section eyebrow reads as a code
-   comment rather than a marketing label. */
+.body-sm {
+  font: 400 12px / 16px var(--font-sans);
+  letter-spacing: 0;
+}
+
+/* Geist Mono is reserved for two roles: code, and the small uppercase eyebrow
+   that introduces a section like a spec-sheet header. */
 .eyebrow-mono {
-  font: 400 14px / 20px var(--font-mono);
-  letter-spacing: 1.4px;
+  font: 500 12px / 16px var(--font-mono);
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--body);
 }
 
 .eyebrow-mono-sm {
-  font: 400 12px / 16px var(--font-mono);
-  letter-spacing: 1.2px;
+  font: 500 11px / 16px var(--font-mono);
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -425,19 +444,20 @@ hr {
 
 /* 05  Buttons & pills =================================================== */
 
-/* The pill is the brand's entire shape system. It never varies. */
+/* Two shapes by context: marketing CTAs are pills, nav and in-app controls are
+   6px squares (.button--sm and the nav bar). Labels sit at weight 500. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-sm);
-  min-height: 32px;
-  padding: var(--spacing-xs) var(--spacing-md);
+  gap: var(--spacing-xs);
+  min-height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-pill);
-  background: transparent;
+  background: var(--canvas-card);
   color: var(--ink);
-  font: 400 14px / 20px var(--font-sans);
+  font: 500 14px / 20px var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -446,7 +466,9 @@ hr {
 }
 
 .button:hover {
-  border-color: rgba(255, 237, 221, 0.45);
+  border-color: var(--ink);
+  background: var(--canvas-card);
+  color: var(--ink);
 }
 
 .button[disabled],
@@ -455,8 +477,7 @@ hr {
   cursor: not-allowed;
 }
 
-/* The rare filled pill. DESIGN.md permits exactly one; on YoPrompts it is
-   the primary Explore Prompts CTA. */
+/* The filled marketing pill: the primary CTA. */
 .button--primary {
   background: var(--primary);
   border-color: var(--primary);
@@ -464,19 +485,23 @@ hr {
 }
 
 .button--primary:hover {
-  background: transparent;
-  color: var(--ink);
+  background: #333333;
+  border-color: #333333;
+  color: var(--on-primary);
 }
 
+/* Compact control: the 6px square of the app surface. */
 .button--sm {
   min-height: 28px;
-  padding: 2px 10px;
-  font-size: 13px;
+  padding: 0 10px;
+  border-radius: var(--rounded-xs);
+  font-size: 12px;
 }
 
 .button--lg {
-  min-height: 40px;
-  padding: var(--spacing-sm) var(--spacing-lg);
+  min-height: 44px;
+  padding: 0 18px;
+  font: 500 16px / 20px var(--font-sans);
 }
 
 .button--block {
@@ -498,16 +523,16 @@ hr {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-pill);
-  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-full);
+  background: var(--canvas-card);
   color: var(--ink);
   cursor: pointer;
   transition: border-color var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
 
 .icon-button:hover {
-  border-color: rgba(255, 237, 221, 0.45);
+  border-color: var(--ink);
 }
 
 .icon-button[disabled] {
@@ -526,10 +551,10 @@ hr {
 .text-input {
   width: 100%;
   min-height: 40px;
-  padding: var(--spacing-md) var(--spacing-lg);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-sm);
-  background: var(--canvas-soft);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--rounded-xs);
+  background: var(--canvas-card);
   color: var(--ink);
   font: 400 16px / 24px var(--font-sans);
   appearance: none;
@@ -545,7 +570,8 @@ hr {
 }
 
 .text-input:focus {
-  border-color: rgba(255, 237, 221, 0.45);
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px var(--link-soft);
   outline: none;
 }
 
@@ -622,7 +648,7 @@ hr {
 }
 
 .card-lift:hover {
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
   border-color: var(--hairline-strong);
 }
 
@@ -634,7 +660,7 @@ hr {
   top: 0;
   z-index: 40;
   background: var(--canvas);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--hairline);
   transition: border-color var(--dur) var(--ease);
 }
 
@@ -679,14 +705,14 @@ hr {
 
 .brand__name {
   display: block;
-  font: 400 16px / 20px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 15px / 20px var(--font-sans);
+  letter-spacing: -0.3px;
 }
 
 .brand__by {
   display: block;
-  font: 400 11px / 14px var(--font-mono);
-  letter-spacing: 1.2px;
+  font: 500 10px / 14px var(--font-mono);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--body-mid);
 }
@@ -699,13 +725,13 @@ hr {
 
 .nav-link {
   font: 400 14px / 20px var(--font-sans);
-  color: var(--ink);
+  color: var(--body);
   transition: color var(--dur) var(--ease);
 }
 
 .nav-link:hover,
 .nav-link[aria-current="page"] {
-  color: var(--ink-hover);
+  color: var(--ink);
 }
 
 .nav-link[aria-current="page"] {
@@ -728,13 +754,14 @@ hr {
   width: 32px;
   height: 32px;
   border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-pill);
+  border-radius: var(--rounded-xs);
+  background: var(--canvas-card);
   color: var(--ink);
   transition: border-color var(--dur) var(--ease);
 }
 
 .nav-bar__search:hover {
-  border-color: rgba(255, 237, 221, 0.45);
+  border-color: var(--ink);
 }
 
 .nav-bar__search svg {
@@ -750,8 +777,8 @@ hr {
   height: 32px;
   padding: 0;
   border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-pill);
-  background: transparent;
+  border-radius: var(--rounded-xs);
+  background: var(--canvas-card);
   color: var(--ink);
   cursor: pointer;
 }
@@ -830,7 +857,38 @@ hr {
 /* 09  Hero ============================================================== */
 
 .hero-band {
+  position: relative;
+  isolation: isolate;
   padding-block: var(--spacing-4xl) var(--spacing-4xl);
+}
+
+/* The mesh gradient is the entire decorative system: cyan, blue, violet,
+   magenta and amber blooming behind the headline, then fading back into the
+   canvas before the next band. Nothing else on the site carries colour. */
+.hero-band::before {
+  content: "";
+  position: absolute;
+  inset: -30% -12% -40%;
+  z-index: -1;
+  background:
+    radial-gradient(42% 38% at 14% 32%, rgba(80, 227, 194, 0.55), transparent 64%),
+    radial-gradient(38% 42% at 32% 14%, rgba(0, 124, 240, 0.45), transparent 66%),
+    radial-gradient(34% 40% at 54% 24%, rgba(121, 40, 202, 0.34), transparent 68%),
+    radial-gradient(30% 34% at 66% 46%, rgba(235, 54, 127, 0.3), transparent 70%),
+    radial-gradient(30% 32% at 42% 72%, rgba(249, 203, 40, 0.3), transparent 72%);
+  filter: blur(64px) saturate(115%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hero-band::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(250, 250, 250, 0), var(--canvas));
+  pointer-events: none;
 }
 
 .hero-band__inner {
@@ -877,29 +935,36 @@ hr {
 .hero-libraries {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: var(--spacing-4xl);
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+  margin-top: var(--spacing-3xl);
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-sm);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
 }
 
 .hero-library {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-lg) 0;
+  gap: var(--spacing-xxs);
+  padding: var(--spacing-lg) var(--spacing-xl);
   color: inherit;
   text-decoration: none;
   transition: background var(--dur) var(--ease);
 }
 
+.hero-library:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
 .hero-library + .hero-library {
-  padding-left: var(--spacing-xl);
   border-left: 1px solid var(--hairline);
 }
 
 .hero-library__n {
-  font: 400 26px / 30px var(--font-sans);
-  letter-spacing: -0.4px;
+  font: 500 28px / 32px var(--font-sans);
+  letter-spacing: -0.6px;
   color: var(--ink);
   transition: color var(--dur) var(--ease);
 }
@@ -914,12 +979,7 @@ hr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-library {
-    padding-right: var(--spacing-lg);
-  }
-
   .hero-library:nth-child(3) {
-    padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--hairline);
   }
@@ -961,9 +1021,10 @@ hr {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--canvas-mid);
+  background: var(--canvas-card);
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-sm);
+  box-shadow: var(--shadow-1);
   overflow: hidden;
 }
 
@@ -989,8 +1050,8 @@ hr {
 
 .prompt-window__file {
   margin-left: auto;
-  font: 400 12px / 16px var(--font-mono);
-  letter-spacing: 1.2px;
+  font: 500 11px / 16px var(--font-mono);
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--body-mid);
 }
@@ -1044,8 +1105,8 @@ hr {
 
 .prompt-window__output-label {
   display: block;
-  margin-bottom: var(--spacing-sm);
-  color: var(--accent-breeze);
+  margin-bottom: var(--spacing-xs);
+  color: var(--body-mid);
 }
 
 .prompt-window__output-text {
@@ -1084,16 +1145,16 @@ hr {
 
 .quick-link:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .quick-link__tag {
-  color: var(--accent-twilight);
+  color: var(--body-mid);
 }
 
 .quick-link__hook {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .quick-link__arrow {
@@ -1124,7 +1185,7 @@ hr {
 
 .pick-card:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .pick-card__art {
@@ -1135,8 +1196,8 @@ hr {
 }
 
 .pick-card__title {
-  font: 400 24px / 32px var(--font-sans);
-  letter-spacing: -0.4px;
+  font: 600 24px / 32px var(--font-sans);
+  letter-spacing: -0.6px;
 }
 
 .pick-card__excerpt {
@@ -1207,27 +1268,26 @@ hr {
   padding: var(--spacing-xl);
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-sm);
-  border-top: 2px solid var(--accent, var(--hairline-strong));
+  background: var(--canvas-card);
 }
 
+/* The three variants survive as background steps rather than coloured edges:
+   ink on white is the whole vocabulary. */
 .story-card--dusk {
-  --accent: var(--accent-dusk);
   background: var(--canvas-soft);
 }
 
 .story-card--breeze {
-  --accent: var(--accent-breeze);
   background: var(--canvas-card);
 }
 
 .story-card--sunset {
-  --accent: var(--accent-sunset);
-  background: var(--canvas-mid);
+  background: var(--canvas-soft);
 }
 
 .story-card__quote {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 400 16px / 24px var(--font-sans);
+  letter-spacing: 0;
 }
 
 .story-card__attribution {
@@ -1270,8 +1330,8 @@ hr {
 }
 
 .brand-statement__quote {
-  font: 400 48px / 48px var(--font-sans);
-  letter-spacing: -1.2px;
+  font: 600 32px / 40px var(--font-sans);
+  letter-spacing: -1.28px;
   max-width: 900px;
   margin-inline: auto;
 }
@@ -1309,7 +1369,7 @@ hr {
 .filter-row__label {
   min-width: 78px;
   margin-right: var(--spacing-sm);
-  color: var(--body-mid);
+  color: var(--body);
 }
 
 .archive__count {
@@ -1346,7 +1406,7 @@ hr {
 
 .prompt-card:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .prompt-card--art {
@@ -1393,33 +1453,25 @@ hr {
 .tag-mono {
   display: inline-block;
   padding: 2px 8px;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-pill);
-  font: 400 11px / 16px var(--font-mono);
-  letter-spacing: 1.2px;
+  font: 500 11px / 16px var(--font-mono);
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--body);
   white-space: nowrap;
 }
 
-.tag-mono--accent {
-  border-color: rgba(184, 245, 205, 0.45);
-  color: var(--accent-twilight);
-}
-
-.tag-mono--breeze {
-  border-color: rgba(183, 217, 198, 0.4);
-  color: var(--accent-breeze);
-}
-
+.tag-mono--accent,
+.tag-mono--breeze,
 .tag-mono--sunset {
-  border-color: rgba(139, 243, 177, 0.45);
-  color: var(--accent-sunset-soft);
+  border-color: var(--hairline-strong);
+  color: var(--body);
 }
 
 .prompt-card__title {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .prompt-card__title a::after {
@@ -1453,10 +1505,10 @@ hr {
 }
 
 .meta-mono {
-  font: 400 12px / 16px var(--font-mono);
-  letter-spacing: 1.2px;
+  font: 500 11px / 16px var(--font-mono);
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: var(--body-mid);
+  color: var(--body);
 }
 
 .meta-mono + .meta-mono {
@@ -1480,14 +1532,14 @@ hr {
 .category-pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-xs);
   min-height: 32px;
-  padding: var(--spacing-xs) var(--spacing-lg);
-  border: 1px solid var(--hairline);
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-pill);
-  background: transparent;
-  color: var(--body);
-  font: 400 14px / 20px var(--font-sans);
+  background: var(--canvas-card);
+  color: var(--ink);
+  font: 500 14px / 20px var(--font-sans);
   text-decoration: none;
   cursor: pointer;
   transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease),
@@ -1531,12 +1583,12 @@ hr {
 
 .category-card:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .category-card__name {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 
@@ -1555,9 +1607,9 @@ hr {
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
-  font: 400 200px / 180px var(--font-sans);
+  font: 600 200px / 180px var(--font-sans);
   letter-spacing: -8px;
-  color: rgba(255, 237, 221, 0.055);
+  color: rgba(23, 23, 23, 0.05);
   text-align: center;
   transform: translateX(-4%);
 }
@@ -1574,6 +1626,7 @@ hr {
 .footer {
   padding: var(--spacing-3xl) 0;
   background: var(--canvas);
+  border-top: 1px solid var(--hairline);
   color: var(--body);
   font: 400 14px / 20px var(--font-sans);
 }
@@ -1587,7 +1640,8 @@ hr {
   padding: var(--spacing-2xl);
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-sm);
-  background: var(--canvas-soft);
+  background: var(--canvas-card);
+  box-shadow: var(--shadow-1);
 }
 
 .footer-card__brand .brand__name {
@@ -1633,12 +1687,12 @@ hr {
   padding: var(--spacing-xl);
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-sm);
-  background: var(--canvas-card);
+  background: var(--canvas-soft);
 }
 
 .footer-widget__title {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .footer-widget__actions {
@@ -1666,7 +1720,7 @@ hr {
   color: var(--body-mid);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 237, 221, 0.25);
+  text-decoration-color: var(--hairline-strong);
   transition: color 160ms var(--ease);
 }
 
@@ -1683,7 +1737,7 @@ hr {
 }
 
 .breadcrumbs {
-  color: var(--body-mid);
+  color: var(--body);
 }
 
 /* Reset the list semantics: this reads as one inline run of links, and the
@@ -1700,7 +1754,7 @@ hr {
 }
 
 .breadcrumbs a {
-  color: var(--body-mid);
+  color: var(--body);
   transition: color var(--dur) var(--ease);
 }
 
@@ -1709,7 +1763,7 @@ hr {
 }
 
 .breadcrumbs__sep {
-  color: var(--canvas-mid);
+  color: var(--faint);
 }
 
 .page-head__title {
@@ -1758,8 +1812,8 @@ hr {
 .prompt-body-shell__bar {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
-  padding: var(--spacing-md) var(--spacing-lg);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
   border-bottom: 1px solid var(--hairline);
   background: var(--canvas-card);
 }
@@ -1901,10 +1955,10 @@ hr {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-lg);
-  padding: var(--spacing-lg) 0;
+  padding: var(--spacing-md) 0;
   cursor: pointer;
   list-style: none;
-  font: 400 18px / 28px var(--font-sans);
+  font: 500 16px / 24px var(--font-sans);
 }
 
 .faq-list summary::-webkit-details-marker {
@@ -1959,14 +2013,14 @@ hr {
 
 .prose h2 {
   margin-top: var(--spacing-3xl);
-  font: 400 32px / 36px var(--font-sans);
-  letter-spacing: -0.6px;
+  font: 600 32px / 40px var(--font-sans);
+  letter-spacing: -1.28px;
 }
 
 .prose h3 {
   margin-top: var(--spacing-2xl);
-  font: 400 24px / 32px var(--font-sans);
-  letter-spacing: -0.4px;
+  font: 600 24px / 32px var(--font-sans);
+  letter-spacing: -0.6px;
 }
 
 .prose p,
@@ -1988,14 +2042,14 @@ hr {
 
 .prose strong {
   color: var(--ink);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .prose a {
-  color: var(--ink);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: var(--hairline-strong);
+  text-decoration-color: var(--link-soft);
 }
 
 .prose a:hover {
@@ -2113,9 +2167,10 @@ hr {
 
 @media (prefers-contrast: more) {
   :root {
-    --body-mid: #bfd2c7;
-    --hairline: #3c5a4b;
-    --hairline-strong: rgba(255, 237, 221, 0.5);
+    --body: #333333;
+    --body-mid: #6b6b6b;
+    --hairline: #c7c7c7;
+    --hairline-strong: #9e9e9e;
   }
 }
 
@@ -2188,23 +2243,23 @@ hr {
 
   /* Display ladder steps down for small screens. */
   .display-xl {
-    font: 400 48px / 52px var(--font-sans);
-    letter-spacing: -1.4px;
+    font: 600 36px / 40px var(--font-sans);
+    letter-spacing: -1.8px;
   }
 
   .display-lg {
-    font: 400 40px / 44px var(--font-sans);
-    letter-spacing: -1.1px;
+    font: 600 32px / 38px var(--font-sans);
+    letter-spacing: -1.3px;
   }
 
   .display-md {
-    font: 400 32px / 36px var(--font-sans);
-    letter-spacing: -0.9px;
+    font: 600 26px / 32px var(--font-sans);
+    letter-spacing: -1px;
   }
 
   .display-sm {
-    font: 400 24px / 30px var(--font-sans);
-    letter-spacing: -0.5px;
+    font: 600 18px / 26px var(--font-sans);
+    letter-spacing: -0.4px;
   }
 
   .brand-statement {
@@ -2212,17 +2267,18 @@ hr {
   }
 
   .brand-statement__quote {
-    font: 400 28px / 34px var(--font-sans);
-    letter-spacing: -0.7px;
+    font: 600 26px / 32px var(--font-sans);
+    letter-spacing: -1px;
   }
 
   .prompt-card__title {
-    font: 400 18px / 26px var(--font-sans);
+    font: 600 18px / 26px var(--font-sans);
+    letter-spacing: -0.4px;
   }
 
   .pick-card__title {
-    font: 400 20px / 28px var(--font-sans);
-    letter-spacing: -0.3px;
+    font: 600 20px / 28px var(--font-sans);
+    letter-spacing: -0.4px;
   }
 
   /* Mobile inflates every touch target to meet WCAG 44 x 44. */
@@ -2506,10 +2562,10 @@ hr {
 
 .nav-menu__link {
   display: block;
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
   border: 1px solid var(--hairline);
   border-bottom: 0;
-  background: var(--canvas-soft);
+  background: var(--canvas-card);
   color: var(--body);
   font: 400 14px / 20px var(--font-sans);
   white-space: nowrap;
@@ -2527,7 +2583,7 @@ hr {
 
 .nav-menu__link:hover,
 .nav-menu__link[aria-current="page"] {
-  background: var(--canvas-card);
+  background: var(--canvas-soft);
   color: var(--ink);
 }
 
@@ -2556,17 +2612,25 @@ hr {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid transparent;
-  border-radius: var(--rounded-pill);
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--rounded-xs);
+  background: var(--canvas-card);
   color: var(--body);
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 .nav-bar__github:hover {
   color: var(--ink);
-  border-color: var(--hairline-strong);
+  border-color: var(--ink);
+}
+
+/* The nav CTA is an app control, not a marketing pill: 6px square corners. */
+.nav-bar .button--primary {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--rounded-xs);
 }
 
 .nav-bar__github svg {
@@ -2593,7 +2657,7 @@ hr {
 
 .tool-card:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .tool-card.is-filtered-out {
@@ -2637,8 +2701,8 @@ hr {
 
 .tool-card__title {
   margin: 0;
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.3px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .tool-card__title a {
@@ -2694,7 +2758,7 @@ hr {
 
 .partner-card:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .partner-card__top {
@@ -2722,8 +2786,8 @@ hr {
 
 .partner-card__title {
   margin: 0;
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.3px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .partner-card__title a {
@@ -2831,11 +2895,12 @@ hr {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: var(--spacing-xs) var(--spacing-lg);
-  border: 1px solid var(--hairline);
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-pill);
+  background: var(--canvas-card);
   color: var(--body);
-  font: 400 14px / 20px var(--font-sans);
+  font: 500 14px / 20px var(--font-sans);
   text-decoration: none;
   transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -2865,8 +2930,8 @@ hr {
 }
 
 .sitemap-stat__n {
-  font: 400 32px / 36px var(--font-sans);
-  letter-spacing: -0.6px;
+  font: 500 32px / 36px var(--font-sans);
+  letter-spacing: -0.8px;
   color: var(--ink);
 }
 
@@ -2891,8 +2956,8 @@ hr {
 
 .sitemap-section__title {
   margin: 0;
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
   color: var(--ink);
 }
 
@@ -3159,7 +3224,7 @@ hr {
    down so reading space is not permanently taxed by navigation. The reveal
    is driven by .is-hidden in main.js. */
 .nav-bar {
-  background: rgba(10, 10, 10, 0.82);
+  background: rgba(250, 250, 250, 0.82);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
   transition:
@@ -3170,7 +3235,7 @@ hr {
 }
 
 .nav-bar.is-scrolled {
-  background: rgba(10, 10, 10, 0.92);
+  background: rgba(250, 250, 250, 0.94);
   border-bottom-color: var(--hairline);
 }
 
@@ -3208,8 +3273,8 @@ hr {
 }
 
 .skills-stat__n {
-  font: 400 32px / 36px var(--font-sans);
-  letter-spacing: -0.6px;
+  font: 500 32px / 36px var(--font-sans);
+  letter-spacing: -0.8px;
   color: var(--ink);
 }
 
@@ -3227,7 +3292,7 @@ hr {
 
 .skill-card:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .skill-card__head {
@@ -3256,8 +3321,8 @@ hr {
 }
 
 .skill-card__title {
-  font: 400 20px / 28px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 600 20px / 28px var(--font-sans);
+  letter-spacing: -0.4px;
 }
 
 .skill-card__title a:hover {
@@ -3306,8 +3371,8 @@ a.skill-card__author:hover {
 }
 
 .button.is-copied {
-  border-color: rgba(183, 217, 198, 0.55);
-  color: var(--accent-breeze);
+  border-color: var(--link);
+  color: var(--link-deep);
 }
 
 .bookmark-btn {
@@ -3331,7 +3396,7 @@ a.skill-card__author:hover {
 
 .skill-category:hover {
   border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
 }
 
 .skill-category__title {
@@ -3489,7 +3554,7 @@ a.skill-card__author:hover {
 
 .path-copy:hover {
   color: var(--ink);
-  border-color: rgba(255, 237, 221, 0.45);
+  border-color: var(--ink);
 }
 
 .path-table__muted {

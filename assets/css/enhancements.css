@@ -13,61 +13,81 @@ body {
   font-size: var(--type-body-md);
 }
 
-/* 01  Light theme. The brand ships dark-first; this is an accessibility
-       escape hatch, not a second identity. Surfaces keep the same hierarchy. */
-html[data-theme="light"] {
-  --primary: #142721;
-  --on-primary: #ffeddd;
-  --canvas: #ffeddd;
-  --canvas-soft: #fbe3cc;
-  --canvas-card: #fff7ee;
-  --canvas-mid: #e7d2bd;
-  --hairline: #e4cdb6;
-  --hairline-strong: rgba(20, 39, 33, 0.18);
-  --ink: #142721;
-  --ink-hover: #234034;
-  --body: #3a4f45;
-  --body-mid: #6a7f74;
-  --accent-midnight: #f3e4d3;
-  --selection: #a8f0c2;
+/* 01  Dark theme. DESIGN.md ships light-first; this is an accessibility
+       escape hatch, not a second identity. The hierarchy is unchanged — the
+       ink/canvas pair simply swaps. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0a0a0a;
+  --canvas-soft: #161616;
+  --canvas-card: #111111;
+  --canvas-mid: #262626;
+  --hairline: #2a2a2a;
+  --hairline-strong: #3f3f3f;
+  --ink: #fafafa;
+  --ink-hover: #ffffff;
+  --body: #a1a1a1;
+  --body-mid: #8f8f8f;
+  --faint: #6b6b6b;
+  --primary: #fafafa;
+  --on-primary: #0a0a0a;
+  --link-soft: rgba(0, 112, 243, 0.22);
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 2px rgba(0, 0, 0, 0.3), 0 8px 16px -4px rgba(0, 0, 0, 0.5);
 }
 
-html[data-theme="light"] body {
+html[data-theme="dark"] body {
   background: var(--canvas);
   color: var(--ink);
 }
 
-html[data-theme="light"] .prompt-window,
-html[data-theme="light"] .prompt-body,
-html[data-theme="light"] .output-block,
-html[data-theme="light"] .skill-md-body,
-html[data-theme="light"] .install-command {
-  background: #f7e8d8;
-  color: #142721;
-  border-color: var(--hairline);
+html[data-theme="dark"] .nav-bar,
+html[data-theme="dark"] .nav-drawer {
+  background: rgba(10, 10, 10, 0.86);
 }
 
-html[data-theme="light"] .text-input,
-html[data-theme="light"] .site-search__input {
-  background: #fffaf3;
+html[data-theme="dark"] .hero-libraries {
+  background: rgba(17, 17, 17, 0.55);
+}
+
+html[data-theme="dark"] .hero-library:hover {
+  background: rgba(17, 17, 17, 0.7);
+}
+
+html[data-theme="dark"] .prompt-window,
+html[data-theme="dark"] .text-input,
+html[data-theme="dark"] .site-search__input {
+  background: var(--canvas-card);
   color: var(--ink);
 }
 
-html[data-theme="light"] .nav-bar,
-html[data-theme="light"] .nav-drawer {
-  background: rgba(255, 237, 221, 0.92);
+html[data-theme="dark"] .prompt-body,
+html[data-theme="dark"] .output-block,
+html[data-theme="dark"] .skill-md-body,
+html[data-theme="dark"] .install-command,
+html[data-theme="dark"] .footer-widget,
+html[data-theme="dark"] .install-option {
+  background: var(--canvas-soft);
+  color: var(--ink);
+  border-color: var(--hairline);
 }
 
-html[data-theme="light"] .button:hover {
-  background: rgba(0, 0, 0, 0.05);
+html[data-theme="dark"] .button:hover {
+  background: rgba(255, 255, 255, 0.06);
 }
 
-html[data-theme="light"] .tag-mono {
+html[data-theme="dark"] .button--primary:hover {
+  background: #e5e5e5;
+  border-color: #e5e5e5;
+  color: var(--on-primary);
+}
+
+html[data-theme="dark"] .tag-mono {
   border-color: var(--hairline);
   color: var(--body);
 }
 
-html[data-theme="light"] .consent {
+html[data-theme="dark"] .consent {
   background: var(--canvas-card);
 }
 
@@ -103,11 +123,11 @@ html[data-theme="light"] .consent {
 .site-search__bar {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
   border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-pill);
-  padding: 0 var(--spacing-lg);
-  background: var(--canvas-soft);
+  border-radius: var(--rounded-xs);
+  padding: 0 var(--spacing-sm);
+  background: var(--canvas-card);
 }
 
 .site-search__icon {
@@ -761,7 +781,7 @@ html[data-theme="light"] .consent {
 }
 
 .compat-badge svg { width: 14px; height: 14px; }
-.compat-badge--yes svg { color: #7ee787; }
+.compat-badge--yes svg { color: #1a7f37; }
 .compat-badge--partial svg { color: var(--accent-sunset); }
 
 .metric-grid {
@@ -837,7 +857,7 @@ html[data-theme="light"] .consent {
   margin-right: 8px;
 }
 
-.risk-badge--low { color: #7ee787; border-color: rgba(126, 231, 135, 0.4); }
+.risk-badge--low { color: #1a7f37; border-color: rgba(26, 127, 55, 0.35); }
 .risk-badge--high { color: var(--signal-risk); border-color: rgba(255, 157, 122, 0.45); }
 
 .risk-note {
@@ -1014,7 +1034,7 @@ html[data-theme="light"] .consent {
 .lab-result h3 { font-size: 15px; margin-bottom: 6px; }
 .lab-result ul { list-style: disc; padding-left: 18px; }
 .lab-result li { margin-bottom: 4px; }
-.lab-result .ok { color: #7ee787; }
+.lab-result .ok { color: #1a7f37; }
 .lab-result .bad { color: var(--accent-sunset); }
 
 .lab-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
@@ -1135,9 +1155,11 @@ html[data-theme="light"] .consent {
   transform: translate(3px, -3px);
 }
 
-.icon-theme-light { display: none; }
-[data-theme="light"] .icon-theme-dark { display: none; }
-[data-theme="light"] .icon-theme-light { display: inline-flex; }
+/* Light is the default canvas, so the sun is the resting glyph. */
+.icon-theme-light { display: inline-flex; }
+.icon-theme-dark { display: none; }
+[data-theme="dark"] .icon-theme-light { display: none; }
+[data-theme="dark"] .icon-theme-dark { display: inline-flex; }
 
 .view-toolbar {
   animation: yp-toolbar-in 420ms var(--ease) both;
@@ -1227,7 +1249,7 @@ html[data-theme="light"] .consent {
 .yop-toast__icon {
   width: 15px;
   height: 15px;
-  color: #7ee787;
+  color: #1a7f37;
   flex: none;
 }
 

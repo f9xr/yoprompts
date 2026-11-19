@@ -9,7 +9,7 @@
   {%- unless page.noindex %}
   <meta name="robots" content="max-image-preview:large">
   {%- endunless -%}
-  <meta name="theme-color" content="#142721">
+  <meta name="theme-color" content="#fafafa">
 
   <!-- Begin SEO -->
   {%- comment -%}
@@ -79,8 +79,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/enhancements.css' | relative_url }}">
@@ -90,14 +90,15 @@
   <meta name="yop-search-index" content="{{ '/search.json' | relative_url }}">
   <meta name="yop-sw" content="{{ '/sw.js' | relative_url }}">
 
-  <!-- Set the saved theme before first paint so a light-theme visitor never
-       sees a dark flash. Kept inline and tiny for exactly that reason. -->
+  <!-- Set the saved theme before first paint so a dark-theme visitor never
+       sees a light flash. Light is the default, so only `dark` needs to be
+       written. Kept inline and tiny for exactly that reason. -->
   <script>
     (function () {
       try {
-        var theme = window.localStorage.getItem('yop_theme');
-        var root = document.documentElement;
-        if (theme === 'light' || theme === 'dark') { root.setAttribute('data-theme', theme); }
+        if (window.localStorage.getItem('yop_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
       } catch (error) {}
     })();
   </script>

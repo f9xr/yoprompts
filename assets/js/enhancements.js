@@ -104,10 +104,10 @@
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    if (themeMeta) { themeMeta.setAttribute('content', theme === 'light' ? '#ffeddd' : '#142721'); }
+    if (themeMeta) { themeMeta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#fafafa'); }
     each(document.querySelectorAll('[data-theme-toggle]'), function (button) {
-      button.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      button.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     });
   }
 
@@ -118,18 +118,14 @@
   }
 
   function toggleTheme() {
-    setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   }
 
   function initSettings() {
     var storedTheme = read(STORE.theme, '');
-    if (storedTheme === 'light' || storedTheme === 'dark') {
-      applyTheme(storedTheme);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      /* The site is designed dark-first. Keeping dark as the default is
-         intentional; the toggle is for readers who need a light canvas. */
-      applyTheme('dark');
-    }
+    /* DESIGN.md ships light-first. The toggle is an accessibility escape
+       hatch, so only an explicit choice of dark is restored. */
+    applyTheme(storedTheme === 'dark' ? 'dark' : 'light');
 
     each(document.querySelectorAll('[data-theme-toggle]'), function (button) {
       on(button, 'click', toggleTheme);

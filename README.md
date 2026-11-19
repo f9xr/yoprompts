@@ -61,7 +61,7 @@ Plugins, all supported on GitHub Pages without a `Gemfile`:
 - `jekyll-feed` - `/feed.xml`
 - `jekyll-sitemap` - `/sitemap.xml`
 
-`docs/DESIGN.md` is the authoritative design document. Read it before changing
+`DESIGN.md` in the repository root is the authoritative design document. Read it before changing
 anything visual.
 
 ---
@@ -187,34 +187,29 @@ an "Open {label}" button on every prompt page that lists it.
 
 ## Design system
 
-`docs/DESIGN.md` defines the whole system. The rules that actually constrain day-to-day work:
+`DESIGN.md` (repository root) defines the whole system. The rules that actually
+constrain day-to-day work:
 
-- **`#142721` is the only page surface.** There is no light mode. Do not add one.
-- **Weight 400 for all display type.** The brand never bolds. Hierarchy comes
-  from size and letter-spacing, never from `font-weight`.
-- **Every interactive element is a pill** (`9999px`). The shape never varies.
-- **No box shadows.** Hairline borders (`#263f33`) carry all elevation.
-- **Cards are 8px radius**, 24px interior padding, `#193027` on `#263f33`.
-- **Eyebrows are uppercase JetBrains Mono at `+1.4px`** - they read as code
-  comments, which is the point.
+- **`#fafafa` is the page, `#ffffff` is every card.** Ink `#171717` carries
+  headings, body, primary CTA fills and borders.
+- **Display type is weight 600 with tight negative tracking** (`-2.4px` at the
+  48px hero, `-1.28px` at 32px). Body sits at 400 on neutral tracking.
+- **Two button shapes by context:** marketing CTAs are pills (`100px`), nav and
+  in-app controls are tight 6px squares.
+- **Colour lives in the hero mesh gradient** (cyan, blue, violet, magenta,
+  amber) and small illustration accents. Never as chrome.
+- **Depth is a 1px hairline** (`#ebebeb`) plus, at most, a whisper shadow.
+- **Cards are 12px radius**, 32px interior padding.
+- **Eyebrows are uppercase Geist Mono** at 12px, weight 500.
 
 `assets/css/main.css` maps these to CSS custom properties in section `01`. Every
 other section references those tokens, so changing a token in `:root` propagates
 everywhere.
 
-The only sanctioned fonts are **Inter** (standing in for the proprietary
-`universalSans`) and **JetBrains Mono** (standing in for `Geist Mono`, which is
-not on Google Fonts). Display sizes carry docs/DESIGN.md's negative tracking:
-`-2.4px` at 96px, down to `-0.6px` at 32px.
-
-### Deliberate departures from the original brief
-
-The visual brief originally asked for a pastel-lavender, bold-oversized-type,
-rounded-and-shadowed editorial style. `docs/DESIGN.md` - a dark, restrained system -
-was chosen as authoritative instead. The information architecture, card
-geometry, and editorial rhythm survived; the palette, type weights, radii, and
-elevation did not. If the pastel look was the actual goal, that is a re-skin,
-not a bug fix, and it should be decided before more content is added.
+The sanctioned fonts are **Geist** and **Geist Mono**; **Inter** and
+**JetBrains Mono** are the documented fallbacks. The dark theme in
+`assets/css/enhancements.css` is an accessibility escape hatch, not a second
+identity: it swaps the ink/canvas pair and keeps every other rule.
 
 ---
 
