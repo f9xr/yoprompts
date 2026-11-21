@@ -105,4 +105,6 @@ faq:
     a: "Yes, but set the difficulty scores to your own honest read of the field. If you have no authority, assume difficulty 5 across the board and start with the cluster closest to your product."
   - q: "Why does it ask for separate scores instead of a total?"
     a: "Because the two axes fail differently. High relevance and high difficulty means valuable but wrong for now. Low relevance and low difficulty means easy traffic that will not sell anything."
+  - q: "Does it need paid SEO tools?"
+    a: "No. Paste the page copy, the SERP you are looking at, or a keyword list you already have. The prompt works from that input and marks what it cannot verify."
 ---

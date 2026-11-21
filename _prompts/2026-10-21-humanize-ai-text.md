@@ -147,4 +147,6 @@ faq:
     a: "It keeps every specific you tell it to keep, and you should list the phrases that must survive in the context. What it removes is repetition that carries no meaning, which is usually the kind of repetition keyword density is measured on."
   - q: "Why does it remove the summary paragraph?"
     a: "Because a piece that ends by restating itself has told the reader their time was wasted. The rule is that the last line should land something new, not confirm what was already understood."
+  - q: "Can I change the tone or audience?"
+    a: "Yes. Name the tone and the reader in the brief. The prompt keeps its structure and its no-invention rules, which are the parts that make a rewrite usable."
 ---

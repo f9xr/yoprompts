@@ -75,4 +75,8 @@ faq:
     a: "Add more food items, custom illustrations, or adjust the layout to fit your city's geography."
   - q: "How to make it printable?"
     a: "Request high resolution output and parchment/textured paper style for vintage map look."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
+  - q: "Can I edit this prompt before using it?"
+    a: "Yes. It is plain text, so replace the bracketed inputs, delete sections you do not need and keep the rules that stop the model inventing details. Nothing breaks when you edit it."
 ---

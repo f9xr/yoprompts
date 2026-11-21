@@ -109,4 +109,6 @@ faq:
     a: "Partially. Composition, lens, and palette carry over. The subject needs a motion clause, and light behaviour needs to be described across time rather than at an instant."
   - q: "What if my idea genuinely needs a person with an expression?"
     a: "Describe the expression as muscle and posture (brows drawn, mouth held flat) rather than as an emotion. Models map physical description far more reliably than emotional labels."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

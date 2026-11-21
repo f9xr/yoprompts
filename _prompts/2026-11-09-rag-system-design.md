@@ -139,4 +139,6 @@ faq:
     a: "Not before retrieval is measured. Most RAG quality problems are retrieval problems, and fine-tuning a model on top of bad retrieval makes the failure harder to see."
   - q: "What about permissions?"
     a: "Put them in the retrieval filter, not in the prompt. If the model can see a document it should not, the prompt cannot unsee it. The prompt will ask for the access rules and design around them."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

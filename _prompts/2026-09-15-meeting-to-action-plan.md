@@ -105,4 +105,6 @@ faq:
     a: "The structure is too heavy for daily standups. Ask only for section 2 and section 3 and you get a usable two-minute digest."
   - q: "What about recording the decisions elsewhere?"
     a: "Section 1 is written to be pasted straight into a decision log, with the supporting quote intact so the record can be audited later."
+  - q: "Can I reuse it every week?"
+    a: "Yes. Keep your standing context in a separate note and paste it in each time, so the prompt stays reusable and the output stays specific to the current task."
 ---

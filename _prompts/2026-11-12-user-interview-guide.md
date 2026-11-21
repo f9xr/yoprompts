@@ -132,6 +132,8 @@ faq:
     a: "Keep it for the last five minutes and label it as a reaction, not evidence. The prompt excludes solution talk by default because early pitching teaches participants what answer you want."
   - q: "How do I avoid leading questions when I know the product well?"
     a: "Ask about the last real episode and let the participant name the steps. The prompt writes questions in past tense for that reason; a question about a specific event is much harder to lead than one about a general habit."
+  - q: "What if my sources are thin?"
+    a: "Say so in the brief. The prompt is written to list the gaps rather than pad them, which is more useful than a confident summary built on one source."
 ---
 
 Interview guides fail in a predictable way: they ask people to predict their own future behaviour, then the team treats the answers as evidence. This prompt keeps every question in the past tense and tied to a recent episode.

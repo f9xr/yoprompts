@@ -123,4 +123,6 @@ faq:
     a: "Only if the first spoken line is not already clear with the sound off. A redundant overlay distracts from a strong opening."
   - q: "Can I use the same clip on every platform?"
     a: "Re-cut it. The quote can stay, but the first frame, caption, and length should change. Cross-posting the same file is why the second platform underperforms."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

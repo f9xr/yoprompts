@@ -108,6 +108,8 @@ faq:
     a: "Describe the role and the situation, not the person. Anonymous proof is weaker, so pair it with a specific detail and a clear before state."
   - q: "Should I fix grammar in a quote?"
     a: "Light punctuation is fine. Rewriting the sentence is not. The imperfections are part of why the quote reads as real."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---
 
 Most testimonial pages fail because the quotes are generic praise. This prompt mines the specific before-and-after detail that makes proof believable, and it refuses to polish a quote into fiction.

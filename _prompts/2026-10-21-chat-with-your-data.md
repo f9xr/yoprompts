@@ -145,4 +145,6 @@ faq:
     a: "It describes the chart in words: type, axes, series, and what the reader should see. It will not draw it, and it will not fake values to fill a chart spec. Use the spec in a spreadsheet or a plotting tool to render the real chart."
   - q: "How is this different from just asking a model to summarize my data?"
     a: "A plain summary gives you a conclusion with no visible arithmetic and no mention of the rows that disagree with it. The order of this prompt matters most at step 2, which reports data problems before the answer rather than after it, and at step 4, which shows the working so the number can be checked."
+  - q: "How much data do I need to paste?"
+    a: "Enough to answer the question honestly. A representative sample with clear column names usually beats a full export, and the prompt will mark what it cannot conclude."
 ---

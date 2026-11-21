@@ -1112,9 +1112,12 @@
     function sync() {
       each(document.querySelectorAll('[data-bookmark]'), function (button) {
         var active = list.indexOf(button.getAttribute('data-bookmark')) !== -1;
-        button.textContent = active ? 'Bookmarked' : 'Bookmark';
+        var label = button.getAttribute('data-bookmark-label') || 'this skill';
+        button.classList.toggle('is-saved', active);
         button.classList.toggle('is-copied', active);
         button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        button.setAttribute('aria-label', (active ? 'Remove bookmark for ' : 'Bookmark ') + label);
+        button.setAttribute('title', active ? 'Remove bookmark' : 'Bookmark');
       });
     }
 

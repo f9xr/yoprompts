@@ -98,6 +98,8 @@ faq:
     a: "Fix blockers first. They are the issues that stop a user from completing a task, and they usually have small, well-understood fixes."
   - q: "Does WCAG 2.2 add much to 2.1?"
     a: "It adds criteria around focus appearance, dragging, target size, and redundant entry. The prompt checks the 2.2 additions explicitly."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---
 Accessibility failures cluster around the same few patterns: unlabeled inputs, invisible focus, and custom controls that break the keyboard. The prompt tests the keyboard path first because that is where the real user harm shows up.
 

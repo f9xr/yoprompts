@@ -113,4 +113,6 @@ faq:
     a: "Not in the first pass. Fix the promise, the opening, and the action. A full rewrite before those are clear usually reproduces the same structural problem in nicer sentences."
   - q: "How many subject lines should I test?"
     a: "Two is usually enough for a small list, and one clear promise beats five variations of the same joke. Test the promise, not the punctuation."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

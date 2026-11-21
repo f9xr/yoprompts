@@ -140,4 +140,6 @@ faq:
     a: "Yes. Give it the current names and sample payloads, and it will propose a mapping and a deprecation path instead of a clean-slate plan that breaks every dashboard."
   - q: "What about privacy?"
     a: "State the rules up front. The prompt will keep personal data out of event properties unless there is a documented reason and a retention rule, and it will flag any existing event that violates the rule."
+  - q: "How much data do I need to paste?"
+    a: "Enough to answer the question honestly. A representative sample with clear column names usually beats a full export, and the prompt will mark what it cannot conclude."
 ---

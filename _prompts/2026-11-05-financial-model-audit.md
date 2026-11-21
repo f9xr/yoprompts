@@ -96,6 +96,8 @@ faq:
     a: "Base and downside are the minimum. Add an upside only if it changes a decision, such as a hiring plan or a fundraise."
   - q: "What is the cash trough?"
     a: "The lowest cash balance in the forecast, not the ending balance. Runway should be measured there because that is when the business runs out."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---
 Board packs fail on numbers that tie visually but not logically: collections that ignore payment terms, costs that grow slower than the plan assumes, or a cash schedule that never touches the bank balance.
 

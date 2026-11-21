@@ -43,4 +43,12 @@ example_output: |
 faq:
   - q: "Which model?"
     a: "Tell me the model for optimization."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
+  - q: "Can I edit this prompt before using it?"
+    a: "Yes. It is plain text, so replace the bracketed inputs, delete sections you do not need and keep the rules that stop the model inventing details. Nothing breaks when you edit it."
+  - q: "Why does the prompt forbid invented details?"
+    a: "Because a plausible fabrication is harder to spot than an obvious one. The rules ask the model to mark a gap instead of filling it, so you can see what still needs your input."
+  - q: "Do I need the exact model it was tested on?"
+    a: "No. It works in any capable chat model. Very small models may drop the output structure, so check the first response before relying on it."
 ---

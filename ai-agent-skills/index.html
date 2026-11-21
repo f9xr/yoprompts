@@ -207,6 +207,10 @@ seo:
           browser only, no account required.
         </p>
       </div>
+      <a class="button" href="{{ '/lab/?tool=validator' | relative_url }}">
+        {% include icon.html name='shield-check' class='button__icon' %}
+        Validate a SKILL.md
+      </a>
     </div>
 
     <div class="archive__toolbar skills-toolbar">
@@ -226,7 +230,10 @@ seo:
         </select>
         <label class="sr-only" for="skill-tag-filter">Filter by tag</label>
         <select id="skill-tag-filter" class="text-input"><option value="all">All tags</option></select>
-        <button id="bookmark-toggle" class="button button--sm" type="button" aria-pressed="false">Bookmarks</button>
+        <button id="bookmark-toggle" class="button button--sm" type="button" aria-pressed="false">
+          {% include icon.html name='bookmark' class='button__icon' %}
+          <span data-bookmark-toggle-label>Bookmarks</span>
+        </button>
       </div>
     </div>
 
@@ -286,9 +293,12 @@ seo:
     document.querySelectorAll('.bookmark-btn').forEach(function (button) {
       var slug = button.getAttribute('data-bookmark');
       var active = bookmarks.indexOf(slug) !== -1;
-      button.textContent = active ? 'Bookmarked' : 'Bookmark';
+      var label = button.getAttribute('data-bookmark-label') || 'this skill';
+      button.classList.toggle('is-saved', active);
       button.classList.toggle('is-copied', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      button.setAttribute('aria-label', (active ? 'Remove bookmark for ' : 'Bookmark ') + label);
+      button.setAttribute('title', active ? 'Remove bookmark' : 'Bookmark');
     });
   }
 
@@ -305,9 +315,10 @@ seo:
   });
 
   if (toggle) {
+    var toggleLabel = toggle.querySelector('[data-bookmark-toggle-label]');
     toggle.addEventListener('click', function () {
       showBookmarks = !showBookmarks;
-      toggle.textContent = showBookmarks ? 'Show all' : 'Bookmarks';
+      if (toggleLabel) { toggleLabel.textContent = showBookmarks ? 'Show all' : 'Bookmarks'; }
       toggle.setAttribute('aria-pressed', showBookmarks ? 'true' : 'false');
       filter();
     });

@@ -158,4 +158,6 @@ faq:
     a: "Because it is not a visual instruction. Generators respond to light, lens, background and framing, not to the word professional, and the word pushes some models toward the smooth, corporate, over-retouched look that makes a real person look wrong."
   - q: "What if I want a different background, like a plain coloured one?"
     a: "Say the exact colour in the context, for example a muted deep green, and the prompt will keep it behind the subject only. Keep the colour darker than the skin or lighter than the hair, otherwise the edges of the head disappear."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

@@ -129,4 +129,6 @@ faq:
     a: "Add the logo to the keep list explicitly and ask for it to stay readable. Better still, generate a clean version without the label and place the real label on top in an editor."
   - q: "Do I still need real photography?"
     a: "For the hero, a real photo is still safest, especially for anything regulated. The prompt is strongest for lifestyle, catalogue variation and detail shots that would otherwise cost a studio day."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

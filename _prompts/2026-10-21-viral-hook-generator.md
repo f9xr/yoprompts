@@ -144,4 +144,6 @@ faq:
     a: "Tell it the real length. Longer videos can carry a slower hook because the payoff is bigger, but the tension has to be maintained across more beats, and the scoring on tension should get harsher as the video gets longer."
   - q: "Is there a way to reuse a hook that already worked?"
     a: "Ask for variations of the winner rather than new hooks. Same promise, different shape. A hook that already performed can be re-shaped for a different audience without spending a new idea on it."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

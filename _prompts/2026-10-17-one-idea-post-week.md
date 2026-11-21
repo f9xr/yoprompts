@@ -133,4 +133,6 @@ faq:
     a: "Reuse the angles, not the captions. The spine stays the same idea said harder; every post gets a new hook and fresh proof, or the audience correctly decides you have run out of things to say."
   - q: "What if I do not have any numbers?"
     a: "Use honest measures: time saved, people helped, errors avoided, things you stopped doing. The plan marks any slot that needs proof you do not have yet, so you know exactly what to go and find."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

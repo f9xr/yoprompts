@@ -98,6 +98,8 @@ faq:
     a: "Define an event first. Without one, the sequence cannot suppress itself and will keep emailing active users."
   - q: "Do I need a plain-text version?"
     a: "Yes for the first email and for any email that should feel personal. It also helps deliverability and accessibility."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---
 Onboarding sequences fail when they optimise for opens instead of the first meaningful action. The prompt starts from one observable event and writes one email per obstacle, so the sequence stays short and each message has a job.
 

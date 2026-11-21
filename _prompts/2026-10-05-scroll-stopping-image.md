@@ -119,4 +119,6 @@ faq:
     a: "Ask it for the contrast map alone, before the rest of the teardown. Flat value ranges are almost always the cause, and fixing the values fixes the image even when the subject is unremarkable."
   - q: "Should I show it the image I want to compete with?"
     a: "Yes, as a layout reference rather than a style reference. Describe what the competing image does structurally, then ask for your subject under the same structure."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

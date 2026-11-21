@@ -126,4 +126,6 @@ faq:
     a: "Long enough to include the failed attempt and the result, short enough that a reader can find the question. Most posts land between 250 and 500 words."
   - q: "What if the subreddit removes it anyway?"
     a: "Ask the moderators which rule it broke before reposting. Rewriting the same draft for a different subreddit usually repeats the same mistake."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

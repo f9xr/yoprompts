@@ -125,4 +125,6 @@ faq:
     a: "It matters less than the title, subtitle, and keyword field on many stores, but it matters for conversion. Write it for the person who is already interested."
   - q: "Can I mention a competitor?"
     a: "Avoid competitor names in metadata. You can describe the alternative in general terms, but do not use a trademark you do not own."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

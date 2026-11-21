@@ -3,6 +3,10 @@
 
   Expects:
     include.role  short role label, e.g. "Skill creator"
+
+  Name, profile link and repository are derived from front matter, so the box
+  works on prompts, skills, MCP servers and category pages without per-page
+  markup.
 {%- endcomment -%}
 {%- assign author_name = page.creator | default: site.author.name -%}
 {%- assign author_role = include.role | default: "Author" -%}
@@ -11,24 +15,59 @@
 {%- if page.repo_url and page.repo_url contains "github.com" -%}
   {%- assign author_repo_path = page.repo_url | remove: "https://github.com/" | remove: ".git" -%}
   {%- assign author_repo_parts = author_repo_path | split: "/" -%}
-  {%- if author_repo_parts.size >= 1 -%}
+  {%- if author_repo_parts.size >= 2 -%}
+    {%- assign author_repo = author_repo_parts[0] | append: "/" | append: author_repo_parts[1] -%}
+  {%- elsif author_repo_parts.size == 1 -%}
     {%- assign author_repo = author_repo_parts[0] -%}
   {%- endif -%}
 {%- endif -%}
 {%- if author_url == nil and author_repo != "" -%}
-  {%- assign author_url = "https://github.com/" | append: author_repo -%}
+  {%- assign author_repo_owner = author_repo | split: "/" | first -%}
+  {%- assign author_url = "https://github.com/" | append: author_repo_owner -%}
 {%- endif -%}
 {%- assign author_words = author_name | split: " " -%}
 {%- capture author_initials -%}
   {%- for word in author_words -%}{{ word | slice: 0 }}{%- endfor -%}
 {%- endcapture -%}
+{%- comment -%}
+  A one-word name would leave a single initial, so fall back to the first
+  two letters of the name instead of a lone letter.
+{%- endcomment -%}
+{%- assign initials_length = author_initials | size -%}
+{%- if initials_length < 2 -%}
+  {%- assign author_initials = author_name | slice: 0, 2 -%}
+{%- endif -%}
+{%- assign author_origin = "F9XR Team" -%}
+{%- if page.creator and page.creator != site.author.name -%}
+  {%- assign author_origin = "Original creator" -%}
+{%- endif -%}
 <div class="author-box">
   <span class="author-box__avatar" aria-hidden="true">{{ author_initials | slice: 0, 2 | upcase }}</span>
-  <div>
-    <p class="author-box__name">{{ author_name }}</p>
-    <p class="author-box__role">{{ author_role }}. Every entry is reviewed by F9XR Team before publication.</p>
+  <div class="author-box__body">
+    <div class="author-box__head">
+      <p class="author-box__name">{{ author_name }}</p>
+      <span class="author-box__badge">
+        {% include icon.html name='badge-check' class='icon--xs' %}
+        Reviewed
+      </span>
+    </div>
+    <p class="author-box__role">{{ author_role }} &middot; {{ author_origin }}</p>
+    <p class="author-box__bio">Every entry is checked by a person before it is published. Sourced entries keep their original creator and licence.</p>
+    {%- if author_url or author_repo != "" -%}
+    <div class="author-box__links">
+      {%- if author_url -%}
+      <a class="author-box__link" href="{{ author_url }}" target="_blank" rel="noopener noreferrer">
+        {% include icon.html name='pen-line' class='icon--xs' %}
+        View profile
+      </a>
+      {%- endif -%}
+      {%- if author_repo != "" -%}
+      <a class="author-box__link" href="https://github.com/{{ author_repo }}" target="_blank" rel="noopener noreferrer">
+        {% include icon.html name='git-branch' class='icon--xs' %}
+        {{ author_repo }}
+      </a>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
   </div>
-  {%- if author_url %}
-  <a class="button button--sm author-box__link" href="{{ author_url }}" target="_blank" rel="noopener noreferrer">View profile</a>
-  {%- endif %}
 </div>

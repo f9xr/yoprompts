@@ -117,4 +117,6 @@ faq:
     a: "Within one session, most models hold five comfortably. Past that, paste the identity block again at the start of the next batch instead of assuming continuity."
   - q: "Can I use a photo of myself as the identity block?"
     a: "Yes, and for a self-portrait series it is the most reliable option. Keep the written block as well, because it tells the model what to look for rather than leaving it to interpret the photo."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

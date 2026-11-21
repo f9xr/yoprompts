@@ -136,4 +136,6 @@ faq:
     a: "Lead with the consequence, not the technology. The viewer needs to know what changes for them before they care how it works."
   - q: "Can I change the title after publishing?"
     a: "Yes, and it is often worth it. Change the title only when the new promise is still true for the video, then give it a few days before judging."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

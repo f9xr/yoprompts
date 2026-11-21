@@ -189,4 +189,6 @@ faq:
     a: "Not with this prompt. It is built for errors, where there is a concrete failure. For slow code, use the code-review-audit prompt, which reviews a whole file with performance and correctness in scope."
   - q: "Why does it refuse to suggest try-catch blocks?"
     a: "Because a try-catch around the failing line hides the failure and moves it somewhere worse, usually into a log nobody reads. It is a legitimate fix only when the failure is genuinely expected and recoverable, and it is not a fix for a null value that should never have been null."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

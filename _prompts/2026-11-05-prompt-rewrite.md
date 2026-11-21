@@ -98,6 +98,8 @@ faq:
     a: "Run the same test input through both versions and compare against your definition of done. A prompt is better only if the output is."
   - q: "What about system prompts?"
     a: "The same diagnosis applies, but keep persistent rules separate from the task. A system prompt should define behaviour, not carry every one-off instruction."
+  - q: "Can I reuse it every week?"
+    a: "Yes. Keep your standing context in a separate note and paste it in each time, so the prompt stays reusable and the output stays specific to the current task."
 ---
 Most prompt problems are not missing words. They are missing decisions: who the output is for, what done looks like, and what the model should do when a fact is absent.
 

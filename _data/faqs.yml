@@ -45,6 +45,10 @@
     a: "No. The directory lists tools independently. Each card links to the tool's own site, and inclusion is not an endorsement or a partnership."
   - q: "How do I find prompts for a specific tool?"
     a: "Open the tool's card and choose View prompts, or filter the prompt library by the same tool name."
+  - q: "Can I search the directory by what the tool does?"
+    a: "Yes. Tools are grouped by category such as chat, image, video, code, writing and research. Use the search field or the category filters to narrow the list."
+  - q: "How often is the directory updated?"
+    a: "Entries are reviewed as tools change pricing, features or ownership. Each card links to the tool's own site, so check there before you commit to a plan."
 
 "/ai-agent-skills/":
   - q: "What is an AI agent skill?"
@@ -77,6 +81,10 @@
     a: "No. Every technique works in a normal chat window with ChatGPT, Claude, Gemini or any similar assistant."
   - q: "Where can I find ready-made examples?"
     a: "The prompt library applies every technique here in a copy-ready prompt. Browse by category or search for the task you need."
+  - q: "Can I use the techniques in any AI tool?"
+    a: "Yes. They are writing patterns rather than product features, so ChatGPT, Claude, Gemini and similar assistants all support them."
+  - q: "Is there a prompt I can copy instead of writing my own?"
+    a: "Yes. The prompt library applies these techniques in copy-ready prompts, and each prompt page explains what to change for your own input."
 
 "/about/":
   - q: "Who publishes YoPrompts?"
@@ -85,6 +93,10 @@
     a: "A draft is run against two or more models with real input, revised until the common failure mode is gone, and then documented with usage steps, tips, example output and FAQs."
   - q: "Does YoPrompts use testimonials or sponsored rankings?"
     a: "No. The site does not fabricate testimonials or sell placements. Corrections and prompt submissions are reviewed by a human."
+  - q: "How do I report a correction?"
+    a: "Email hello@f9xr.org with the page and what is wrong. A person reviews it, and the page is updated with the fix rather than a correction notice."
+  - q: "Is YoPrompts affiliated with any AI provider?"
+    a: "No. It is an independent project. Prompts are tested against commercial models, but no provider funds, reviews or endorses the site."
 
 "/contact/":
   - q: "How do I contact F9XR Team?"
@@ -93,6 +105,10 @@
     a: "This is a small independent project, not a support desk. A week is a reasonable expectation, and replies are often sooner."
   - q: "Can you recover an AI provider account or a lost prompt?"
     a: "No. YoPrompts has no access to any AI provider account and cannot view, restore or recover your prompts or outputs."
+  - q: "Can I report a broken link or a typo?"
+    a: "Yes, and it is the most useful kind of email. Include the page URL and what you saw."
+  - q: "Do you accept guest posts or paid links?"
+    a: "No. The library is written in house and placements are not sold. The submit page explains how prompts are reviewed."
 
 "/submit-a-prompt/":
   - q: "How do I submit a prompt?"
@@ -101,6 +117,10 @@
     a: "Jailbreaks, guardrail bypasses, thin rewrites of existing prompts, promotional submissions and prompts whose only trick is length are declined."
   - q: "Will I get credit for a published prompt?"
     a: "Only if you want it. The team asks before publishing, and anonymous is a valid answer."
+  - q: "Can I submit a prompt I found elsewhere?"
+    a: "Only if you wrote it or have permission to share it. Submissions that copy someone else's prompt without credit are declined."
+  - q: "How do I know whether my prompt was accepted?"
+    a: "You get an email either way. Accepted prompts are edited to house style and published with usage steps and an FAQ filled in."
 
 "/privacy/":
   - q: "Does YoPrompts require an account or store personal data?"
@@ -109,6 +129,10 @@
     a: "Google Analytics 4 is strictly opt-in. No analytics script loads until you accept the consent banner, and declining keeps it off."
   - q: "How do I ask a privacy question?"
     a: "Email hello@f9xr.org. The privacy policy is maintained by F9XR Team and lists the data that may be collected when you consent."
+  - q: "Does the site store my search terms or filter choices?"
+    a: "No. Search and filters run in your browser and are never sent anywhere. Only your consent preference is saved, and it contains no identifier."
+  - q: "What happens to an email I send?"
+    a: "Your message and address are used to reply and nothing else. They are not added to a mailing list or shared with a third party."
 
 "/terms/":
   - q: "Can I use YoPrompts prompts in commercial work?"
@@ -117,6 +141,10 @@
     a: "No. Attribution is welcome but never required. No prompt here is copyleft or carries a link-back condition."
   - q: "Is there a warranty on the prompts?"
     a: "No. The site and prompts are provided as is, without warranty of any kind. Check the output before relying on it."
+  - q: "Can I republish a prompt on my own site?"
+    a: "Yes. There is no attribution requirement, though a link back is welcome. Do not republish the site's branding or present the library as your own."
+  - q: "Do the same terms cover agent skills and MCP servers?"
+    a: "No. Those entries belong to their original creators and carry their own licences, which are shown on each page."
 
 "/disclaimer/":
   - q: "Does a good prompt guarantee accurate output?"
@@ -125,6 +153,10 @@
     a: "Testing shows that a prompt reliably produces the intended structure and avoids common failure modes on named models. It does not verify factual claims or future model versions."
   - q: "Do I still need to fact-check the output?"
     a: "Yes. Treat every factual claim as unverified until you check it against a reliable source, especially in legal, medical or financial work."
+  - q: "Do prompts replace professional advice?"
+    a: "No. Legal, medical and financial output needs a qualified human review regardless of how good the prompt is."
+  - q: "Who is responsible for the output I publish?"
+    a: "You are. The site supplies the prompt; the facts, the claims and the final edit are yours to verify."
 
 "/cookies/":
   - q: "Does YoPrompts set cookies by default?"
@@ -133,6 +165,10 @@
     a: "A localStorage value named yoprompts_consent records whether you granted or denied analytics consent. It contains no identifier and never leaves your browser."
   - q: "How do I change my cookie choice?"
     a: "Open Cookie preferences from the footer or the cookie policy. You can accept or reject analytics at any time."
+  - q: "Which third party runs the analytics?"
+    a: "Google Analytics 4, and only after you accept. Nothing is loaded and no request is made while consent is declined or unanswered."
+  - q: "Do embedded comments set cookies?"
+    a: "Comments load from GitHub's Utterances app on detail pages only, and that service may set its own cookies once the thread loads."
 
 "/cookies/preferences/":
   - q: "How do I change my analytics choice?"
@@ -141,6 +177,10 @@
     a: "No third-party analytics script loads. The prompt library, search, filters and copy buttons work exactly as before."
   - q: "Does the site work without cookies?"
     a: "Yes. The site is static and the core features run in your browser. Consent storage only prevents the banner from reappearing."
+  - q: "Does my choice follow me to another device?"
+    a: "No. The preference is stored in this browser only, so set it again on each device you use."
+  - q: "Can I withdraw consent later?"
+    a: "Yes. Return to this page and reject analytics. The script is not loaded on later page views."
 
 "/html-sitemap/":
   - q: "What is the HTML sitemap for?"
@@ -149,6 +189,10 @@
     a: "Yes. jekyll-sitemap generates an XML sitemap for search engines, and robots.txt points to it. The HTML sitemap is for people."
   - q: "Why can some pages be missing from the sitemap?"
     a: "Pages marked noindex or excluded from search, such as the 404 page, are intentionally left out of indexing."
+  - q: "How often is the sitemap updated?"
+    a: "It is generated at build time from the published content, so it matches the site on every deployment."
+  - q: "Can I link to one section?"
+    a: "Yes. Each group has an anchor, so you can link straight to the prompts, skills, MCP servers or legal section."
 
 "/lab/":
   - q: "What can I do in the Prompt Lab?"
@@ -157,3 +201,7 @@
     a: "No. The tools run client-side. Pasted prompts, skill files and folder contents stay on your device."
   - q: "Do I need an account to use the lab tools?"
     a: "No. Open the lab and use any tool without signing in. Some tools require a modern browser with JavaScript enabled."
+  - q: "Which tools work offline?"
+    a: "The validator, generator, command builder and diff viewer run entirely in the page. The WebLLM playground needs a network connection the first time because it downloads a model."
+  - q: "Can I link directly to one tool?"
+    a: "Yes. Add a tool query to the URL, for example /lab/?tool=validator, and that tool opens first."

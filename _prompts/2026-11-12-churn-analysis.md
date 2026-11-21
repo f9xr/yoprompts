@@ -122,6 +122,8 @@ faq:
     a: "As leads, not conclusions. People give acceptable reasons, not accurate ones, and they answer after the decision is made. The prompt will compare the reason against the behaviour and flag the conflicts."
   - q: "How do I know the signal is causal?"
     a: "You usually do not, from observational data alone. The prompt names the confounders and proposes a test you can run in a quarter. That is the honest endpoint of a churn analysis."
+  - q: "How much data do I need to paste?"
+    a: "Enough to answer the question honestly. A representative sample with clear column names usually beats a full export, and the prompt will mark what it cannot conclude."
 ---
 
 Churn analyses usually end with a list of correlations and a slide that says "improve onboarding". This prompt separates logo, revenue, and usage churn, matches cohorts on tenure, and returns one hypothesis with a test attached.

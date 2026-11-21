@@ -117,4 +117,6 @@ faq:
     a: "Boring topics travel when the detail is concrete. A post about invoice software can beat a post about motivation if it names the exact mistake and the exact cost. Give the prompt a real incident, not a category."
   - q: "Do hashtags help on X?"
     a: "Rarely enough to justify the clutter. The prompt omits them so the character budget goes to the idea. Add one only if your audience already uses a specific community tag."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

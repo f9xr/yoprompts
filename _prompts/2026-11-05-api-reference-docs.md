@@ -106,6 +106,8 @@ faq:
     a: "Say that they are internal and who can call them. Do not publish a public auth section for an endpoint that is not public."
   - q: "What if the code and the spec disagree?"
     a: "Treat the code as the source of truth for behaviour and flag the disagreement. A spec that lies is worse than no spec."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---
 API docs fail in the gaps: the nullable field, the error the happy path never hits, and the rate limit discovered in production. Reading the tests and the error branches closes most of those gaps before the prose is written.
 

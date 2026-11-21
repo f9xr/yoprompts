@@ -139,4 +139,6 @@ faq:
     a: "Use a specific project and a small promise. A first talk about one concrete change is stronger than a broad talk about an industry."
   - q: "Do I need a slide deck to submit?"
     a: "Usually not, but a clear outline helps. If the conference asks for slides, send a short sample that shows the visual style, not the whole deck."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

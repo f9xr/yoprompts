@@ -100,4 +100,6 @@ faq:
     a: "The blocking items, yes. The design section is opinion by construction, and the refactor needs a human who knows the team's conventions."
   - q: "Does it work for test code?"
     a: "Less well. Test review needs different criteria (flakiness and false confidence rather than production failure) and the framing above will push it toward production concerns that do not apply."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

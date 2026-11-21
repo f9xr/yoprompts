@@ -115,4 +115,6 @@ faq:
     a: "Yes, and it suits paid well. Keep the strongest hook for the first three seconds, since paid platforms charge you for every second after that."
   - q: "What if my product has no obvious visual benefit?"
     a: "Then lead with the before state. Show the annoying problem in one shot, and the product becomes the visual benefit simply by resolving it."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

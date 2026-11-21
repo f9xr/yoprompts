@@ -95,6 +95,8 @@ faq:
     a: "Usually no. Link to a separate transcript page for accessibility and search, and keep the show notes scannable."
   - q: "What if the guest says something controversial?"
     a: "Quote accurately and attribute it. Do not soften the quote, and do not add context the guest did not provide."
+  - q: "Can I change the tone or audience?"
+    a: "Yes. Name the tone and the reader in the brief. The prompt keeps its structure and its no-invention rules, which are the parts that make a rewrite usable."
 ---
 Show notes are a navigation tool. Listeners use them to decide whether to press play and where to jump, and search engines use the specific names and topics to index the episode.
 

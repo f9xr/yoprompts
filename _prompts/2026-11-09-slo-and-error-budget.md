@@ -128,4 +128,6 @@ faq:
     a: "Two is usually enough: a fast burn for a sharp failure and a slow burn for a leak. More alerts than that tend to overlap, and overlapping alerts train people to silence them."
   - q: "Who owns the error budget policy?"
     a: "The engineering lead and the product lead jointly. The on-call engineer can report that the budget is spent, but cannot decide alone to stop feature work."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

@@ -128,4 +128,6 @@ faq:
     a: "Cheap film stock and drugstore developing drifted warm and green indoors. Accurate colour reads as digital, and the whole point is that this looks like it came from a roll picked up a week later."
   - q: "Does this work for daytime scenes?"
     a: "It can, as a harsh-sun version with blown sky and squinting faces, but the night flash is the signature. If you want the full effect, keep it indoors after dark."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

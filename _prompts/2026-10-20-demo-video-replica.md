@@ -140,4 +140,6 @@ faq:
     a: "You can, but then you are no longer replicating that demo. The point of this prompt is an exact copy of the production values; customise after you have a working replica, not before."
   - q: "What kind of product works best?"
     a: "Anything that sits on a table: electronics, cosmetics, bottles, tools. The set is built for a single hero object under studio light, so large or unstable products fight the framing."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

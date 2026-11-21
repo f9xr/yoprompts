@@ -142,4 +142,6 @@ faq:
     a: "Only to credit them, never to compare. Write about your work, and say plainly who else was involved, because a review that claims sole credit for shared work is the fastest way to lose your manager's trust."
   - q: "How long should it be?"
     a: "As long as the form allows and no longer. If there is no limit, aim for a page and a half, with the strongest result in the first three lines so it survives a skim."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

@@ -126,6 +126,8 @@ faq:
     a: "Only if the organic flow converts first. Paid traffic amplifies a working funnel and exposes a broken one faster."
   - q: "How do I know which proof to use?"
     a: "Use the proof that answers the most common objection. Rotate the format, not the claim, so the message stays consistent."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---
 
 This prompt replaces the launch checklist with a single message, a single metric, and a plan the team can actually staff. The stop rule is part of the design, not an afterthought.

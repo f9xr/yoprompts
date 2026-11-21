@@ -99,6 +99,8 @@ faq:
     a: "It can propose a rewrite and explain the tradeoff. Run it against a copy, compare the result sets, and review the plan before shipping."
   - q: "What about ORM-generated SQL?"
     a: "Paste the generated SQL and the ORM call. The fix may belong in the ORM query, not in the database."
+  - q: "How much data do I need to paste?"
+    a: "Enough to answer the question honestly. A representative sample with clear column names usually beats a full export, and the prompt will mark what it cannot conclude."
 ---
 Slow queries usually fail for one reason: the planner cannot use the path you assumed. The prompt reads the plan first because the plan is the evidence, and it returns the rewrite, the index, and the tradeoff together so the change can be reviewed.
 

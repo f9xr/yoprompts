@@ -124,4 +124,6 @@ faq:
     a: "Not in one box. A multi-figure pack needs its own packaging layout, and the model will usually give each figure a different scale. Shoot one per box and compose them together afterwards."
   - q: "What if the result looks like plastic but not vinyl?"
     a: "Add the seam line and the orange-peel texture explicitly. Vinyl reads as slightly soft and imperfect under a matte finish, while smooth glossy plastic reads as injection-moulded toy."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

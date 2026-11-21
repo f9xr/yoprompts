@@ -145,4 +145,6 @@ faq:
     a: "Say so. The prompt will mark retention as a gap and assign an owner rather than inventing a period. That gap is a real finding, and it is better to see it before publication."
   - q: "Should the policy name every vendor?"
     a: "Name the categories and, where the law requires it, the specific processors. The prompt will ask for the vendor list and keep the policy consistent with it, rather than naming a vendor the product does not use."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---

@@ -113,4 +113,6 @@ faq:
     a: "A slide worth returning to. A list, a reference, a method or a template that a person reaches for later is the difference between a like and a save."
   - q: "Why separate the caption from the slides?"
     a: "Because the slides have to work alone and the caption has to work as a paragraph. Repeating one in the other wastes the only place you have to add context."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

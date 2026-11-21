@@ -32,6 +32,16 @@
     });
 
     if (moveFocus) { tab.focus(); }
+
+    /* The active tool is reflected in the URL so a tool can be linked to
+       from elsewhere on the site, e.g. /lab/?tool=validator. */
+    if (window.history && window.history.replaceState) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('tool', name);
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      } catch (error) {}
+    }
   }
 
   labTabs.forEach(function (tab, index) {
@@ -65,44 +75,256 @@
     });
   });
 
-  /* Validator */
+  /* Deep link: ?tool=<name> or #<name> picks the starting tab. */
+  (function () {
+    var requested = '';
+    try {
+      var params = new URL(window.location.href).searchParams;
+      requested = (params.get('tool') || '').toLowerCase();
+    } catch (error) { requested = ''; }
+    if (!requested && window.location.hash) {
+      requested = window.location.hash.replace('#', '').toLowerCase();
+    }
+    if (!requested) { return; }
+    var target = labTabs.filter(function (tab) {
+      return tab.getAttribute('data-lab-tab') === requested;
+    })[0];
+    if (target) { activateLabTab(target, false); }
+  })();
+
+  /* Validator -----------------------------------------------------------
+     Runs on input (debounced) as well as on demand, and reports three
+     severities instead of a pass/fail. The checks mirror what the directory
+     applies to a submitted skill: front matter, required fields, length
+     limits, declared tools, body structure and risky shell commands. */
   var valInput = document.getElementById('val-input');
   var valResult = document.getElementById('val-result');
-  on(document.getElementById('val-run'), 'click', function () {
-    if (!valInput || !valResult) { return; }
+  var valMeter = document.getElementById('val-meter');
+  var valReport = '';
+  var valTimer = null;
+
+  var SAMPLE_SKILL = '---\nname: seo-audit-helper\ndescription: Audits a page for on-page SEO issues and returns a prioritised fix list with evidence for every finding.\nlicense: MIT\nallowed-tools:\n  - Read\n  - Grep\n---\n\n# SEO audit helper\n\n## Goal\n\nReview one page and report what is blocking it from ranking.\n\n## Workflow\n\n1. Read the page HTML.\n2. Check title, meta description, a single h1, and heading order.\n3. List findings with the element and the line that proves it.\n4. Rank findings by impact.\n\n## Rules\n\n- Quote the evidence for every finding.\n- Never invent a metric you did not measure.\n';
+
+  function countLines(text) {
+    return text ? text.split(/\r?\n/).length : 0;
+  }
+
+  function updateMeter() {
+    if (!valMeter || !valInput) { return; }
     var text = valInput.value || '';
+    valMeter.textContent = text.length.toLocaleString() + ' characters \u00b7 ' +
+      countLines(text).toLocaleString() + ' lines';
+  }
+
+  function validateSkill(text) {
     var errors = [];
     var warns = [];
-    var match = text.match(/^---\s*\n([\s\S]*?)\n---/);
-    if (!match) { errors.push('Missing front matter block (--- ... ---)'); }
-    else {
-      var fm = match[1];
-      if (!/^name\s*:/m.test(fm)) { errors.push('Missing required field: name'); }
-      if (!/^description\s*:/m.test(fm)) { errors.push('Missing required field: description'); }
-      var name = (fm.match(/^name\s*:\s*["\']?(.+?)["\']?\s*$/m) || [])[1] || '';
-      var desc = (fm.match(/^description\s*:\s*["\']?(.+?)["\']?\s*$/m) || [])[1] || '';
-      if (name && name.length > 64) { errors.push('name exceeds 64 characters (' + name.length + ')'); }
-      if (desc && desc.length > 1024) { errors.push('description exceeds 1024 characters (' + desc.length + ')'); }
-      if (!/^[a-z0-9-]+$/.test(name.replace(/["\']/g,''))) { warns.push('name should use lowercase letters, numbers and hyphens'); }
+    var passed = [];
+    var stats = {};
+    var match = text.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+
+    if (!match) {
+      errors.push('Missing front matter block. A SKILL.md starts with --- and closes with ---.');
+      return { errors: errors, warns: warns, passed: passed, stats: stats };
     }
-    if (!text.replace(/^---[\s\S]*?---/, '').trim()) { warns.push('No body instructions found after front matter'); }
-    valResult.innerHTML = '';
-    if (!errors.length && !warns.length) {
-      valResult.innerHTML = '<span class="ok">Valid. Front matter and basic structure look good.</span>';
+
+    passed.push('Front matter block is closed correctly.');
+
+    var fm = match[1];
+    var body = text.slice(match[0].length).trim();
+    var nameMatch = fm.match(/^name\s*:\s*(.+?)\s*$/m);
+    var descMatch = fm.match(/^description\s*:\s*([\s\S]*?)(?=\r?\n[a-zA-Z0-9_-]+\s*:|$)/m);
+    var name = nameMatch ? nameMatch[1].replace(/^["']|["']$/g, '') : '';
+    var desc = descMatch ? descMatch[1].replace(/^[|>]\s*/, '').replace(/^["']|["']$/g, '').replace(/\s+/g, ' ').trim() : '';
+
+    stats.name = name.length;
+    stats.description = desc.length;
+
+    if (!nameMatch) {
+      errors.push('Missing required field: name.');
+    } else if (!name) {
+      errors.push('The name field is empty.');
+    } else {
+      if (name.length > 64) { errors.push('name is ' + name.length + ' characters; the limit is 64.'); }
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) { warns.push('name should be lowercase letters, numbers and single hyphens.'); }
+      if (name.length <= 64 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) { passed.push('name is present and within the 64 character limit.'); }
+    }
+
+    if (!descMatch) {
+      errors.push('Missing required field: description.');
+    } else if (!desc) {
+      errors.push('The description field is empty.');
+    } else {
+      if (desc.length > 1024) { errors.push('description is ' + desc.length + ' characters; the limit is 1024.'); }
+      if (desc.length < 40) { warns.push('description is short (' + desc.length + ' characters). Say what the skill does and when to use it.'); }
+      if (desc.length >= 40 && desc.length <= 1024) { passed.push('description explains the job and stays within 1024 characters.'); }
+    }
+
+    var fmKeys = {};
+    fm.replace(/^([a-zA-Z0-9_-]+)\s*:/gm, function (_, key) {
+      fmKeys[key.toLowerCase()] = (fmKeys[key.toLowerCase()] || 0) + 1;
+      return _;
+    });
+    Object.keys(fmKeys).forEach(function (key) {
+      if (fmKeys[key] > 1) { warns.push('Duplicate front matter key: ' + key + '.'); }
+    });
+
+    var toolsMatch = fm.match(/^allowed-tools\s*:\s*([\s\S]*?)(?=\r?\n[a-zA-Z0-9_-]+\s*:|$)/m);
+    if (toolsMatch) {
+      var toolsBody = toolsMatch[1];
+      var toolItems = toolsBody.split(/\r?\n/).map(function (line) {
+        return line.replace(/^\s*-\s*/, '').replace(/^\s*/, '').trim();
+      }).filter(Boolean);
+      var inlineTools = toolsBody.replace(/^\s*\[/, '').replace(/\]\s*$/, '').split(',').map(function (item) {
+        return item.replace(/["']/g, '').trim();
+      }).filter(Boolean);
+      var toolCount = /^\s*\[/.test(toolsBody) ? inlineTools.length : toolItems.length;
+      stats.tools = toolCount;
+      if (!toolCount) { warns.push('allowed-tools is declared but lists no tools.'); }
+      else { passed.push(toolCount + ' allowed tool' + (toolCount === 1 ? '' : 's') + ' declared.'); }
+    } else {
+      stats.tools = 0;
+      warns.push('No allowed-tools field. Declaring the minimum tools keeps the skill reviewable.');
+    }
+
+    if (!body) {
+      errors.push('No instruction body after the front matter.');
+    } else {
+      if (!/^#{1,3}\s/m.test(body)) { warns.push('Body has no Markdown heading. A heading or two makes the skill easier to scan.'); }
+      else { passed.push('Instruction body has a Markdown heading.'); }
+      if (body.split(/\s+/).filter(Boolean).length < 30) { warns.push('Body is very short. Skills usually need a goal, a workflow and rules.'); }
+    }
+
+    var risky = [
+      { pattern: /\bsudo\b/, label: 'sudo' },
+      { pattern: /rm\s+-rf\s+[\/\~\*]/, label: 'rm -rf' },
+      { pattern: /chmod\s+777/, label: 'chmod 777' },
+      { pattern: /curl[^\n|]*\|\s*(ba)?sh/, label: 'curl piped into a shell' },
+      { pattern: /wget[^\n|]*\|\s*(ba)?sh/, label: 'wget piped into a shell' }
+    ];
+    risky.forEach(function (rule) {
+      if (rule.pattern.test(text)) { warns.push('Possible risky command: ' + rule.label + '.'); }
+    });
+
+    return { errors: errors, warns: warns, passed: passed, stats: stats };
+  }
+
+  function renderReport(report, text) {
+    if (!valResult) { return; }
+    if (!text.trim()) {
+      valResult.innerHTML = '';
+      valReport = '';
       return;
     }
-    if (errors.length) {
-      var ul = document.createElement('ul');
-      errors.forEach(function (e) { var li = document.createElement('li'); li.className='bad'; li.textContent = e; ul.appendChild(li); });
-      valResult.appendChild(ul);
+
+    var checks = report.errors.length + report.warns.length + report.passed.length;
+    var score = checks ? Math.round((report.passed.length / checks) * 100) : 0;
+    var state = report.errors.length ? 'is-error' : (report.warns.length ? 'is-warn' : 'is-good');
+    var verdict = report.errors.length
+      ? report.errors.length + ' error' + (report.errors.length === 1 ? '' : 's') + ' to fix'
+      : (report.warns.length ? 'Valid, with ' + report.warns.length + ' suggestion' + (report.warns.length === 1 ? '' : 's') : 'Valid SKILL.md');
+
+    var html = '<div class="lab-verdict ' + state + '">' +
+      '<span class="lab-verdict__label">' + (report.errors.length ? 'Needs work' : (report.warns.length ? 'Passes with notes' : 'Passes')) + '</span>' +
+      '<span class="lab-verdict__text">' + escapeHtml(verdict) + '</span>' +
+      '<span class="lab-verdict__score">' + score + '%</span>' +
+    '</div>';
+
+    html += '<div class="lab-counts">' +
+      '<span class="lab-count lab-count--bad">' + report.errors.length + ' errors</span>' +
+      '<span class="lab-count lab-count--warn">' + report.warns.length + ' warnings</span>' +
+      '<span class="lab-count lab-count--ok">' + report.passed.length + ' passed</span>' +
+      '<span class="lab-count">' + (report.stats.name || 0) + '/64 name</span>' +
+      '<span class="lab-count">' + (report.stats.description || 0) + '/1024 description</span>' +
+      '<span class="lab-count">' + (report.stats.tools || 0) + ' tools</span>' +
+    '</div>';
+
+    if (report.errors.length) {
+      html += '<h3>Errors</h3><ul class="lab-issues lab-issues--bad">' + report.errors.map(function (item) {
+        return '<li>' + escapeHtml(item) + '</li>';
+      }).join('') + '</ul>';
     }
-    if (warns.length) {
-      var ul2 = document.createElement('ul');
-      warns.forEach(function (e) { var li = document.createElement('li'); li.textContent = e; ul2.appendChild(li); });
-      valResult.appendChild(ul2);
+    if (report.warns.length) {
+      html += '<h3>Warnings</h3><ul class="lab-issues lab-issues--warn">' + report.warns.map(function (item) {
+        return '<li>' + escapeHtml(item) + '</li>';
+      }).join('') + '</ul>';
     }
+    if (report.passed.length) {
+      html += '<h3>Passed</h3><ul class="lab-issues lab-issues--ok">' + report.passed.map(function (item) {
+        return '<li>' + escapeHtml(item) + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    valResult.innerHTML = html;
+
+    valReport = [
+      'SKILL.md validation report',
+      'Score: ' + score + '%',
+      'Errors: ' + report.errors.length,
+      'Warnings: ' + report.warns.length,
+      'Passed: ' + report.passed.length,
+      '',
+      'ERRORS',
+      report.errors.length ? report.errors.map(function (item) { return '- ' + item; }).join('\n') : '- none',
+      '',
+      'WARNINGS',
+      report.warns.length ? report.warns.map(function (item) { return '- ' + item; }).join('\n') : '- none',
+      '',
+      'PASSED',
+      report.passed.length ? report.passed.map(function (item) { return '- ' + item; }).join('\n') : '- none',
+      ''
+    ].join('\n');
+  }
+
+  function runValidator() {
+    if (!valInput) { return; }
+    var text = valInput.value || '';
+    updateMeter();
+    if (!text.trim()) {
+      if (valResult) { valResult.innerHTML = '<span class="profiler-output">Paste a SKILL.md file to validate it.</span>'; }
+      valReport = '';
+      return;
+    }
+    renderReport(validateSkill(text), text);
+  }
+
+  if (valInput) {
+    on(valInput, 'input', function () {
+      updateMeter();
+      window.clearTimeout(valTimer);
+      valTimer = window.setTimeout(runValidator, 300);
+    });
+    on(valInput, 'paste', function () { window.setTimeout(runValidator, 60); });
+    on(valInput, 'keydown', function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        event.preventDefault();
+        runValidator();
+      }
+    });
+  }
+
+  on(document.getElementById('val-run'), 'click', runValidator);
+  on(document.getElementById('val-sample'), 'click', function () {
+    if (!valInput) { return; }
+    valInput.value = SAMPLE_SKILL;
+    runValidator();
+    valInput.focus();
   });
-  on(document.getElementById('val-clear'), 'click', function () { if (valInput) { valInput.value=''; } if (valResult) { valResult.innerHTML=''; } });
+  on(document.getElementById('val-copy'), 'click', function () {
+    if (valReport && YOP.copyAndFlash) { YOP.copyAndFlash(this, valReport); }
+    else if (valResult && YOP.copyAndFlash) { YOP.copyAndFlash(this, valResult.textContent); }
+  });
+  on(document.getElementById('val-download'), 'click', function () {
+    if (valReport && YOP.download) { YOP.download('skill-md-report.txt', valReport); }
+  });
+  on(document.getElementById('val-clear'), 'click', function () {
+    if (valInput) { valInput.value = ''; }
+    if (valResult) { valResult.innerHTML = ''; }
+    valReport = '';
+    updateMeter();
+    if (valInput) { valInput.focus(); }
+  });
+  updateMeter();
 
   /* Generator */
   on(document.getElementById('gen-run'), 'click', function () {

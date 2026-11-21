@@ -188,4 +188,6 @@ faq:
     a: "Almost always because tokens were changed after generation instead of before. Fix the :root values, regenerate, and delete any hardcoded colours the model left behind."
   - q: "How faithful is it to my reference layout?"
     a: "Faithful when you give it the section order and spacing as text. From a screenshot it approximates the look and loses the rhythm, and the rhythm is the part that makes a layout feel designed rather than assembled."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

@@ -144,4 +144,6 @@ faq:
     a: "Yes. Prices are server-authoritative in paise, signatures are verified, and UPI/cards/netbanking are supported via Razorpay in test/live modes."
   - q: "What about spam on the contact form?"
     a: "Honeypot field + rate limiting + server-side validation with Zod."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

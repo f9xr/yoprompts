@@ -140,4 +140,6 @@ faq:
     a: "Give it the numbers with their units and the period they cover, and ask for [NEEDS DATA] anywhere the source is silent. It will not invent figures, so any gap shows up as a visible marker you can fill."
   - q: "Should I give it my slide template?"
     a: "Not for structure, which is what this prompt is for. Once you have the structure, apply the template. Mixing the two at once tends to produce a deck that fits the template and says nothing."
+  - q: "Can I use my own slide template?"
+    a: "Yes. Describe the structure you already use and the prompt will follow it instead of imposing one of its own."
 ---

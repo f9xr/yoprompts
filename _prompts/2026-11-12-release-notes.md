@@ -121,6 +121,8 @@ faq:
     a: "Only in a developer changelog where readers trace work. In customer-facing notes, numbers add noise. The prompt drops them from the prose and keeps the change description."
   - q: "What about security fixes?"
     a: "State that a security issue was fixed and whether users must act, but do not publish exploit details before the patch is widely deployed. The prompt will keep the entry factual and leave the disclosure timeline to you."
+  - q: "Can I change the tone or audience?"
+    a: "Yes. Name the tone and the reader in the brief. The prompt keeps its structure and its no-invention rules, which are the parts that make a rewrite usable."
 ---
 
 Release notes are the cheapest trust-building surface a product has and the one most often generated from commit titles. This prompt rewrites the change list into outcomes, moves breaking changes to the top, and keeps the whole thing short.

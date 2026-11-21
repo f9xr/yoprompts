@@ -124,4 +124,6 @@ faq:
     a: "Use any honest measure: time saved, people helped, revenue touched, errors avoided. A small true number beats a grand invented one, and the prompt will ask rather than guess."
   - q: "Can I use this for a cover letter too?"
     a: "Yes. Paste the letter with the resume and ask it to roast both. The same rule applies: evidence over adjectives, and one clear reason to pick you."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

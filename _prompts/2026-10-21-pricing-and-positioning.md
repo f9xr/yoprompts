@@ -204,4 +204,6 @@ faq:
     a: "Not as part of this. It is a separate decision with a separate risk, and mixing it with a repositioning makes both harder to read. Grandfather existing customers, test the new price with new ones, and decide on existing accounts once you know the new price is not shrinking the base."
   - q: "What if my competitors are much cheaper?"
     a: "That is only a problem if you are selling the same thing to the same buyer. Steps 1 and 2 are where you find out whether you are. If the answer is that you are, competing on price is the only option left and it is worth knowing that before you set anything."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---

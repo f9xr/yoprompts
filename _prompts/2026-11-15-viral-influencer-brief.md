@@ -95,4 +95,6 @@ faq:
     a: "Approve the hook and the beats, not the words. Script approval is how briefs turn into teleprompter reads, and the resulting video performs like a display ad with a person in it."
   - q: "Does this work for B2B creators?"
     a: "Yes, with one change: the non-negotiables usually include a category definition rather than a product claim, because the audience does not know the problem is a category yet."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

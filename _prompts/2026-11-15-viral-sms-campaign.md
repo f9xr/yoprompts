@@ -100,4 +100,6 @@ faq:
     a: "They cost characters and, in marketing messages from unfamiliar senders, they raise the spam read. Use them only if your audience already texts you that way."
   - q: "How often can I message a customer?"
     a: "Fewer times than email, and never on consecutive days unless the trigger is genuinely urgent (a delivery, a failed payment, a booking that starts today). Fourteen days should hold no more than three marketing messages."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

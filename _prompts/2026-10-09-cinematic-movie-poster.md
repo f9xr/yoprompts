@@ -120,4 +120,6 @@ faq:
     a: "Shorten it, state it plainly, then generate the poster without the title and add the words yourself. A real font over the top beats a generated false start every time."
   - q: "Can I do a series of posters?"
     a: "Yes, and you should reuse the same title treatment and billing block across them. A consistent type style is what makes a set read as a franchise rather than unrelated images."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

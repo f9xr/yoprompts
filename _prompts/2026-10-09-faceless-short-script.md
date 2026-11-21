@@ -130,4 +130,6 @@ faq:
     a: "Pick the shortest length that still delivers the payoff. Most faceless scripts are padded to reach a target, and the padding is what makes people swipe away."
   - q: "Can I use this for longer videos?"
     a: "The beat structure scales, but the hook rules do not. Long-form rewards a slower setup, and a hook built for two seconds feels frantic past a minute."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

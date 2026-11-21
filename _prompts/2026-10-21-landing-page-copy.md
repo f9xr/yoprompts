@@ -178,4 +178,6 @@ faq:
     a: "Leave it out and let the [NEEDS PROOF] markers show you where it would go. Faked proof is the fastest way to lose trust in the exact section that exists to create it, and it is usually the first thing a sceptic checks."
   - q: "Should I write it in my brand voice?"
     a: "Give it three or four sentences of your existing writing as context and it will match the register without copying your sentences. Without a sample, it defaults to plain and direct, which is a reasonable starting point for a page that is trying to be understood in under 20 seconds."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

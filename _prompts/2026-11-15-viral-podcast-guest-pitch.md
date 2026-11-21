@@ -96,4 +96,6 @@ faq:
     a: "Use the form and paste the same pitch. The form is a filter, not a different conversation, and the episode-specific detail is what gets it past the filter."
   - q: "Is it worth pitching shows with a small audience?"
     a: "Often yes. Small shows in a narrow niche book faster, ask better questions, and their listeners are the ones who buy. Pitch the show whose audience you want, not the biggest logo."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

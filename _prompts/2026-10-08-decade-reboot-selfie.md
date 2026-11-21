@@ -124,4 +124,6 @@ faq:
     a: "You skipped the materials step. A filter changes colour only; an era changes colour, grain, halation and light together. Ask for the grain and the shadow colour first and the filter look disappears."
   - q: "Should I ask for the date stamp?"
     a: "Only if the target year printed one. A real date stamp on an image that never had one is the fastest way to look fake, so let the era read decide."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

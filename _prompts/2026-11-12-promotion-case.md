@@ -150,4 +150,6 @@ faq:
     a: "Draft it, then hand it to your manager. Committees expect the manager's voice, and a self-written packet that reads as self-promotion gets discounted. The prompt writes the argument as your manager would say it, which is the version that travels."
   - q: "How far back should the evidence go?"
     a: "Twelve to eighteen months, with the strongest work in the most recent two quarters. Older wins suggest you have not operated at that level lately, which is the opposite of the case you are making."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

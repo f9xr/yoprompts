@@ -114,6 +114,8 @@ faq:
     a: "That is the best time to use it. Write the native versions before the original ships, then let the original carry the long version and the posts carry the idea."
   - q: "Should every version link back to the original?"
     a: "Only where a link is natural. A post that exists to drive a click reads worse than a post that stands alone. Put the link in the newsletter and the video description, not in every line."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---
 
 Repurposing fails when the same caption is copied across channels. This prompt fixes the constraint first, then rebuilds the format for each platform instead of shortening the original.

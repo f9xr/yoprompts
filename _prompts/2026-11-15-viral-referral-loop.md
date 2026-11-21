@@ -97,4 +97,6 @@ faq:
     a: "Hold out a cohort for four weeks with no referral prompt and compare referral-attributed signups. If the lift is under 20% of the volume, you are paying for referrals you already had."
   - q: "What about affiliate programmes instead?"
     a: "Affiliates are paid acquisition with a commission; referral loops are retention mechanics. If your referrers are strangers with audiences, you want an affiliate programme and should not call it a referral loop."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---

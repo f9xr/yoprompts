@@ -161,4 +161,6 @@ faq:
     a: "Yes, and it is at its best on the causal part. Give it your argument as a claim and it will separate what your evidence supports from what you have added, which is usually where the reasoning is weakest."
   - q: "Why does it distinguish unsupported from false?"
     a: "Because they lead to different actions. Unsupported means nobody has looked, so it might turn out to be true and worth pursuing. False means it has been checked and does not hold. A fact-checker that collapses the two makes readers distrust every verdict, including the correct ones."
+  - q: "What if my sources are thin?"
+    a: "Say so in the brief. The prompt is written to list the gaps rather than pad them, which is more useful than a confident summary built on one source."
 ---

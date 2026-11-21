@@ -132,4 +132,6 @@ faq:
     a: "Say so. The matrix will mark those cells as needs evidence rather than filling them with a claim. Run a demo, a pilot, or a customer interview before spending on the angle."
   - q: "How many concepts should I actually produce?"
     a: "Six is enough to compare. More usually means the matrix is vague. The point is to kill weak angles early, not to fill a folder."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

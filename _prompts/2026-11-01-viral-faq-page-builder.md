@@ -110,6 +110,8 @@ faq:
     a: "Put the questions that block a purchase on the product page. Move long-tail and support questions to a dedicated page, then link between them."
   - q: "Can I use AI to generate the questions?"
     a: "Use it to cluster and rewrite, not to invent. Start from support tickets, sales calls, and search queries, then let the model shape the answers."
+  - q: "Does it need paid SEO tools?"
+    a: "No. Paste the page copy, the SERP you are looking at, or a keyword list you already have. The prompt works from that input and marks what it cannot verify."
 ---
 
 FAQ pages fail in two ways: they answer questions nobody asked, or they give a vague answer that sounds safe and helps no one. This prompt starts from real questions and forces a direct first sentence.

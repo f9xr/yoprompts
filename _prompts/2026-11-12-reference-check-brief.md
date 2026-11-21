@@ -135,4 +135,6 @@ faq:
     a: "Yes, if the work is relevant and the relationship was real. Say what the arrangement was, because a referee who has to explain the context on the call is less convincing."
   - q: "How many references should I have ready?"
     a: "Three strong ones, plus one spare. Give exactly what the company asks for and keep the spare in reserve in case someone is unreachable, rather than sending a longer list to look thorough."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

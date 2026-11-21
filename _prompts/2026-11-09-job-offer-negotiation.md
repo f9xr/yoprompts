@@ -138,4 +138,6 @@ faq:
     a: "Treat it as a separate conversation with its own unknowns: valuation, refresh policy, and vesting. The prompt will flag when the equity needs a specialist rather than pretending a percentage is comparable across companies."
   - q: "Can this hurt the relationship?"
     a: "A collaborative ask usually improves it, because it shows you are serious. A bluff or an ultimatum can damage it. The prompt is written to keep the tone collaborative and to remove threats from the script."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

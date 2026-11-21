@@ -103,4 +103,6 @@ faq:
     a: "It will give you a framework, but company specifics are where fabrication concentrates. Treat every number it produces about a named company as a hypothesis to verify."
   - q: "How long should I allow?"
     a: "Fill the context in two minutes. Let it run once, then expect one more pass to correct or deepen the weakest section. That second pass is where the real value appears."
+  - q: "What if my sources are thin?"
+    a: "Say so in the brief. The prompt is written to list the gaps rather than pad them, which is more useful than a confident summary built on one source."
 ---

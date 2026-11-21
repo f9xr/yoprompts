@@ -90,4 +90,6 @@ faq:
     a: "Because five distinct angles cover the intents. A sixth is usually a reworded third, and repeated designs compete with each other in the same query."
   - q: "Can I use the same overlay text on different graphics?"
     a: "No. Identical text across pins makes them near-duplicates, and Pinterest favours one of them. Change the angle, not just the font."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

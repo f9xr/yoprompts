@@ -368,11 +368,30 @@ layout: default
     {%- endif %}
 
     {%- if category_url != "" and page.category %}
-        <section class="detail-section" aria-labelledby="related-category-title">
-      <h2 class="display-sm detail-section__title" id="related-category-title">Related category</h2>
-      <p class="body-sm detail-section__copy">Browse more skills filed under <a class="link-inline" href="{{ category_url | relative_url }}">{{ category_label }}</a>.</p>
-        </section>
-        {%- endif %}
+    {%- assign current_category = site.data.skill_categories | where: "slug", page.category | first -%}
+    <section class="detail-section" aria-labelledby="related-category-title">
+      <h2 class="display-sm detail-section__title" id="related-category-title">Related categories</h2>
+      <p class="body-sm detail-section__copy">This skill is filed under <a class="link-inline" href="{{ category_url | relative_url }}">{{ category_label }}</a>. Browse that category or a nearby one.</p>
+      <div class="category-grid category-grid--related">
+        {%- if current_category -%}
+          {%- assign current_count = site.skills | where: "category", page.category | size -%}
+          {%- assign current_category_url = category_url | relative_url -%}
+          {% include category-card.html category=current_category url=current_category_url count=current_count unit="skill" heading_tag="h3" %}
+        {%- endif -%}
+        {%- assign sibling_shown = 0 -%}
+        {%- for sibling in site.data.skill_categories -%}
+          {%- if sibling.slug != page.category and sibling_shown < 3 -%}
+            {%- assign sibling_count = site.skills | where: "category", sibling.slug | size -%}
+            {%- if sibling_count > 0 -%}
+              {%- assign sibling_url = '/ai-agent-skills/category/' | append: sibling.slug | append: '/' | relative_url -%}
+              {% include category-card.html category=sibling url=sibling_url count=sibling_count unit="skill" heading_tag="h3" %}
+              {%- assign sibling_shown = sibling_shown | plus: 1 -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif %}
 
         {%- include detail-extras.html -%}
 

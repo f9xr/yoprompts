@@ -134,4 +134,6 @@ faq:
     a: "Rarely. Dual axes let you imply a relationship by choosing scales. Use two stacked charts with a shared x-axis instead."
   - q: "How long should the annotation be?"
     a: "One sentence with the number that matters. If it needs a paragraph, the chart is carrying too much or the finding is not visual."
+  - q: "How much data do I need to paste?"
+    a: "Enough to answer the question honestly. A representative sample with clear column names usually beats a full export, and the prompt will mark what it cannot conclude."
 ---

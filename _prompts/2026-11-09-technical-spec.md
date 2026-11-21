@@ -156,4 +156,6 @@ faq:
     a: "Write down the options you rejected anyway. The value of the spec is the record of why the chosen path won, and that record is what prevents the same debate next quarter."
   - q: "Who should review it?"
     a: "The people who will operate it and the people who own the interfaces it touches. The prompt names the open questions and owners, which makes the review list obvious."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

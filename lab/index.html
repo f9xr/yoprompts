@@ -33,28 +33,69 @@ seo:
       </div>
     </div>
 
+    <div class="lab-stats">
+      <div class="lab-stat"><span class="lab-stat__icon">{% include icon.html name='flask' class='icon--sm' %}</span><span class="lab-stat__n">10</span><span class="eyebrow-mono eyebrow-mono--muted">Tools</span></div>
+      <div class="lab-stat"><span class="lab-stat__icon">{% include icon.html name='shield-check' class='icon--sm' %}</span><span class="lab-stat__n">100%</span><span class="eyebrow-mono eyebrow-mono--muted">Client-side</span></div>
+      <div class="lab-stat"><span class="lab-stat__icon">{% include icon.html name='zap' class='icon--sm' %}</span><span class="lab-stat__n">0</span><span class="eyebrow-mono eyebrow-mono--muted">Uploads</span></div>
+      <div class="lab-stat"><span class="lab-stat__icon">{% include icon.html name='keyboard' class='icon--sm' %}</span><span class="lab-stat__n"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span class="eyebrow-mono eyebrow-mono--muted">Run active tool</span></div>
+    </div>
+
     <div class="lab-tabs" role="tablist" aria-label="Lab tools">
-      <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" data-lab-tab="validator">SKILL.md validator</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="generator">Config to SKILL.md</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="cli">Command builder</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="mcp">MCP scaffold</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="diff">Diff viewer</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="readme">README to SKILL.md</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="auditor">Local folder auditor</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="playground">WebLLM playground</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="calculator">Cost estimator</button>
-      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="profiler">Performance profiler</button>
+      <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" data-lab-tab="validator">{% include icon.html name='file-check' class='lab-tab__icon' %}<span>SKILL.md validator</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="generator">{% include icon.html name='sparkles' class='lab-tab__icon' %}<span>Config to SKILL.md</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="cli">{% include icon.html name='terminal' class='lab-tab__icon' %}<span>Command builder</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="mcp">{% include icon.html name='plug' class='lab-tab__icon' %}<span>MCP scaffold</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="diff">{% include icon.html name='git-compare' class='lab-tab__icon' %}<span>Diff viewer</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="readme">{% include icon.html name='book-open' class='lab-tab__icon' %}<span>README to SKILL.md</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="auditor">{% include icon.html name='folder-search' class='lab-tab__icon' %}<span>Local folder auditor</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="playground">{% include icon.html name='bot' class='lab-tab__icon' %}<span>WebLLM playground</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="calculator">{% include icon.html name='calculator' class='lab-tab__icon' %}<span>Cost estimator</span></button>
+      <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="profiler">{% include icon.html name='gauge' class='lab-tab__icon' %}<span>Performance profiler</span></button>
     </div>
 
     <!-- Validator -->
     <section class="lab-panel" data-lab-panel="validator">
       <div class="lab-grid">
         <article class="lab-card lab-card--wide">
-          <h2 class="lab-card__title">SKILL.md front matter validator</h2>
-          <p class="lab-card__intro">Paste a SKILL.md file. The checker enforces common fields, name/description limits and basic formatting.</p>
-          <div class="lab-field"><label for="val-input">Paste SKILL.md</label><textarea id="val-input" rows="14" placeholder="---&#10;name: my-skill&#10;description: ...&#10;---"></textarea></div>
-          <div class="lab-actions"><button class="button button--sm" type="button" id="val-run">Validate</button><button class="button button--sm" type="button" id="val-clear">Clear</button></div>
-          <div class="lab-result" id="val-result"></div>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='file-check' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">SKILL.md validator</h2>
+              <p class="lab-card__intro">Validate as you type. Checks front matter, name and description limits, tool declarations, body structure and risky shell commands.</p>
+            </div>
+          </div>
+          <div class="lab-field">
+            <label for="val-input">Paste SKILL.md</label>
+            <textarea id="val-input" rows="16" spellcheck="false" placeholder="---&#10;name: my-skill&#10;description: ...&#10;---"></textarea>
+            <p class="lab-meter" id="val-meter" aria-live="off">0 characters &middot; 0 lines</p>
+          </div>
+          <div class="lab-actions">
+            <button class="button button--sm" type="button" id="val-run">{% include icon.html name='play' class='button__icon' %}Validate</button>
+            <button class="button button--sm" type="button" id="val-sample">Load example</button>
+            <button class="button button--sm" type="button" id="val-copy">{% include icon.html name='copy' class='button__icon' %}Copy report</button>
+            <button class="button button--sm" type="button" id="val-download">{% include icon.html name='download' class='button__icon' %}Download report</button>
+            <button class="button button--sm" type="button" id="val-clear">{% include icon.html name='rotate-ccw' class='button__icon' %}Reset</button>
+            <span class="lab-hint">Runs automatically &middot; <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+          </div>
+          <div class="lab-result" id="val-result" aria-live="polite"></div>
+        </article>
+        <article class="lab-card">
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='list-checks' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">What gets checked</h2>
+              <p class="lab-card__intro">The same rules the directory applies before a skill is listed.</p>
+            </div>
+          </div>
+          <ul class="lab-checklist">
+            <li>{% include icon.html name='check' class='icon--xs' %}Front matter block opens and closes</li>
+            <li>{% include icon.html name='check' class='icon--xs' %}<code>name</code> present, lowercase, 64 characters or fewer</li>
+            <li>{% include icon.html name='check' class='icon--xs' %}<code>description</code> present, 1024 characters or fewer</li>
+            <li>{% include icon.html name='check' class='icon--xs' %}Allowed tools declared as a list</li>
+            <li>{% include icon.html name='check' class='icon--xs' %}Instructions body is not empty</li>
+            <li>{% include icon.html name='check' class='icon--xs' %}Flags risky commands such as <code>sudo</code> or <code>rm -rf</code></li>
+          </ul>
+          <p class="lab-card__note">{% include icon.html name='shield-check' class='icon--xs' %}Nothing is uploaded. The file is parsed in this tab.</p>
         </article>
       </div>
     </section>
@@ -63,7 +104,12 @@ seo:
     <section class="lab-panel" data-lab-panel="generator" hidden>
       <div class="lab-grid">
         <article class="lab-card lab-card--wide">
-          <h2 class="lab-card__title">Config to SKILL.md builder</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='sparkles' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Config to SKILL.md builder</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Fill in the form and generate a starter SKILL.md with required front matter.</p>
           <div class="lab-split">
             <div class="lab-field"><label for="gen-name">Name (max 64)</label><input id="gen-name" maxlength="64" placeholder="seo-audit-helper"></div>
@@ -82,7 +128,12 @@ seo:
     <section class="lab-panel" data-lab-panel="cli" hidden>
       <div class="lab-grid">
         <article class="lab-card">
-          <h2 class="lab-card__title">Install command builder</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='terminal' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Install command builder</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Build a copy-ready Skills CLI command from owner/repo and a skill name.</p>
           <div class="lab-field"><label for="cli-repo">Repository (owner/repo)</label><input id="cli-repo" placeholder="vercel-labs/agent-skills"></div>
           <div class="lab-field"><label for="cli-skill">Skill name (optional)</label><input id="cli-skill" placeholder="react-best-practices"></div>
@@ -91,7 +142,12 @@ seo:
           <div class="lab-result" id="cli-result"></div>
         </article>
         <article class="lab-card">
-          <h2 class="lab-card__title">Session install history</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='clock' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Session install history</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Tracks clicks on "Copy install" and install command actions for this browser tab.</p>
           <ul class="lab-result" data-install-history></ul>
         </article>
@@ -102,7 +158,12 @@ seo:
     <section class="lab-panel" data-lab-panel="mcp" hidden>
       <div class="lab-grid">
         <article class="lab-card">
-          <h2 class="lab-card__title">MCP scaffold exporter</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='plug' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">MCP scaffold exporter</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Download a minimal Node.js or Python MCP server template for a skill.</p>
           <div class="lab-field"><label for="mcp-slug">Skill slug</label><input id="mcp-slug" placeholder="seo-audit"></div>
           <div class="lab-field"><label for="mcp-title">Skill title</label><input id="mcp-title" placeholder="SEO Audit"></div>
@@ -110,7 +171,12 @@ seo:
           <div class="lab-actions"><button class="button button--sm" type="button" data-mcp-export="js" data-slug-input="mcp-slug" data-title-input="mcp-title" data-repo-input="mcp-repo">Download Node.js</button><button class="button button--sm" type="button" data-mcp-export="python" data-slug-input="mcp-slug" data-title-input="mcp-title" data-repo-input="mcp-repo">Download Python</button></div>
         </article>
         <article class="lab-card">
-          <h2 class="lab-card__title">Zip bundle (planned)</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='folder' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Zip bundle (planned)</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Selecting skills on a listing is the starting point. Exporting a zip from static pages is limited; use the CLI or this scaffold for now.</p>
         </article>
       </div>
@@ -120,7 +186,12 @@ seo:
     <section class="lab-panel" data-lab-panel="diff" hidden>
       <div class="lab-grid">
         <article class="lab-card lab-card--wide">
-          <h2 class="lab-card__title">Side-by-side diff viewer</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='git-compare' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Side-by-side diff viewer</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Compare a local variant against the directory standard. Runs entirely in the browser.</p>
           <div class="lab-split">
             <div class="lab-field"><label for="diff-a">Original / standard</label><textarea id="diff-a" rows="12"></textarea></div>
@@ -136,7 +207,12 @@ seo:
     <section class="lab-panel" data-lab-panel="readme" hidden>
       <div class="lab-grid">
         <article class="lab-card lab-card--wide">
-          <h2 class="lab-card__title">Automated README extractor</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='book-open' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Automated README extractor</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Paste a README.md to draft a minimal SKILL.md skeleton. Human editing is required.</p>
           <div class="lab-field"><label for="readme-input">Paste README</label><textarea id="readme-input" rows="12"></textarea></div>
           <div class="lab-actions"><button class="button button--sm" type="button" id="readme-run">Draft SKILL.md</button><button class="button button--sm" type="button" id="readme-copy">Copy</button></div>
@@ -149,7 +225,12 @@ seo:
     <section class="lab-panel" data-lab-panel="auditor" hidden>
       <div class="lab-grid">
         <article class="lab-card lab-card--wide">
-          <h2 class="lab-card__title">Drag-and-drop local auditor</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='folder-search' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Drag-and-drop local auditor</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Drop a .claude/, .github/, or a folder with SKILL.md files. Files stay in your browser.</p>
           <div class="lab-drop" id="folder-drop" tabindex="0" role="button">Drop files here or click to select</div>
           <input type="file" id="folder-input" multiple hidden>
@@ -162,7 +243,12 @@ seo:
     <section class="lab-panel" data-lab-panel="playground" hidden>
       <div class="lab-grid">
         <article class="lab-card">
-          <h2 class="lab-card__title">In-browser WebLLM playground</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='bot' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">In-browser WebLLM playground</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Load a small model with WebLLM and test a skill against a sample query. First load downloads a model; your device must support WebGPU.</p>
           <div class="lab-field"><label for="play-model">Model</label><select id="play-model"><option value="Llama-3.2-3B-Instruct-q4f16_1-MLC">Llama-3.2-3B (smaller)</option><option value="SmolLM2-3.2B-Instruct-q4f16_1-MLC">SmolLM2-3.2B</option></select></div>
           <div class="lab-field"><label for="play-skill">SKILL.md content</label><textarea id="play-skill" rows="8"></textarea></div>
@@ -170,7 +256,12 @@ seo:
           <div class="lab-actions"><button class="button button--sm" type="button" id="play-load">Load model</button><button class="button button--sm" type="button" id="play-run">Run</button><span class="profiler-output" id="play-status"></span></div>
         </article>
         <article class="lab-card">
-          <h2 class="lab-card__title">Response</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='message-square' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Response</h2>
+            </div>
+          </div>
           <pre class="lab-result" id="play-result"></pre>
         </article>
       </div>
@@ -180,7 +271,12 @@ seo:
     <section class="lab-panel" data-lab-panel="calculator" hidden>
       <div class="lab-grid">
         <article class="lab-card">
-          <h2 class="lab-card__title">Cost estimation calculator</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='calculator' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Cost estimation calculator</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Rough estimates. Rates change; treat as order-of-magnitude.</p>
           <div class="lab-split">
             <div class="lab-field"><label for="cost-input">Input tokens</label><input id="cost-input" type="number" value="1000"></div>
@@ -192,7 +288,12 @@ seo:
           <div class="lab-result" id="cost-result"></div>
         </article>
         <article class="lab-card">
-          <h2 class="lab-card__title">Context-window impact gauge</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='gauge' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Context-window impact gauge</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Paste text to see token usage against common limits.</p>
           <div class="lab-field"><label for="ctx-input">Text</label><textarea id="ctx-input" rows="10"></textarea></div>
           <div class="gauge"><div class="gauge__meta"><span>Context usage</span><span data-gauge-label>0% of 128k</span></div><div class="gauge__track"><div class="gauge__fill" data-gauge-fill style="width:0"></div></div></div>
@@ -205,7 +306,12 @@ seo:
     <section class="lab-panel" data-lab-panel="profiler" hidden>
       <div class="lab-grid">
         <article class="lab-card lab-card--wide">
-          <h2 class="lab-card__title">Client-side performance profiler</h2>
+          <div class="lab-card__head">
+            <span class="lab-card__icon">{% include icon.html name='gauge' class='icon--sm' %}</span>
+            <div>
+              <h2 class="lab-card__title">Client-side performance profiler</h2>
+            </div>
+          </div>
           <p class="lab-card__intro">Measures filter/search timing and resource counts on this page.</p>
           <div class="lab-actions"><button class="button button--sm" type="button" id="prof-run">Run profile</button></div>
           <pre class="lab-result" id="prof-result"></pre>

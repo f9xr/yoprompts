@@ -128,4 +128,6 @@ faq:
     a: "Free is not the benefit. The benefit is what the reader stops doing. Mention free after the change, not instead of it."
   - q: "Should I include a discount?"
     a: "Only if it is real and time-bound. A permanent launch discount teaches people to wait for the next one. If there is no deadline, skip the discount and make the action easier."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

@@ -71,4 +71,10 @@ faq:
     a: "3-5 highly relevant hashtags perform better than 30. Quality over quantity."
   - q: "Should caption hook match video hook?"
     a: "Not necessarily - they can complement each other. Caption can add context."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
+  - q: "Can I edit this prompt before using it?"
+    a: "Yes. It is plain text, so replace the bracketed inputs, delete sections you do not need and keep the rules that stop the model inventing details. Nothing breaks when you edit it."
+  - q: "Why does the prompt forbid invented details?"
+    a: "Because a plausible fabrication is harder to spot than an obvious one. The rules ask the model to mark a gap instead of filling it, so you can see what still needs your input."
 ---

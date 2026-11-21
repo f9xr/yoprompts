@@ -68,6 +68,9 @@
       {%- endif -%}
       {%- if skill.license -%}<span class="meta-mono">{{ skill.license }}</span>{%- endif -%}
     </div>
-    <button class="button button--sm bookmark-btn" type="button" data-bookmark="{{ skill.slug }}" aria-pressed="false">Bookmark</button>
+    <button class="button button--sm bookmark-btn" type="button" data-bookmark="{{ skill.slug }}" data-bookmark-label="{{ skill.title | escape }}" aria-pressed="false" aria-label="Bookmark {{ skill.title | escape }}" title="Bookmark">
+      {% include icon.html name='bookmark' class='bookmark-btn__icon bookmark-btn__icon--add' %}
+      {% include icon.html name='bookmark-check' class='bookmark-btn__icon bookmark-btn__icon--saved' %}
+    </button>
   </div>
 </article>

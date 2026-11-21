@@ -124,6 +124,8 @@ faq:
     a: "Yes, on the last page and in the delivery email. Mentioning it earlier turns the asset into a pitch and reduces completion."
   - q: "What if I do not have proof yet?"
     a: "Use your own experience and say so. A specific first-hand detail is stronger than an unsupported claim, and it is honest."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---
 
 This prompt optimises for completion. A short resource that gets used creates a real next step, while a long guide that gets downloaded and ignored mostly grows a list of cold addresses.

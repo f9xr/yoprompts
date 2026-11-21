@@ -135,4 +135,6 @@ faq:
     a: "Usually the grain is missing and the skin has been described as flawless. Ask for glossy highlights and visible film grain, and never use the word perfect anywhere in the prompt."
   - q: "Does this work in daylight?"
     a: "No. Direct flash against daylight reads as a mistake. The look depends on the flash being the main light, which only happens after dark."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

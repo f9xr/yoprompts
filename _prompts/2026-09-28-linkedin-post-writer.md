@@ -90,4 +90,8 @@ faq:
     a: "The banned-phrase list and self-edit pass transfer directly. The length and paragraph rhythm are LinkedIn-specific and will need adjusting for X, which punishes anything over roughly 250 characters."
   - q: "Can it write in my voice from a few of my old posts?"
     a: "Yes, and it will help a lot. Paste three to five posts you are proud of and ask for a voice summary first, then critique that summary before it writes anything."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
+  - q: "Can I edit this prompt before using it?"
+    a: "Yes. It is plain text, so replace the bracketed inputs, delete sections you do not need and keep the rules that stop the model inventing details. Nothing breaks when you edit it."
 ---

@@ -108,4 +108,6 @@ faq:
     a: "Because most people see the first post and never the rest. A hook that only makes sense as part of the thread spends its one chance explaining itself instead of landing."
   - q: "How long should a thread be?"
     a: "As short as the argument allows. Most threads are padded to reach a length, and the padding is where readers leave. Ten tight posts beat thirty loose ones."
+  - q: "Can I change the tone or audience?"
+    a: "Yes. Name the tone and the reader in the brief. The prompt keeps its structure and its no-invention rules, which are the parts that make a rewrite usable."
 ---

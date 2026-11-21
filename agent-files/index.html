@@ -144,12 +144,13 @@ seo:
       </div>
     </div>
 
-    <div id="all-files-grid" class="grid grid-3">
+    <div id="all-files-grid" class="grid grid-3" data-paginate data-page-size="12">
       {%- for file in files -%}
         {%- assign delay_class = "reveal--" | append: forloop.index -%}
         {% include agent-file-card.html item=file heading_tag="h3" delay=delay_class %}
       {%- endfor -%}
     </div>
+    <nav class="pagination" data-pagination="all-files-grid" aria-label="Agent files pagination"></nav>
     <p id="file-no-results" class="body-sm archive__empty" style="display:none;">No files match your filters.</p>
   </div>
 </section>

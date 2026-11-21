@@ -131,4 +131,6 @@ faq:
     a: "Use a role and company size instead of a name, and say the customer is anonymous. Do not imply a logo or name you do not have permission to use."
   - q: "Can I use a result from a pilot?"
     a: "Yes, if you label it as a pilot and give the sample size. Do not present a pilot result as a proven average."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

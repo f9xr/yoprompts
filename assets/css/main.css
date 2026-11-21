@@ -974,6 +974,13 @@ hr {
   color: var(--accent-sunset);
 }
 
+/* The label is the only word a reader has to parse in this rail, so it takes
+   --body. As --body-mid (#8f8f8f) on the translucent surface it measured
+   ~3:1 at 12px, under the 4.5:1 floor for small text. */
+.hero-library__label {
+  color: var(--body);
+}
+
 @media (max-width: 720px) {
   .hero-libraries {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1571,24 +1578,107 @@ hr {
 }
 
 .category-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
   padding: var(--spacing-lg);
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-sm);
   background: var(--canvas-card);
-  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .category-card:hover {
   border-color: var(--hairline-strong);
   box-shadow: var(--shadow-1);
+  transform: translateY(-2px);
+}
+
+.category-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.category-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--canvas-soft);
+  color: var(--ink);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.category-card:hover .category-card__icon {
+  border-color: var(--hairline-strong);
+}
+
+.category-card__count {
+  padding: 3px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-pill);
+  font: 400 11px / 16px var(--font-mono);
+  color: var(--body-mid);
+  white-space: nowrap;
 }
 
 .category-card__name {
-  font: 600 20px / 28px var(--font-sans);
-  letter-spacing: -0.4px;
+  font: 600 18px / 24px var(--font-sans);
+  letter-spacing: -0.3px;
+}
+
+.category-card__name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The title link covers the whole card, so the tile is one hit area without
+   nesting interactive elements. */
+.category-card__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.category-card__name a:focus-visible {
+  outline: none;
+}
+
+.category-card:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.category-card__blurb {
+  color: var(--body);
+  font: 400 13px / 20px var(--font-sans);
+  flex: 1;
+}
+
+.category-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--spacing-sm);
+  font: 500 12px / 18px var(--font-mono);
+  letter-spacing: 0.4px;
+  color: var(--body-mid);
+  transition: color var(--dur) var(--ease), gap var(--dur) var(--ease);
+}
+
+.category-card:hover .category-card__cta {
+  color: var(--ink);
+  gap: 8px;
 }
 
 
@@ -2485,6 +2575,12 @@ hr {
     align-items: stretch;
   }
 
+  /* Stacked, the row's flex-basis becomes a height: 22rem kept the text block
+     352px tall around ~170px of copy and pushed the actions to the bottom. */
+  .consent__text {
+    flex: 0 1 auto;
+  }
+
   .consent__actions .button {
     flex: 1 1 0;
   }
@@ -3378,6 +3474,29 @@ a.skill-card__author:hover {
 .bookmark-btn {
   flex: none;
   white-space: nowrap;
+  gap: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.bookmark-btn__icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.bookmark-btn__icon--saved,
+.bookmark-btn.is-saved .bookmark-btn__icon--add {
+  display: none;
+}
+
+.bookmark-btn.is-saved .bookmark-btn__icon--saved {
+  display: inline-block;
+}
+
+.bookmark-btn.is-saved {
+  border-color: var(--link);
+  color: var(--link-deep);
 }
 
 /* Category browser cards. */

@@ -125,4 +125,6 @@ faq:
     a: "Use a demo, a before-and-after from your own work, or a transparent explanation of the method. Say what you do not have instead of inventing a testimonial."
   - q: "How do I know it worked?"
     a: "Track the action you named in step one, not just opens. A welcome sequence that gets opened and ignored has not earned the click."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

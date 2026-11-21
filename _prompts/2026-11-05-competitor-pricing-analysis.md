@@ -92,6 +92,8 @@ faq:
     a: "Not automatically. Match the value metric first, then decide whether the price position should be lower, equal, or premium."
   - q: "What is a value metric?"
     a: "The unit the customer pays for, such as seats, events, projects, or revenue. It shapes how the price grows with the customer's success."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---
 Pricing analysis goes wrong when it compares headline numbers across plans with different units. The prompt normalises every competitor to the same usage level and records the source and date for each price.
 

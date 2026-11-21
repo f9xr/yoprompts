@@ -130,4 +130,6 @@ faq:
     a: "Yes. Replace the palette step with your two brand tones plus one accent, and name which object carries it. The structure holds; only the colours change."
   - q: "How is this different from the studio product shot prompt?"
     a: "That one rebuilds a photo of a product for selling, keeping the product exact. This one arranges objects you already own for an editorial look, where the composition matters more than any single item."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

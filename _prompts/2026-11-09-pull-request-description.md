@@ -125,4 +125,6 @@ faq:
     a: "Say so in the input. The prompt will then focus on proving behavior did not change, which is the only useful review for a refactor. It will not dress it up as a feature."
   - q: "Does it work for a stacked PR?"
     a: "Yes, if you give it the base branch and say which change belongs to this PR. Without that, it will describe the whole stack and the reviewer will not know where this PR ends."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

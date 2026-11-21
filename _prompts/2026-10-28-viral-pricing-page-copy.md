@@ -136,4 +136,6 @@ faq:
     a: "Name the difference and who should choose the cheaper option. A page that admits a trade-off is more credible than one that calls every difference a feature."
   - q: "Do guarantees increase conversions?"
     a: "A clear guarantee reduces risk, but the terms matter more than the badge. State the refund window, the conditions, and how to claim it."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---

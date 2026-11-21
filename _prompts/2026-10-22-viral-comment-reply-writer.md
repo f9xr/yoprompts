@@ -124,4 +124,6 @@ faq:
     a: "Yes, for abuse, doxxing, or spam. Do not delete criticism you simply dislike. The deletion is more visible than the comment."
   - q: "Do replies actually increase reach?"
     a: "They increase the number of people who see the thread, but only when the reply keeps someone reading. A reply that ends the conversation does not help the next post."
+  - q: "Which platforms does it fit?"
+    a: "It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default."
 ---

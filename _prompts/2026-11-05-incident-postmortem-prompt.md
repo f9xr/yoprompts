@@ -102,6 +102,8 @@ faq:
     a: "Leave the gap visible and list the evidence that would fill it. An honest gap is safer than a confident guess."
   - q: "Should every incident get this document?"
     a: "Use it for anything that reached customers, broke a promise, or revealed a near miss. Small internal errors only need the action item."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---
 Most postmortems describe what happened and skip why the system allowed it. The prompt makes the causal chain explicit and forces every action item to name a system change and a verification step.
 

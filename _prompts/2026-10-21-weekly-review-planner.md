@@ -150,4 +150,6 @@ faq:
     a: "Not well as written. It is built for one person and one set of hours. For a team, use the meeting-to-action-plan prompt instead, which handles owners and dates."
   - q: "What if three priorities is too few?"
     a: "Three is a floor, not a ceiling for people who genuinely have four. But the prompt holds the line on purpose, because a list of seven is the most common way a review turns into a chore and gets abandoned. If you need four, ask for four and see whether you can defend the fourth."
+  - q: "Can I reuse it every week?"
+    a: "Yes. Keep your standing context in a separate note and paste it in each time, so the prompt stays reusable and the output stays specific to the current task."
 ---

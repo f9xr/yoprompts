@@ -149,4 +149,6 @@ faq:
     a: "Yes, and that is the case worth running, because the follow-up can carry a new piece of information. Run the prompt again with the first email pasted in and tell it there was no reply, and it will write follow-ups that assume silence rather than repeating the pitch."
   - q: "What about GDPR and spam rules?"
     a: "This prompt cannot make your sending legal, and that is not something any prompt can do. It can help you write emails that are individually relevant, include an honest identification of who you are, and carry a working unsubscribe, which is what most rules are actually about. Check the specific rules for the regions you send into."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

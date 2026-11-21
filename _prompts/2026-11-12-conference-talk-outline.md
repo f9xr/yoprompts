@@ -132,6 +132,8 @@ faq:
     a: "Only if they carry the argument. The prompt leaves interaction out by default because a poll that does not change the next slide costs two minutes and adds nothing. Ask for it explicitly if the format expects it."
   - q: "Can I reuse this outline for a written article?"
     a: "Yes, and it usually improves the article. The argument, the opening, and the movements map directly onto a post; the demo becomes a code block and the speaker notes become section headings."
+  - q: "Can I use my own slide template?"
+    a: "Yes. Describe the structure you already use and the prompt will follow it instead of imposing one of its own."
 ---
 
 Conference talks usually fail before the slides exist: the speaker picks a topic instead of an argument, then fills twenty minutes with material that proves they did the work.

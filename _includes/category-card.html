@@ -1,0 +1,31 @@
+{%- comment -%}
+  One category tile. Shared by /categories/ and the "Related category" block
+  on skill pages, so both stay visually identical.
+
+  Expects:
+    include.category    entry from _data/categories.yml or skill_categories.yml
+    include.url         destination URL
+    include.count       number of entries in the category
+    include.unit        "prompt" or "skill" (pluralised automatically)
+    include.heading_tag h2 or h3 depending on the section
+    include.delay       optional reveal class
+{%- endcomment -%}
+{%- assign cat = include.category -%}
+{%- assign cat_count = include.count | default: 0 -%}
+{%- assign cat_unit = include.unit | default: "prompt" -%}
+{%- assign cat_icon = site.data.category_icons[cat.slug] | default: 'sparkles' -%}
+{%- assign card_heading = include.heading_tag | default: 'h3' -%}
+<article class="category-card{% if include.delay %} reveal {{ include.delay }}{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %} data-page-item>
+  <div class="category-card__head">
+    <span class="category-card__icon" aria-hidden="true">{% include icon.html name=cat_icon class='icon--lg' %}</span>
+    <span class="category-card__count">{{ cat_count }} {% if cat_count == 1 %}{{ cat_unit }}{% else %}{{ cat_unit }}s{% endif %}</span>
+  </div>
+  <{{ card_heading }} class="category-card__name">
+    <a href="{{ include.url }}">{{ cat.label }}</a>
+  </{{ card_heading }}>
+  <p class="category-card__blurb">{{ cat.blurb }}</p>
+  <span class="category-card__cta" aria-hidden="true">
+    Browse {{ cat.label }}
+    {% include icon.html name='arrow-right' class='icon--xs' %}
+  </span>
+</article>

@@ -114,6 +114,8 @@ faq:
     a: "Use the matrix to write the follow-up, not the first email. The first email should name a real problem, not pre-answer an objection the buyer has not raised."
   - q: "How many objections should I include?"
     a: "Start with the five that appear in most lost deals. A long list becomes a script nobody reads. Add more only after the first five are answered well."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---
 
 This prompt treats objections as information rather than resistance. It translates the stated words into the likely concern, then answers with proof and a clear walk-away.

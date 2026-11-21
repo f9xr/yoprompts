@@ -157,4 +157,6 @@ faq:
     a: "Tell it the stage and ask it to push back. It is instructed to challenge vague answers and to comment once if it hears a rehearsed answer, which is usually enough to make the session harder."
   - q: "Does it tell me what the company is actually looking for?"
     a: "It tells you what a generic panel for that role and stage looks for, which is useful but not company-specific. Only the people hiring can tell you what their panel weights. Treat the verdict as a rehearsal, not a prediction."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

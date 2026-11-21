@@ -126,4 +126,6 @@ faq:
     a: "Yes, but the resume and the story do different jobs. Use the resume prompt for evidence and this one for the narrative that connects the evidence."
   - q: "How personal should the story get?"
     a: "Personal enough to explain the change, not so personal that the reader feels they are intruding. If a detail does not help the audience understand the work, leave it out."
+  - q: "Is it safe to paste my CV?"
+    a: "Only paste what you are comfortable sending to the model you use. Remove your address, phone number and any client names before you do."
 ---

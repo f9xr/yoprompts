@@ -137,4 +137,6 @@ faq:
     a: "The rule that decides whether a new prompt ships. It is a threshold plus a noise band, so a small change inside the noise does not trigger a false alarm and a real drop does."
   - q: "What if the eval disagrees with my judgment?"
     a: "Read the failing case and the grader together. Either the case is wrong, the grader is wrong, or your judgment is wrong. Fix the first two before changing the prompt."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

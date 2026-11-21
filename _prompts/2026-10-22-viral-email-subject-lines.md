@@ -118,4 +118,6 @@ faq:
     a: "Usually no. Personalization tokens often look automated and take space that could carry the promise. Use a name only when the email is genuinely one-to-one."
   - q: "Can I use urgency for a launch?"
     a: "Yes, if the deadline is real and stated plainly. A launch discount that ends Friday is urgency. A countdown that resets is manipulation."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

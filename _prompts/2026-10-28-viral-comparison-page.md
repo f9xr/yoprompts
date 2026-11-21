@@ -134,4 +134,6 @@ faq:
     a: "At least quarterly, and whenever a competitor changes pricing or a major feature. Put a visible checked date on the page."
   - q: "Can I use review-site quotes?"
     a: "Yes, with a link to the original and enough context to avoid cherry-picking. Do not invent a quote or paraphrase one into a stronger claim."
+  - q: "Does it need paid SEO tools?"
+    a: "No. Paste the page copy, the SERP you are looking at, or a keyword list you already have. The prompt works from that input and marks what it cannot verify."
 ---

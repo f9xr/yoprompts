@@ -99,6 +99,8 @@ faq:
     a: "Paste it in sections or start with the risk allocation, data, and termination clauses. Those three usually contain the exposure."
   - q: "Should I use it for employment contracts?"
     a: "Use extra care. Employment law is jurisdiction-specific and often mandatory. Treat the output as a checklist for a lawyer, not as a decision."
+  - q: "Can I use it for a different company size?"
+    a: "Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise."
 ---
 A contract review is useful when it ranks exposure instead of listing every clause. The prompt keeps the output to the three or four findings that can actually change the deal.
 

@@ -114,4 +114,6 @@ faq:
     a: "Anything past three starts to disappear at phone size. If the idea needs more, it belongs in the title, not the thumbnail."
   - q: "Should the thumbnail match the title word for word?"
     a: "No. They should combine into one sentence. The title states the topic and the thumbnail plants the question, so together they read as a complete offer."
+  - q: "Does it need a specific image model?"
+    a: "No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally."
 ---

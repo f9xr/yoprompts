@@ -209,4 +209,6 @@ faq:
     a: "Only the properties you can back with real data. Markup that claims reviews or prices you do not have is a manual action risk on the whole template, not just the page. Correct, sparse markup is safer than rich, invented markup."
   - q: "What if my data source is a government API with sparse coverage?"
     a: "That is a common and workable case. Make the indexation rule depend on the data being present, which is what step 5 is for, so districts with no data do not get a page at all. A smaller set of real pages beats a complete set of hollow ones."
+  - q: "Does it need paid SEO tools?"
+    a: "No. Paste the page copy, the SERP you are looking at, or a keyword list you already have. The prompt works from that input and marks what it cannot verify."
 ---

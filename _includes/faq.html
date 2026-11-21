@@ -103,6 +103,10 @@
           {%- endif -%}
         </p>
       </details>
+      <details>
+        <summary>Can I edit a skill before installing it?</summary>
+        <p>Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -115,7 +119,8 @@
     { "@type": "Question", "name": {{ "What does the " | append: page.title | append: " skill do?" | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ page.excerpt | strip_html | strip_newlines | strip | jsonify }} } },
     { "@type": "Question", "name": {{ "How do I install " | append: page.title | append: "?" | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {% if faq_install %}{{ "Run " | append: faq_install | append: " with the Skills CLI, or save the SKILL.md file in the manual path for your agent." | jsonify }}{% else %}{{ "Copy the SKILL.md content from this page into your agent's skills folder." | jsonify }}{% endif %} } },
     { "@type": "Question", "name": "Which AI agents can use this skill?", "acceptedAnswer": { "@type": "Answer", "text": "It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent." } },
-    { "@type": "Question", "name": "Is this skill free to use?", "acceptedAnswer": { "@type": "Answer", "text": {% if page.license %}{{ "It is published under the " | append: page.license | append: " licence. Check the source repository for the full terms." | jsonify }}{% else %}{{ "It is free to install and use. Check the source repository for the licence and any usage terms." | jsonify }}{% endif %} } }
+    { "@type": "Question", "name": "Is this skill free to use?", "acceptedAnswer": { "@type": "Answer", "text": {% if page.license %}{{ "It is published under the " | append: page.license | append: " licence. Check the source repository for the full terms." | jsonify }}{% else %}{{ "It is free to install and use. Check the source repository for the licence and any usage terms." | jsonify }}{% endif %} } },
+    { "@type": "Question", "name": "Can I edit a skill before installing it?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended." } }
   ]
 }
 </script>
@@ -155,6 +160,10 @@
           {%- endif -%}
         </p>
       </details>
+      <details>
+        <summary>What happens if the server is unreachable?</summary>
+        <p>The agent loses access to that server's tools until it is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -167,7 +176,8 @@
     { "@type": "Question", "name": {{ "What is " | append: page.title | append: "?" | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ page.excerpt | strip_html | strip_newlines | strip | jsonify }} } },
     { "@type": "Question", "name": "How do I add this MCP server to my agent?", "acceptedAnswer": { "@type": "Answer", "text": {{ "Copy the configuration block from this page into your MCP client's config file, then restart the client. The server uses " | append: faq_transport | append: " transport." | jsonify }} } },
     { "@type": "Question", "name": "Which transport does this server use?", "acceptedAnswer": { "@type": "Answer", "text": {{ faq_transport | capitalize | append: " transport. Check the configuration block for the exact command or URL." | jsonify }} } },
-    { "@type": "Question", "name": "Where is the source code?", "acceptedAnswer": { "@type": "Answer", "text": {% if page.repo_url %}{{ page.repo_url | jsonify }}{% elsif page.homepage %}{{ page.homepage | jsonify }}{% else %}The source link is listed beside the configuration on this page.{% endif %} } }
+    { "@type": "Question", "name": "Where is the source code?", "acceptedAnswer": { "@type": "Answer", "text": {% if page.repo_url %}{{ page.repo_url | jsonify }}{% elsif page.homepage %}{{ page.homepage | jsonify }}{% else %}The source link is listed beside the configuration on this page.{% endif %} } },
+    { "@type": "Question", "name": "What happens if the server is unreachable?", "acceptedAnswer": { "@type": "Answer", "text": "The agent loses access to that server's tools until it is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained." } }
   ]
 }
 </script>
@@ -199,6 +209,14 @@
         <summary>How do I install a skill from this category?</summary>
         <p>Open any skill page and use the CLI command or the manual install path for Claude Code, GitHub Copilot, OpenAI Codex or Cursor.</p>
       </details>
+      <details>
+        <summary>Can I install several skills from this category?</summary>
+        <p>Yes. Install them one at a time and keep each in its own folder. Overlapping instructions are much easier to debug when every skill is separate.</p>
+      </details>
+      <details>
+        <summary>How do I check a skill is still current?</summary>
+        <p>Each card links to its source repository. Check the last commit date and the licence there before you install, because a listing can stay accurate while the project stops moving.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -210,7 +228,9 @@
   "mainEntity": [
     { "@type": "Question", "name": {{ "What are " | append: faq_category_label | append: " skills?" | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ "They are installable SKILL.md skills filed under the " | append: faq_category_label | append: " category, each with its own workflow and instructions." | jsonify }} } },
     { "@type": "Question", "name": "How many skills are in this category?", "acceptedAnswer": { "@type": "Answer", "text": {{ faq_category_skills.size | append: " published skills in " | append: faq_category_label | append: "." | jsonify }} } },
-    { "@type": "Question", "name": "How do I install a skill from this category?", "acceptedAnswer": { "@type": "Answer", "text": "Open any skill page and use the CLI command or the manual install path for Claude Code, GitHub Copilot, OpenAI Codex or Cursor." } }
+    { "@type": "Question", "name": "How do I install a skill from this category?", "acceptedAnswer": { "@type": "Answer", "text": "Open any skill page and use the CLI command or the manual install path for Claude Code, GitHub Copilot, OpenAI Codex or Cursor." } },
+    { "@type": "Question", "name": "Can I install several skills from this category?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Install them one at a time and keep each in its own folder. Overlapping instructions are much easier to debug when every skill is separate." } },
+    { "@type": "Question", "name": "How do I check a skill is still current?", "acceptedAnswer": { "@type": "Answer", "text": "Each card links to its source repository. Check the last commit date and the licence there before you install, because a listing can stay accurate while the project stops moving." } }
   ]
 }
 </script>

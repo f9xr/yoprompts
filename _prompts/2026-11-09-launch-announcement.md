@@ -152,4 +152,6 @@ faq:
     a: "Start with the two where your users already are, plus the changelog. A launch spread across five channels is harder to keep consistent and harder to measure."
   - q: "Can it write the email sequence too?"
     a: "It can write the launch email and the in-app message. For a full sequence, use the welcome email or onboarding prompt, and give it the launch context."
+  - q: "Will it work for a niche market?"
+    a: "Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data."
 ---

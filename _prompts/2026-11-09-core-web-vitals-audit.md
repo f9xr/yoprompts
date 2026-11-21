@@ -130,4 +130,6 @@ faq:
     a: "It can work from a trace, a HAR file, or a Lighthouse report, but it will mark the missing pieces as unknown. It will not invent field data or a network profile."
   - q: "Does a performance fix help SEO?"
     a: "Core Web Vitals are a page experience signal, and speed affects crawl and conversion. The prompt will flag when a fix trades accessibility or SEO for a score, because that trade is usually a loss."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---
