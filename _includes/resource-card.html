@@ -8,7 +8,7 @@
     <div class="prompt-card__tags">
       <span class="tag-mono tag-mono--accent">{{ include.eyebrow }}</span>
       {%- for tag in r.tags limit: 2 -%}
-      <span class="tag-mono">{{ tag }}</span>
+      {% include tag-link.html tag=tag %}
       {%- endfor -%}
     </div>
 

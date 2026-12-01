@@ -1,16 +1,28 @@
+# The drawer, footer and sitemap list every entry. The desktop bar shows only
+# the six marked `bar: true`: eight labels need about 907px beside the brand and
+# controls, and a mid-size laptop offers about 800px, so the bar would wrap onto
+# a second line. Categories and Catalog stay one click away in the drawer and
+# the footer, and /prompts/ links to both.
 primary:
   - label: Prompts
     url: /prompts/
+    bar: true
   - label: Categories
     url: /categories/
+  - label: Catalog
+    url: /catalog/
   - label: Skills
     url: /ai-agent-skills/
+    bar: true
   - label: MCP Servers
     url: /mcp-server-index/
+    bar: true
   - label: Agent Files
     url: /agent-files/
+    bar: true
   - label: Resources
     url: /resources/
+    bar: true
     children:
       - label: Prompting basics
         url: /resources/#prompting-basics
@@ -26,6 +38,7 @@ primary:
         url: /lab/
   - label: About Us
     url: /about/
+    bar: true
     children:
       - label: Contact
         url: /contact/

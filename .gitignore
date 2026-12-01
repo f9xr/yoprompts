@@ -6,3 +6,8 @@
 skills/
 .kilo/
 todo.txt
+
+# Local run artefacts
+__pycache__/
+*.pyc
+serve.log

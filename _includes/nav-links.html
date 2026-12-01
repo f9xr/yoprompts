@@ -12,6 +12,11 @@
 {%- endcomment -%}
 {%- assign variant = include.variant | default: 'menu' -%}
 {%- for item in site.data.nav.primary -%}
+  {%- comment -%}
+    The bar has room for one line only, so it renders just the entries flagged
+    `bar: true` in _data/nav.yml. Everything else stays in the drawer.
+  {%- endcomment -%}
+  {%- if variant == 'menu' and item.bar != true -%}{%- continue -%}{%- endif -%}
   {%- if item.children and variant == 'flat' -%}
   <li>
     <a class="nav-link" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>

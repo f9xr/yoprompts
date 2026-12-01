@@ -50,6 +50,7 @@ seo:
   <div class="container">
     <div class="section-head">
       <div class="section-head__text">
+        {% include thiings.html name='robot' class='head-object' %}
         <p class="eyebrow-mono">AI Agent Skills</p>
         <h1 class="display-lg section-head__title" id="ai-agent-skills-heading">AI Agent Skills</h1>
         <p class="body-lg section-head__lede">
@@ -203,8 +204,8 @@ seo:
         <p class="eyebrow-mono">All skills</p>
         <h2 class="display-md section-head__title" id="all-skills-title">Search the directory</h2>
         <p class="body-lg section-head__lede">
-          Filter by category, tag, or free text. Bookmarks are stored in this
-          browser only, no account required.
+          Filter by category, tag, risk grade, or free text. Bookmarks are
+          stored in this browser only, no account required.
         </p>
       </div>
       <a class="button" href="{{ '/lab/?tool=validator' | relative_url }}">
@@ -230,6 +231,16 @@ seo:
         </select>
         <label class="sr-only" for="skill-tag-filter">Filter by tag</label>
         <select id="skill-tag-filter" class="text-input"><option value="all">All tags</option></select>
+        {%- assign low_risk = site.skills | where: "risk_grade", "low" | size -%}
+        {%- assign medium_risk = site.skills | where: "risk_grade", "medium" | size -%}
+        {%- assign high_risk = site.skills | where: "risk_grade", "high" | size -%}
+        <label class="sr-only" for="skill-risk-filter">Filter by risk grade</label>
+        <select id="skill-risk-filter" class="text-input">
+          <option value="all">All risk grades</option>
+          {%- if low_risk > 0 %}<option value="low">Low risk ({{ low_risk }})</option>{%- endif -%}
+          {%- if medium_risk > 0 %}<option value="medium">Medium risk ({{ medium_risk }})</option>{%- endif -%}
+          {%- if high_risk > 0 %}<option value="high">High risk ({{ high_risk }})</option>{%- endif -%}
+        </select>
         <button id="bookmark-toggle" class="button button--sm" type="button" aria-pressed="false">
           {% include icon.html name='bookmark' class='button__icon' %}
           <span data-bookmark-toggle-label>Bookmarks</span>
@@ -258,6 +269,7 @@ seo:
   var search = document.getElementById('skill-search');
   var categoryFilter = document.getElementById('skill-category-filter');
   var tagFilter = document.getElementById('skill-tag-filter');
+  var riskFilter = document.getElementById('skill-risk-filter');
   var toggle = document.getElementById('bookmark-toggle');
   var counter = document.querySelector('[data-skill-count]');
   var noResults = document.getElementById('no-results');
@@ -341,6 +353,7 @@ seo:
     var query = (search && search.value || '').toLowerCase().trim();
     var category = categoryFilter ? categoryFilter.value : 'all';
     var tag = tagFilter ? tagFilter.value : 'all';
+    var risk = riskFilter ? riskFilter.value : 'all';
     var results = cards;
 
     if (query) {
@@ -362,6 +375,7 @@ seo:
       var cardTags = (card.getAttribute('data-tags') || '').split(',');
       if (category !== 'all' && cardCategory !== category) { return; }
       if (tag !== 'all' && cardTags.indexOf(tag) === -1) { return; }
+      if (risk !== 'all' && (card.getAttribute('data-risk') || '') !== risk) { return; }
       if (showBookmarks && bookmarks.indexOf(card.getAttribute('data-slug')) === -1) { return; }
       card.style.display = '';
       visible += 1;
@@ -385,10 +399,14 @@ seo:
   if (params.get('q') && search) {
     search.value = params.get('q');
   }
+  if (params.get('risk') && riskFilter) {
+    riskFilter.value = params.get('risk');
+  }
 
   if (search) { search.addEventListener('input', filter); }
   if (categoryFilter) { categoryFilter.addEventListener('change', filter); }
   if (tagFilter) { tagFilter.addEventListener('change', filter); }
+  if (riskFilter) { riskFilter.addEventListener('change', filter); }
   syncBookmarkButtons();
   filter();
 })();

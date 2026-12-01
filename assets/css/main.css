@@ -5,12 +5,14 @@
    exactly; do not introduce values that are not defined there.
 
    Rules of the system:
-     - {canvas} #fafafa is the page; {canvas-elevated} #ffffff is every card.
-     - Ink #171717 carries headings, body, primary CTAs and borders.
-     - Display type is weight 600 with tight negative tracking.
-     - Marketing buttons are pills; nav and app controls are 6px squares.
-     - Colour lives in the hero mesh gradient and small illustration accents.
-     - Depth is a 1px hairline plus, at most, a whisper shadow.
+     - {canvas} #0a0a0a is the page; {surface} #111111 is every panel.
+     - Ink #e8e8e8 carries headings and body; ink-muted #7a7a7a is metadata.
+     - Display type is weight 400 at monumental scale with negative tracking.
+     - Panels are square; every action is a pill.
+     - Wireframe arcs and a dotted grid are the only decoration; the single
+       warm accent #f5a623 marks interaction.
+     - Depth is a value step (canvas to surface to surface-elevated), not a
+       shadow.
 
    File map
      01  Tokens
@@ -46,57 +48,64 @@
 /* 01  Tokens ============================================================= */
 
 :root {
-  /* Native controls, scrollbars and form widgets follow the light canvas. */
-  color-scheme: light;
+  /* One dark canvas; native controls, scrollbars and form widgets follow it. */
+  color-scheme: dark;
 
-  /* Ink & canvas. The system is a black-and-white duet: ink carries
-     headings, body, primary CTA fills and borders on a near-white sheet. */
-  --ink: #171717;
-  --ink-hover: #000000;
-  --body: #4d4d4d;
-  --body-mid: #8f8f8f;
-  --faint: #a1a1a1;
+  /* Ink on near-black. Depth comes from the surface steps below, never from
+     a shadow. Body sits one step brighter than the guide's ink-muted so
+     paragraphs clear the 4.5:1 contrast floor on the canvas. */
+  --ink: #e8e8e8;
+  --ink-hover: #ffffff;
+  --body: #b9b9b9;
+  --body-mid: #8a8a8a;
+  --faint: #6b6b6b;
 
-  /* Surface */
-  --canvas: #fafafa;
-  --canvas-soft: #f2f2f2;
-  --canvas-card: #ffffff;
-  --canvas-mid: #ebebeb;
-  --hairline: #ebebeb;
-  --hairline-strong: #d4d4d4;
+  /* Surface: canvas, then surface, then surface-elevated. */
+  --canvas: #0a0a0a;
+  --canvas-soft: #111111;
+  --canvas-card: #111111;
+  --canvas-mid: #1a1a1a;
+  --hairline: #222222;
+  --hairline-strong: #333333;
 
-  /* Primary CTA fill. */
-  --primary: #171717;
-  --on-primary: #ffffff;
+  /* Primary action fill: the elevated surface, not a coloured block. */
+  --primary: #1a1a1a;
+  --on-primary: #e8e8e8;
 
-  /* Link plus the chromatic family. These are mesh-gradient stops and small
-     illustration accents only, never chrome. */
-  --link: #0070f3;
-  --link-deep: #0761d1;
-  --link-soft: #d3e5ff;
-  --violet: #7928ca;
-  --cyan: #50e3c2;
-  --pink: #ff0080;
-  --magenta: #eb367f;
-  --amber: #f9cb28;
+  /* The single warm accent. It marks interaction and syntax emphasis and is
+     never used as a large fill. */
+  --accent: #f5a623;
+  --accent-soft: rgba(245, 166, 35, 0.16);
+  --accent-deep: #ffbe4d;
 
-  /* Legacy accent aliases. Components written for the retired forest palette
-     keep their class names; the values now resolve into the Geist set. */
-  --accent-sunset: var(--link);
-  --accent-sunset-soft: var(--cyan);
-  --accent-dusk: var(--violet);
-  --accent-twilight: var(--link);
+  /* Interaction aliases. Links resolve to the accent; the focus ring uses it
+     so keyboard state is unmistakable on the dark ground. */
+  --link: var(--accent);
+  --link-deep: var(--accent-deep);
+  --link-soft: var(--accent-soft);
+
+  /* Legacy accent aliases. Components written for the retired palettes keep
+     their class names; the values now collapse into the single accent. */
+  --violet: var(--accent);
+  --cyan: var(--accent);
+  --pink: var(--accent);
+  --magenta: var(--accent);
+  --amber: var(--accent);
+  --accent-sunset: var(--accent);
+  --accent-sunset-soft: var(--accent-soft);
+  --accent-dusk: var(--accent);
+  --accent-twilight: var(--accent);
   --accent-breeze: var(--body);
   --accent-midnight: var(--canvas-soft);
 
-  --signal-risk: #ee0000;
-  --selection: var(--link-soft);
+  --signal-risk: #f0603c;
+  --selection: var(--accent-soft);
 
-  /* Type families. Geist is the system face; Inter is its documented
-     substitute and JetBrains Mono the fallback for Geist Mono. */
-  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+  /* Type families: Inter for interface and display text, IBM Plex Mono for
+     code and every technical label. */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
     Menlo, Consolas, monospace;
 
   /* Spacing: base unit 4px */
@@ -111,17 +120,17 @@
   --spacing-4xl: 96px;
   --spacing-section: 128px;
 
-  /* Shapes: 6px for functional chrome, 12-16px for content cards, pills for
-     marketing CTAs and category tabs. */
-  --rounded-xs: 6px;
-  --rounded-sm: 12px;
-  --rounded-md: 16px;
+  /* Shapes are bimodal: square panels, pill actions. The 2px step exists
+     only for tiny inline chrome such as tags and keycaps. */
+  --rounded-xs: 2px;
+  --rounded-sm: 0px;
+  --rounded-md: 0px;
   --rounded-pill: 100px;
   --rounded-full: 9999px;
 
-  /* Depth: hairline first, whisper shadow at most. */
-  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.04);
-  --shadow-2: 0 2px 2px rgba(0, 0, 0, 0.03), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
+  /* Depth: a value step, not a shadow. Kept faint for the rare overlay. */
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 2px 2px rgba(0, 0, 0, 0.5), 0 8px 24px -6px rgba(0, 0, 0, 0.7);
 
   /* Layout */
   --container: 1200px;
@@ -266,60 +275,60 @@ hr {
 
 /* 03  Typography ======================================================== */
 
-/* Display ladder: weight 600 with the tight negative tracking the system is
-   built around — the larger the heading, the tighter the tracking. */
+/* Display ladder: monumental scale at weight 400 — impact comes from size
+   and tight negative tracking, not from weight. */
 .display-xl {
-  font: 600 48px / 52px var(--font-sans);
-  letter-spacing: -2.4px;
+  font: 400 clamp(2.75rem, 6vw, 5rem) / 0.92 var(--font-sans);
+  letter-spacing: -0.03em;
 }
 
 .display-lg {
-  font: 600 40px / 44px var(--font-sans);
-  letter-spacing: -1.6px;
+  font: 400 clamp(2rem, 4vw, 3.25rem) / 0.98 var(--font-sans);
+  letter-spacing: -0.025em;
 }
 
 .display-md {
-  font: 600 32px / 40px var(--font-sans);
-  letter-spacing: -1.28px;
+  font: 400 clamp(1.75rem, 3.2vw, 2.5rem) / 1.08 var(--font-sans);
+  letter-spacing: -0.02em;
 }
 
 .display-sm {
-  font: 600 20px / 28px var(--font-sans);
-  letter-spacing: -0.4px;
+  font: 400 20px / 28px var(--font-sans);
+  letter-spacing: -0.01em;
 }
 
 .display-xs {
-  font: 600 16px / 24px var(--font-sans);
-  letter-spacing: -0.2px;
+  font: 500 16px / 24px var(--font-sans);
+  letter-spacing: -0.005em;
 }
 
 .body-lg {
-  font: 400 16px / 24px var(--font-sans);
+  font: 400 16px / 26px var(--font-sans);
   letter-spacing: 0;
 }
 
 .body-md {
-  font: 400 14px / 20px var(--font-sans);
+  font: 400 14px / 21px var(--font-sans);
   letter-spacing: 0;
 }
 
 .body-sm {
-  font: 400 12px / 16px var(--font-sans);
+  font: 400 12px / 18px var(--font-sans);
   letter-spacing: 0;
 }
 
-/* Geist Mono is reserved for two roles: code, and the small uppercase eyebrow
-   that introduces a section like a spec-sheet header. */
+/* IBM Plex Mono is reserved for two roles: code, and the small uppercase
+   eyebrow that introduces a section like a spec-sheet header. */
 .eyebrow-mono {
   font: 500 12px / 16px var(--font-mono);
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--body);
+  color: var(--body-mid);
 }
 
 .eyebrow-mono-sm {
   font: 500 11px / 16px var(--font-mono);
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -444,15 +453,16 @@ hr {
 
 /* 05  Buttons & pills =================================================== */
 
-/* Two shapes by context: marketing CTAs are pills, nav and in-app controls are
-   6px squares (.button--sm and the nav bar). Labels sit at weight 500. */
+/* Two shapes by context: every action is a pill, panels stay square. The
+   default button is a bordered surface step; the primary is the elevated
+   surface with an accent border on interaction. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-xs);
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 42px;
+  padding: 0 24px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-pill);
   background: var(--canvas-card);
@@ -466,8 +476,8 @@ hr {
 }
 
 .button:hover {
-  border-color: var(--ink);
-  background: var(--canvas-card);
+  border-color: var(--accent);
+  background: var(--canvas-mid);
   color: var(--ink);
 }
 
@@ -477,30 +487,30 @@ hr {
   cursor: not-allowed;
 }
 
-/* The filled marketing pill: the primary CTA. */
+/* The primary action: one step up the surface ladder, accent on hover. */
 .button--primary {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--canvas-mid);
+  border-color: var(--hairline-strong);
   color: var(--on-primary);
 }
 
 .button--primary:hover {
-  background: #333333;
-  border-color: #333333;
-  color: var(--on-primary);
+  background: var(--canvas-mid);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* Compact control: the 6px square of the app surface. */
+/* Compact control. Same pill, tighter proportions. */
 .button--sm {
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: var(--rounded-xs);
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: var(--rounded-pill);
   font-size: 12px;
 }
 
 .button--lg {
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 50px;
+  padding: 0 32px;
   font: 500 16px / 20px var(--font-sans);
 }
 
@@ -655,19 +665,34 @@ hr {
 
 /* 08  Header & navigation ================================================ */
 
+/* One translucent bar over the canvas: it lifts only slightly as content
+   passes beneath it, and hides on the way down (driven by .is-hidden in
+   main.js) so reading space is not permanently taxed by navigation.
+
+   This is the bar's only style block. Its chrome used to be split with
+   section 28, which is how a leftover light-theme background ended up
+   outranking the dark one. */
 .nav-bar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--canvas);
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--hairline);
-  transition: border-color var(--dur) var(--ease);
+  transition:
+    transform 320ms var(--ease),
+    background-color var(--dur) var(--ease);
+  will-change: transform;
+  view-transition-name: site-header;
 }
 
-/* The bar stays flat on the canvas at rest; the hairline only appears once
-   content passes beneath it. */
 .nav-bar.is-scrolled {
-  border-bottom-color: var(--hairline);
+  background: rgba(10, 10, 10, 0.94);
+}
+
+.nav-bar.is-hidden {
+  transform: translateY(-100%);
 }
 
 .nav-bar__inner {
@@ -678,6 +703,11 @@ hr {
   max-width: var(--container);
   margin-inline: auto;
   padding: var(--spacing-md) var(--spacing-xl);
+  transition: padding 220ms var(--ease);
+}
+
+.nav-bar.is-scrolled .nav-bar__inner {
+  padding-block: var(--spacing-sm);
 }
 
 .brand {
@@ -723,9 +753,20 @@ hr {
   gap: var(--spacing-xl);
 }
 
+/* Plain entries and entries with a dropdown toggle must share one baseline.
+   Left as list items the plain ones keep a 24px line box, which sat their
+   labels 1px lower than Resources and About Us. */
+.nav-bar__links > li {
+  display: flex;
+  align-items: center;
+}
+
 .nav-link {
   font: 400 14px / 20px var(--font-sans);
   color: var(--body);
+  /* "MCP Servers" takes a second line long before the bar runs out of room,
+     which is what made the whole bar 81px tall. */
+  white-space: nowrap;
   transition: color var(--dur) var(--ease);
 }
 
@@ -747,30 +788,12 @@ hr {
   flex: none;
 }
 
-.nav-bar__search {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-xs);
-  background: var(--canvas-card);
-  color: var(--ink);
-  transition: border-color var(--dur) var(--ease);
-}
-
-.nav-bar__search:hover {
-  border-color: var(--ink);
-}
-
-.nav-bar__search svg {
-  width: 15px;
-  height: 15px;
-}
-
+/* The bar's three square controls: search, GitHub and the drawer toggle. One
+   chip, so their hit area, border and glyph colour cannot drift apart. */
+.nav-bar__search,
+.nav-bar__github,
 .nav-drawer-toggle {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 32px;
@@ -781,11 +804,32 @@ hr {
   background: var(--canvas-card);
   color: var(--ink);
   cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
+.nav-bar__search:hover,
+.nav-bar__github:hover,
+.nav-drawer-toggle:hover {
+  border-color: var(--ink);
+}
+
+.nav-bar__search svg,
 .nav-drawer-toggle svg {
   width: 15px;
   height: 15px;
+}
+
+/* The octocat carries more ink than the line glyphs at the same box, so it
+   keeps its own size. */
+.nav-bar__github svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The toggle is the only one of the three that is bar-specific: hidden until
+   the inline links collapse. */
+.nav-drawer-toggle {
+  display: none;
 }
 
 /* The drawer button swaps its glyph from menu to close on state. */
@@ -801,8 +845,24 @@ hr {
   display: block;
 }
 
+/* No border of its own: the bar's border-bottom already draws the seam, and
+   a second hairline under it read as a double line.
+
+   The panel is an overlay pinned under the bar rather than a block in the
+   page flow. In flow, a 19-entry drawer opened partway down a page sat
+   entirely above the viewport (and shoved the article down when it was in
+   view), so the menu had to be found by scrolling. main.js sets `top` to the
+   bar's live height, which differs between the resting and scrolled bar and
+   at the mobile chip size.
+
+   It sits above the floating page chrome (back-to-top, consent) so those
+   cannot cover the last rows or take a click meant for the menu. */
 .nav-drawer {
-  border-top: 1px solid var(--hairline);
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--canvas);
 }
 
@@ -820,15 +880,15 @@ hr {
   display: block;
   padding: var(--spacing-md) 0;
   border-bottom: 1px solid var(--hairline);
-  font-size: var(--type-body-lg, 18px);
+  font-size: 18px;
 }
 
-  /* :last-of-type on the anchor matches every link in the drawer, because
-     each one is the only <a> inside its own <li>. The border has to hang off
-     the list item instead. */
-  .nav-drawer__list li:last-of-type .nav-link {
-    border-bottom: 0;
-  }
+/* :last-of-type on the anchor matches every link in the drawer, because each
+   one is the only <a> inside its own <li>. The border has to hang off the
+   list item instead. */
+.nav-drawer__list li:last-of-type .nav-link {
+  border-bottom: 0;
+}
 
 .nav-drawer__actions {
   display: flex;
@@ -862,22 +922,31 @@ hr {
   padding-block: var(--spacing-4xl) var(--spacing-4xl);
 }
 
-/* The mesh gradient is the entire decorative system: cyan, blue, violet,
-   magenta and amber blooming behind the headline, then fading back into the
-   canvas before the next band. Nothing else on the site carries colour. */
+/* The decoration is wireframe: repeating arcs in the hero's upper corner, a
+   fainter arc set in the lower one, and a dotted grid over the whole band.
+   Nothing here carries colour; the accent stays on interaction. */
 .hero-band::before {
   content: "";
   position: absolute;
-  inset: -30% -12% -40%;
+  inset: -20% -10% -30%;
   z-index: -1;
-  background:
-    radial-gradient(42% 38% at 14% 32%, rgba(80, 227, 194, 0.55), transparent 64%),
-    radial-gradient(38% 42% at 32% 14%, rgba(0, 124, 240, 0.45), transparent 66%),
-    radial-gradient(34% 40% at 54% 24%, rgba(121, 40, 202, 0.34), transparent 68%),
-    radial-gradient(30% 34% at 66% 46%, rgba(235, 54, 127, 0.3), transparent 70%),
-    radial-gradient(30% 32% at 42% 72%, rgba(249, 203, 40, 0.3), transparent 72%);
-  filter: blur(64px) saturate(115%);
-  opacity: 0.7;
+  background-image:
+    repeating-radial-gradient(
+      circle at 88% 10%,
+      transparent 0 46px,
+      rgba(232, 232, 232, 0.06) 46px 47px,
+      transparent 47px 92px
+    ),
+    repeating-radial-gradient(
+      circle at 4% 94%,
+      transparent 0 64px,
+      rgba(232, 232, 232, 0.05) 64px 65px,
+      transparent 65px 128px
+    ),
+    radial-gradient(circle at 1px 1px, rgba(232, 232, 232, 0.08) 1px, transparent 1.6px);
+  background-size: auto, auto, 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.4) 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.4) 62%, transparent 100%);
   pointer-events: none;
 }
 
@@ -887,7 +956,7 @@ hr {
   inset: auto 0 0;
   height: 40%;
   z-index: -1;
-  background: linear-gradient(to bottom, rgba(250, 250, 250, 0), var(--canvas));
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0), var(--canvas));
   pointer-events: none;
 }
 
@@ -938,7 +1007,7 @@ hr {
   margin-top: var(--spacing-3xl);
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-sm);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(17, 17, 17, 0.6);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   overflow: hidden;
@@ -955,7 +1024,7 @@ hr {
 }
 
 .hero-library:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(26, 26, 26, 0.8);
 }
 
 .hero-library + .hero-library {
@@ -975,8 +1044,8 @@ hr {
 }
 
 /* The label is the only word a reader has to parse in this rail, so it takes
-   --body. As --body-mid (#8f8f8f) on the translucent surface it measured
-   ~3:1 at 12px, under the 4.5:1 floor for small text. */
+   --body. As --body-mid (#8a8a8a) on the translucent surface it lands near
+   3:1 at 12px, under the 4.5:1 floor for small text. */
 .hero-library__label {
   color: var(--body);
 }
@@ -1476,6 +1545,90 @@ hr {
   color: var(--body);
 }
 
+/* Entry count inside a topic chip. Tabular figures keep a column of chips from
+   wobbling when the numbers change width. */
+.tag-mono__count {
+  margin-left: 6px;
+  color: var(--body-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-link .tag-mono__count {
+  color: inherit;
+  opacity: 0.6;
+}
+
+/* Skill risk grade, computed by _plugins/skill_risk.rb. Three tones and a
+   neutral fallback, so a card never carries a colour nobody can decode. */
+.risk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--rounded-pill);
+  font: 500 11px / 16px var(--font-mono);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--body);
+  white-space: nowrap;
+}
+
+.risk-pill--low {
+  color: #56b06a;
+  border-color: rgba(26, 127, 55, 0.35);
+}
+
+.risk-pill--medium {
+  color: #e0a344;
+  border-color: rgba(154, 103, 0, 0.35);
+}
+
+.risk-pill--high {
+  color: var(--signal-risk);
+  border-color: rgba(238, 0, 0, 0.35);
+}
+
+.skill-card__flags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* "What this skill asks for" on a skill page. */
+.risk-panel {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-sm);
+  background: var(--canvas-soft);
+}
+
+.risk-panel--high {
+  border-color: rgba(238, 0, 0, 0.35);
+}
+
+.risk-panel--medium {
+  border-color: rgba(154, 103, 0, 0.35);
+}
+
+.risk-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.risk-panel__summary {
+  margin-top: var(--spacing-sm);
+  color: var(--body);
+}
+
+.risk-block {
+  margin-top: var(--spacing-lg);
+}
+
 .prompt-card__title {
   font: 600 20px / 28px var(--font-sans);
   letter-spacing: -0.4px;
@@ -1808,13 +1961,18 @@ hr {
    not read as a second CTA against "Explore Prompts" above it. */
 .footer__credit {
   color: var(--body-mid);
+}
+
+/* Only the link is underlined: the words around it are plain text, so
+   underlining the whole span would promise a link where there is none. */
+.footer__credit a {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--hairline-strong);
   transition: color 160ms var(--ease);
 }
 
-.footer__credit:hover {
+.footer__credit a:hover {
   color: var(--ink);
   text-decoration-color: currentColor;
 }
@@ -1878,34 +2036,39 @@ hr {
 }
 
 /* The prompt container. This is the product: it gets the most generous
-   treatment on the page. */
+   treatment on the page, as a code panel from the guide: surface fill, one
+   square border, no radius, 2rem of breathing room and mono type at 0.875rem
+   with 1.7 leading. */
 .prompt-body {
   margin-top: var(--spacing-2xl);
   padding: var(--spacing-xl);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-sm);
-  background: var(--canvas-soft);
+  background: var(--canvas-card);
   color: var(--ink);
-  font: 400 14px / 24px var(--font-mono);
+  font: 400 14px / 1.7 var(--font-mono);
   white-space: pre-wrap;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
 .prompt-body-shell {
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-sm);
+  background: var(--canvas-card);
   overflow: hidden;
   margin-top: var(--spacing-2xl);
 }
 
+/* The panel header is a strip one step up the surface ladder, so the panel
+   reads as a framed document rather than one flat block. */
 .prompt-body-shell__bar {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-bottom: 1px solid var(--hairline);
-  background: var(--canvas-card);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--hairline-strong);
+  background: var(--canvas-mid);
 }
 
 .prompt-body-shell__label {
@@ -1920,9 +2083,51 @@ hr {
   margin-top: 0;
   border: 0;
   border-radius: 0;
-  background: var(--canvas-soft);
+  background: var(--canvas-card);
   max-height: 520px;
   overflow-y: auto;
+}
+
+/* Install command. The guide treats it as an action, not a code block: mono
+   text and a copy control inside one pill. Commands can run to two lines, so
+   the text wraps instead of scrolling and the pill rounds around it. */
+.install-command {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) var(--spacing-lg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--rounded-pill);
+  background: var(--canvas-card);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.install-command:hover,
+.install-command:focus-within {
+  border-color: var(--accent);
+}
+
+.install-command .install-command__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 14px / 1.7 var(--font-mono);
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.install-command__copy {
+  flex: none;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
 }
 
 .copy-state {
@@ -1983,10 +2188,10 @@ hr {
    prose, not as something you paste. */
 .output-block {
   margin-top: var(--spacing-lg);
-  padding: var(--spacing-lg);
-  border: 1px solid var(--hairline);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-sm);
-  background: var(--canvas-soft);
+  background: var(--canvas-card);
   font: 400 14px / 24px var(--font-sans);
   white-space: pre-wrap;
   word-break: break-word;
@@ -2155,10 +2360,10 @@ hr {
 }
 
 .prose pre {
-  padding: var(--spacing-lg);
-  border: 1px solid var(--hairline);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--rounded-sm);
-  background: var(--canvas-soft);
+  background: var(--canvas-card);
   overflow-x: auto;
 }
 
@@ -2182,6 +2387,41 @@ hr {
   gap: var(--spacing-md);
   align-items: center;
   margin-top: var(--spacing-lg);
+}
+
+
+/* 19b  3D objects ====================================================== */
+
+/* Objects from Thiings (https://thiings.co) mark the libraries and a few
+   utilities. They are pictures, not glyphs, so they bring their own colour;
+   they stay small and the label beside them still does the naming. 48px is the
+   page-head mark; the rail and the 404 override it. */
+.thiings {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.thiings--sm {
+  width: 28px;
+  height: 28px;
+}
+
+.thiings--lg {
+  width: 72px;
+  height: 72px;
+}
+
+/* The rail stacks icon, count and label, so the object needs its own step
+   below rather than the rail's 4px gap. */
+.hero-library .thiings {
+  margin-bottom: var(--spacing-xs);
+}
+
+.head-object {
+  margin-bottom: var(--spacing-lg);
 }
 
 
@@ -2257,10 +2497,10 @@ hr {
 
 @media (prefers-contrast: more) {
   :root {
-    --body: #333333;
-    --body-mid: #6b6b6b;
-    --hairline: #c7c7c7;
-    --hairline-strong: #9e9e9e;
+    --body: #fafafa;
+    --body-mid: #b0b0b0;
+    --hairline: #3f3f3f;
+    --hairline-strong: #6b6b6b;
   }
 }
 
@@ -2311,9 +2551,22 @@ hr {
   .detail-cols {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .nav-bar__links {
-    gap: var(--spacing-lg);
+/* The bar's inline labels need roughly 590px, so they give way to the drawer
+   well before the tablet layout. Without this step the six labels either
+   wrapped onto a second line or overflowed the bar.
+
+   The <nav> goes, not only the list inside it: a landmark whose children are
+   all display:none is announced as empty, and at this width the drawer
+   carries "Primary" instead. */
+@media (max-width: 1099px) {
+  .nav-bar nav {
+    display: none;
+  }
+
+  .nav-drawer-toggle {
+    display: inline-flex;
   }
 }
 
@@ -2371,17 +2624,17 @@ hr {
     letter-spacing: -0.4px;
   }
 
-  /* Mobile inflates every touch target to meet WCAG 44 x 44. */
+  /* Mobile inflates every touch target to meet WCAG 44 x 44. The square
+     controls get a full 44px box, so they need no min-height of their own. */
   .button,
   .category-pill,
-  .icon-button,
-  .nav-bar__search,
-  .nav-drawer-toggle {
+  .icon-button {
     min-height: 44px;
   }
 
   .icon-button,
   .nav-bar__search,
+  .nav-bar__github,
   .nav-drawer-toggle {
     width: 44px;
     height: 44px;
@@ -2441,20 +2694,8 @@ hr {
     padding-inline: var(--spacing-lg);
   }
 
-  .nav-bar__links {
-    display: none;
-  }
-
-  .nav-drawer-toggle {
-    display: inline-flex;
-  }
-
-.nav-drawer__list {
+  .nav-drawer__list {
     padding-inline: var(--spacing-lg);
-  }
-
-  .nav-drawer__list a {
-    min-height: 44px;
   }
 
   /* Only the brand, search and drawer toggle fit at this width. */
@@ -2479,7 +2720,6 @@ hr {
   }
 
   .category-pill,
-  .nav-bar__search,
   .quick-link {
     min-height: 44px;
   }
@@ -2596,9 +2836,9 @@ hr {
    ========================================================================== */
 
 .nav-item {
+  /* The bar list turns every item into a flex row; this one only needs the
+     positioning context for its panel. */
   position: relative;
-  display: flex;
-  align-items: center;
 }
 
 .nav-item__row {
@@ -2677,9 +2917,12 @@ hr {
   border-radius: 0 0 var(--rounded-sm) var(--rounded-sm);
 }
 
+/* --canvas-soft and --canvas-card are the same surface, so a soft hover on
+   the panel left the row unchanged. The panel steps up to the elevated
+   surface instead. */
 .nav-menu__link:hover,
 .nav-menu__link[aria-current="page"] {
-  background: var(--canvas-soft);
+  background: var(--canvas-mid);
   color: var(--ink);
 }
 
@@ -2702,36 +2945,11 @@ hr {
   color: var(--body-mid);
 }
 
-/* Open source entry in the bar: same hit area and glyph weight as the
-   search control beside it. */
-.nav-bar__github {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-xs);
-  background: var(--canvas-card);
-  color: var(--body);
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-
-.nav-bar__github:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
 /* The nav CTA is an app control, not a marketing pill: 6px square corners. */
 .nav-bar .button--primary {
   min-height: 32px;
   padding: 0 12px;
   border-radius: var(--rounded-xs);
-}
-
-.nav-bar__github svg {
-  width: 18px;
-  height: 18px;
 }
 
 
@@ -3202,10 +3420,8 @@ hr {
   navigation: auto;
 }
 
-.nav-bar {
-  view-transition-name: site-header;
-}
-
+/* The header takes its view-transition name with its own chrome in
+   section 08, so all of .nav-bar stays in one place. */
 .footer {
   view-transition-name: site-footer;
 }
@@ -3299,12 +3515,6 @@ hr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-
-  .nav-bar__github {
-    width: 44px;
-    height: 44px;
-  }
-
   .tool-card,
   .partner-card {
     padding: var(--spacing-lg);
@@ -3315,37 +3525,6 @@ hr {
 /* ==========================================================================
    28  AI Agent Skills directory
    ========================================================================== */
-
-/* Header: translucent while content moves under it, and hidden on the way
-   down so reading space is not permanently taxed by navigation. The reveal
-   is driven by .is-hidden in main.js. */
-.nav-bar {
-  background: rgba(250, 250, 250, 0.82);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  transition:
-    transform 320ms var(--ease),
-    border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
-  will-change: transform;
-}
-
-.nav-bar.is-scrolled {
-  background: rgba(250, 250, 250, 0.94);
-  border-bottom-color: var(--hairline);
-}
-
-.nav-bar.is-hidden {
-  transform: translateY(-100%);
-}
-
-.nav-bar__inner {
-  transition: padding 220ms var(--ease);
-}
-
-.nav-bar.is-scrolled .nav-bar__inner {
-  padding-block: var(--spacing-sm);
-}
 
 /* Stats strip under the page title. */
 .skills-stats {

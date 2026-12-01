@@ -100,7 +100,7 @@
   <p class="body-sm detail-section__copy">Common jobs this {{ detail_kind }} is built for.</p>
   <div class="tool-list">
     {%- for item in use_case_items %}
-    <span class="tag-mono tag-mono--accent">{{ item | capitalize }}</span>
+    {% include tag-link.html tag=item accent=true %}
     {%- endfor %}
   </div>
 </section>

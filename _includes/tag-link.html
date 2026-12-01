@@ -1,0 +1,21 @@
+{%- comment -%}
+  One tag, rendered as a link to its topic hub.
+
+  Hubs only exist for tags used by two or more entries (see
+  _plugins/tag_pages.rb), so the chip falls back to plain text when there is no
+  page to link to. The lookup uses the same slugify the generator uses, which is
+  why "Next.js" and "next js" both resolve to /tags/next-js/.
+
+  Expects:
+    include.tag     (required) the tag exactly as written in front matter
+    include.accent  (optional) true for the accent chip treatment
+{%- endcomment -%}
+{%- assign tag_slug = include.tag | slugify -%}
+{%- assign tag_hub = site.data.tag_index | where: "slug", tag_slug | first -%}
+{%- assign chip_class = "tag-mono" -%}
+{%- if include.accent == true -%}{%- assign chip_class = "tag-mono tag-mono--accent" -%}{%- endif -%}
+{%- if tag_hub -%}
+<a class="{{ chip_class }} tag-link" href="{{ tag_hub.url | relative_url }}" title="Everything tagged {{ include.tag | escape }}">{{ include.tag }}</a>
+{%- else -%}
+<span class="{{ chip_class }}">{{ include.tag }}</span>
+{%- endif -%}

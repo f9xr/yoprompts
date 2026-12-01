@@ -9,7 +9,7 @@
   {%- unless page.noindex %}
   <meta name="robots" content="max-image-preview:large">
   {%- endunless -%}
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#0a0a0a">
 
   <!-- Begin SEO -->
   {%- comment -%}
@@ -79,29 +79,37 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/enhancements.css' | relative_url }}">
+
+  <!-- No JavaScript: the drawer is the only navigation below 1100px, and it
+       ships hidden for the script that opens it. Without that script the menu
+       would never appear, so it becomes a static block in the page flow
+       instead of a fixed overlay, and the toggle goes because it could not do
+       anything. Placed after the stylesheets so it wins on source order. When
+       scripting runs, this block is inert and none of it applies. -->
+  <noscript>
+    <style>
+      @media (max-width: 1099px) {
+        .nav-drawer[hidden] {
+          display: block;
+          position: static;
+        }
+
+        .nav-drawer-toggle {
+          display: none;
+        }
+      }
+    </style>
+  </noscript>
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
   <meta name="yop-base" content="{{ '/' | relative_url }}">
   <meta name="yop-search-index" content="{{ '/search.json' | relative_url }}">
   <meta name="yop-sw" content="{{ '/sw.js' | relative_url }}">
-
-  <!-- Set the saved theme before first paint so a dark-theme visitor never
-       sees a light flash. Light is the default, so only `dark` needs to be
-       written. Kept inline and tiny for exactly that reason. -->
-  <script>
-    (function () {
-      try {
-        if (window.localStorage.getItem('yop_theme') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      } catch (error) {}
-    })();
-  </script>
 
   {%- feed_meta -%}
 </head>

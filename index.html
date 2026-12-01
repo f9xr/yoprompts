@@ -99,18 +99,22 @@ seo:
       {%- endcomment -%}
       <nav class="hero-libraries" aria-label="The four libraries">
         <a class="hero-library" href="{{ '/prompts/' | relative_url }}">
+          {% include thiings.html name='chat-bubble' class='thiings--sm' %}
           <span class="hero-library__n">{{ site.prompts | size }}</span>
           <span class="hero-library__label eyebrow-mono eyebrow-mono--muted">Prompts</span>
         </a>
         <a class="hero-library" href="{{ '/ai-agent-skills/' | relative_url }}">
+          {% include thiings.html name='robot' class='thiings--sm' %}
           <span class="hero-library__n">{{ site.skills | size }}</span>
           <span class="hero-library__label eyebrow-mono eyebrow-mono--muted">Skills</span>
         </a>
         <a class="hero-library" href="{{ '/mcp-server-index/' | relative_url }}">
+          {% include thiings.html name='plug-adapter' class='thiings--sm' %}
           <span class="hero-library__n">{{ site.mcp_servers | size }}</span>
           <span class="hero-library__label eyebrow-mono eyebrow-mono--muted">MCP servers</span>
         </a>
         <a class="hero-library" href="{{ '/agent-files/' | relative_url }}">
+          {% include thiings.html name='document' class='thiings--sm' %}
           <span class="hero-library__n">{{ site.agent_files | size }}</span>
           <span class="hero-library__label eyebrow-mono eyebrow-mono--muted">Agent files</span>
         </a>
@@ -134,6 +138,7 @@ seo:
     <div class="feature reveal">
       <div class="feature__panel">
         <div>
+          {% include thiings.html name='star' class='head-object' %}
           <p class="eyebrow-mono">Prompt of the week</p>
           <h2 class="display-md feature__title" id="featured-title">
             <a href="{{ featured.url | relative_url }}">{{ featured.title }}</a>

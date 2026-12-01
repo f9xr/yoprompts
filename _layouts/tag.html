@@ -1,0 +1,152 @@
+---
+layout: default
+---
+{%- comment -%}
+  Topic hub. Built by _plugins/tag_pages.rb, one page per tag used by two or
+  more entries. The point of the page is the cross-collection list: the same
+  word on a prompt, a skill and an MCP server lands here, so the three can find
+  each other instead of only linking within their own index.
+{%- endcomment -%}
+{%- assign hub_prompts = page.tag_prompts -%}
+{%- assign hub_skills = page.tag_skills -%}
+{%- assign hub_servers = page.tag_servers -%}
+{%- assign hub_files = page.tag_agent_files -%}
+{%- assign hub_items = hub_prompts | concat: hub_skills | concat: hub_servers | concat: hub_files | sort: "title" -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      "name": {{ page.title | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "numberOfItems": {{ hub_items | size }},
+      "itemListElement": [
+        {%- for item in hub_items -%}
+        {%- unless forloop.first %},{% endunless -%}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "name": {{ item.title | jsonify }},
+          "url": {{ item.url | absolute_url | jsonify }}
+        }
+        {%- endfor -%}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ page.url | absolute_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Topics", "item": {{ '/tags/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.tag_name | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>
+
+<div class="band band--flush-top">
+  <div class="container">
+    {% include breadcrumbs.html trail="Home~/|Topics~/tags/" current=page.tag_name %}
+  </div>
+</div>
+
+<section class="band band--flush-top">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow-mono meta-inline">{% include icon.html name='tag' class='icon--xs' %}Topic</p>
+        <h1 class="display-lg section-head__title">Tagged &ldquo;{{ page.tag_name }}&rdquo;</h1>
+        <p class="body-lg section-head__lede">
+          {{ page.description }} Related by subject rather than by page type, so
+          a prompt, a skill and a server that share this word sit together here.
+        </p>
+      </div>
+      <a class="button" href="{{ '/tags/' | relative_url }}">All topics</a>
+    </div>
+
+    <div class="tool-list" aria-label="What this topic covers">
+      {%- if hub_prompts.size > 0 %}
+      <a class="tag-mono tag-link" href="#topic-prompts">{% include icon.html name='pen-line' class='icon--xs' %}{{ hub_prompts.size }} prompts</a>
+      {%- endif %}
+      {%- if hub_skills.size > 0 %}
+      <a class="tag-mono tag-link" href="#topic-skills">{% include icon.html name='sparkles' class='icon--xs' %}{{ hub_skills.size }} skills</a>
+      {%- endif %}
+      {%- if hub_servers.size > 0 %}
+      <a class="tag-mono tag-link" href="#topic-servers">{% include icon.html name='cpu' class='icon--xs' %}{{ hub_servers.size }} MCP servers</a>
+      {%- endif %}
+      {%- if hub_files.size > 0 %}
+      <a class="tag-mono tag-link" href="#topic-agent-files">{% include icon.html name='file-text' class='icon--xs' %}{{ hub_files.size }} agent files</a>
+      {%- endif %}
+    </div>
+
+    {%- if hub_prompts.size > 0 %}
+    <section class="detail-section" id="topic-prompts" aria-labelledby="topic-prompts-title">
+      <h2 class="display-sm detail-section__title" id="topic-prompts-title">Prompts tagged &ldquo;{{ page.tag_name }}&rdquo;</h2>
+      <div class="grid grid-3">
+        {%- for item in hub_prompts -%}
+        {%- capture reveal_class %}reveal--{{ forloop.index | modulo: 3 | plus: 1 }}{% endcapture -%}
+        {% include prompt-card.html prompt=item heading_tag="h3" delay=reveal_class %}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if hub_skills.size > 0 %}
+    <section class="detail-section" id="topic-skills" aria-labelledby="topic-skills-title">
+      <h2 class="display-sm detail-section__title" id="topic-skills-title">Skills tagged &ldquo;{{ page.tag_name }}&rdquo;</h2>
+      <div class="grid grid-3">
+        {%- for item in hub_skills -%}
+        {%- capture reveal_class %}reveal--{{ forloop.index | modulo: 3 | plus: 1 }}{% endcapture -%}
+        {% include skill-card.html item=item heading_tag="h3" delay=reveal_class %}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if hub_servers.size > 0 %}
+    <section class="detail-section" id="topic-servers" aria-labelledby="topic-servers-title">
+      <h2 class="display-sm detail-section__title" id="topic-servers-title">MCP servers tagged &ldquo;{{ page.tag_name }}&rdquo;</h2>
+      <div class="grid grid-3">
+        {%- for item in hub_servers -%}
+        {%- capture reveal_class %}reveal--{{ forloop.index | modulo: 3 | plus: 1 }}{% endcapture -%}
+        {% include resource-card.html item=item eyebrow="MCP" delay=reveal_class meta=item.transport heading_tag="h3" %}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if hub_files.size > 0 %}
+    <section class="detail-section" id="topic-agent-files" aria-labelledby="topic-agent-files-title">
+      <h2 class="display-sm detail-section__title" id="topic-agent-files-title">Agent files tagged &ldquo;{{ page.tag_name }}&rdquo;</h2>
+      <div class="grid grid-3">
+        {%- for item in hub_files -%}
+        {%- capture reveal_class %}reveal--{{ forloop.index | modulo: 3 | plus: 1 }}{% endcapture -%}
+        {% include agent-file-card.html item=item heading_tag="h3" delay=reveal_class %}
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if page.tag_related.size > 0 %}
+    <section class="detail-section" aria-labelledby="topic-related-title">
+      <h2 class="display-sm detail-section__title" id="topic-related-title">Related topics</h2>
+      <p class="body-sm detail-section__copy">Tags that often appear beside this one.</p>
+      <div class="tool-list">
+        {%- for related in page.tag_related -%}
+        <a class="tag-mono tag-link" href="{{ related.url | relative_url }}">{{ related.name }}<span class="tag-mono__count">{{ related.shared }}</span></a>
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif %}
+
+    {% include share-box.html %}
+
+    <div class="archive__footer">
+      <a class="button button--lg" href="{{ '/tags/' | relative_url }}">Browse every topic</a>
+    </div>
+  </div>
+</section>

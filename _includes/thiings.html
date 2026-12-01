@@ -1,0 +1,12 @@
+{%- comment -%}
+  A 3D object from Thiings (https://thiings.co), used as the mark for a library
+  or a utility. Decorative: a text label always sits beside it, so alt stays
+  empty and a screen reader skips it.
+
+  include.name   asset base name in /assets/img/thiings/ (256px square WebP)
+  include.class  optional modifier, e.g. 'thiings--sm' in the hero rail,
+                 'thiings--lg' in the 404 head, or 'head-object' for spacing
+{%- endcomment -%}
+<img class="thiings{% if include.class %} {{ include.class }}{% endif %}"
+     src="{{ '/assets/img/thiings/' | append: include.name | append: '.webp' | relative_url }}"
+     width="256" height="256" alt="" decoding="async">

@@ -138,6 +138,57 @@ layout: default
         </section>
         {%- endif %}
 
+        {%- assign skill_risk = page.risk -%}
+        {%- if skill_risk %}
+        <section class="detail-section" id="skill-risk" aria-labelledby="skill-risk-title">
+          <h2 class="display-sm detail-section__title" id="skill-risk-title">What this skill asks for</h2>
+          <p class="body-sm detail-section__copy">
+            Graded when this page was built, with the same command checks the
+            <a class="link-inline" href="{{ '/lab/?tool=validator' | relative_url }}">SKILL.md validator in the Lab</a>
+            runs on a pasted file. A grade is a reading aid, not an audit.
+          </p>
+
+          <div class="risk-panel risk-panel--{{ skill_risk.grade }}">
+            <div class="risk-panel__head">
+              <span class="risk-pill risk-pill--{{ skill_risk.grade }}">{{ skill_risk.label }}</span>
+              {%- if skill_risk.coverage == "full" %}
+              <span class="eyebrow-mono eyebrow-mono--muted">Read from the full SKILL.md</span>
+              {%- else %}
+              <span class="eyebrow-mono eyebrow-mono--muted">Read from the published summary</span>
+              {%- endif %}
+            </div>
+            <p class="body-sm risk-panel__summary">{{ skill_risk.summary }}</p>
+          </div>
+
+          <div class="risk-block">
+            <h3 class="display-xs detail-section__subhead">Tools it declares</h3>
+            {%- if skill_risk.tools.size > 0 %}
+            <div class="tool-list">
+              {%- for tool in skill_risk.tools %}
+              <span class="tag-mono{% if skill_risk.broad contains tool %} tag-mono--accent{% endif %}">{{ tool | escape }}</span>
+              {%- endfor %}
+            </div>
+            {%- if skill_risk.broad.size > 0 %}
+            <p class="body-sm detail-section__copy">Wider access: {{ skill_risk.broad | join: ", " | escape }}. Check that the job needs it.</p>
+            {%- endif %}
+            {%- else %}
+            <p class="body-sm detail-section__copy">No <code>allowed-tools</code> field, so the skill runs with whatever access the agent already has.</p>
+            {%- endif %}
+          </div>
+
+          {%- if skill_risk.findings.size > 0 %}
+          <div class="risk-block">
+            <h3 class="display-xs detail-section__subhead">Patterns found</h3>
+            <ul class="detail-list">
+              {%- for finding in skill_risk.findings %}
+              <li><strong>{{ finding.label | escape }}</strong> ({{ finding.level }}): {{ finding.note }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+        </section>
+        {%- endif %}
+
         <section class="detail-section" aria-labelledby="install-title">
           <h2 class="display-sm detail-section__title" id="install-title">Install this skill</h2>
           <p class="body-sm detail-section__copy">
@@ -157,16 +208,13 @@ layout: default
               Run these commands in your agent to install the skill:
               {%- endif %}
             </p>
-            <div class="prompt-body-shell">
-              <div class="prompt-body-shell__bar">
-                <span class="eyebrow-mono">Command</span>
-                <button class="button button--sm" type="button" data-copy-block="install-command">
-                  {% include icon.html name='copy' class='button__icon button__icon--copy' %}
+            <div class="install-command">
+              <code class="install-command__text" id="install-command">{{ install_command | escape }}</code>
+              <button class="button button--sm install-command__copy" type="button" data-copy-block="install-command">
+                {% include icon.html name='copy' class='button__icon button__icon--copy' %}
                 {% include icon.html name='check' class='button__icon button__icon--check' %}
-                  <span class="button__label">Copy command</span>
-                </button>
-              </div>
-              <pre class="prompt-body" id="install-command">{{ install_command | escape }}</pre>
+                <span class="sr-only">Copy command</span>
+              </button>
             </div>
             {%- if install_command contains "npx skills add" %}
             <p class="body-sm detail-section__copy">
@@ -294,7 +342,7 @@ layout: default
           <p class="eyebrow-mono eyebrow-mono--muted">Tags</p>
           <div class="tool-list">
             {%- for tag in page.tags %}
-            <span class="tag-mono">{{ tag }}</span>
+            {% include tag-link.html tag=tag %}
             {%- endfor %}
           </div>
         </div>

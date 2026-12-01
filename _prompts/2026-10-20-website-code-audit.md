@@ -13,7 +13,7 @@ read_time: 8
 seo:
   type: "WebPage"
 picks: []
-related: [code-review-audit, core-web-vitals-audit, blog-site-design-system]
+related: [code-review-audit, core-web-vitals-audit, blog-site-design-system, accessibility-wcag-remediation]
 art: terminal
 tags: [technical SEO, AEO, site audit, performance, core web vitals, accessibility, security]
 excerpt: "Audits a website line by line like a senior full-stack engineer and technical SEO architect, covering SEO, AEO, Core Web Vitals, WCAG and security."
@@ -119,4 +119,6 @@ faq:
     a: "Answer Engine Optimization is optimizing for AI crawlers and answer engines that extract content directly instead of sending clicks. Clear entities, semantic HTML and extractable answers are what get your content quoted by AI tools."
   - q: "Will it fix everything automatically?"
     a: "It gives you exact replacement code per finding, but the fixes still need review and testing in your stack. Impact scores tell you what to apply first, not what is safe to skip verification on."
+  - q: "Can I use it with my own stack?"
+    a: "Yes. State the language, framework and versions in the context section and replace any example code with your own. Nothing in the prompt is tied to one stack."
 ---

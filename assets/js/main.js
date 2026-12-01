@@ -258,14 +258,56 @@
       );
     }
 
+    /* While the panel is open, everything the overlay covers goes inert, so
+       neither Tab, nor a pointer, nor a screen reader reaches the page behind
+       it. The bar stays live: it holds the button that closes the panel.
+       Nodes are remembered rather than re-queried on close, so nothing that
+       was already inert for its own reasons gets switched back on. */
+    var inerted = [];
+
+    function setPageInert(open) {
+      if (!open) {
+        each(inerted, function (node) {
+          node.inert = false;
+        });
+        inerted = [];
+        return;
+      }
+
+      each(document.body.children, function (node) {
+        /* The drawer itself, and the bar that holds the button closing it,
+           stay live. Everything else in the page body is under the panel. */
+        if (node === drawer || node.hasAttribute('data-header')) {
+          return;
+        }
+        node.inert = true;
+        inerted.push(node);
+      });
+    }
+
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       drawer.hidden = !open;
+      setPageInert(open);
 
       if (open) {
+        /* The panel is an overlay under the bar, so it has to match the bar's
+           current height (resting, scrolled or mobile) instead of guessing.
+           The bar can also be translated away when the drawer is opened from
+           partway down a page, and the toggle lives in it. */
+        var bar = document.querySelector('[data-header]');
+        if (bar) {
+          bar.classList.remove('is-hidden');
+          drawer.style.top = Math.round(bar.getBoundingClientRect().height) + 'px';
+        }
+
+        drawer.scrollTop = 0;
+
         var items = focusables();
         if (items.length) {
-          items[0].focus();
+          /* preventScroll keeps the page where it was; the panel is already
+             on screen. */
+          items[0].focus({ preventScroll: true });
         }
       }
     }
@@ -281,7 +323,10 @@
 
       if (event.key === 'Escape') {
         setOpen(false);
-        toggle.focus();
+        /* The bar is sticky, so its in-flow position is the top of the page.
+           Without preventScroll, focusing it drags a scrolled reader upward
+           just for closing the menu. */
+        toggle.focus({ preventScroll: true });
         return;
       }
 
@@ -313,6 +358,42 @@
       on(link, 'click', function () {
         setOpen(false);
       });
+    });
+
+    /* The bar stays live behind the open menu and its search button opens a
+       modal dialog, which would be inert on top of the page the menu has
+       covered. The menu steps aside so the dialog lands on a live page. */
+    each(document.querySelectorAll('[data-search-open]'), function (button) {
+      on(button, 'click', function () {
+        setOpen(false);
+      });
+    });
+
+    /* The bar's inline links come back at 1100px (main.css hides its whole
+       <nav> below that width), so an open drawer has to close with them:
+       left open, the page would carry two "Primary" landmarks and present
+       the same navigation twice. */
+    var wide = window.matchMedia('(min-width: 1100px)');
+
+    on(wide, 'change', function (event) {
+      if (!event.matches || toggle.getAttribute('aria-expanded') !== 'true') {
+        return;
+      }
+
+      /* Read before closing: hiding the drawer drops focus to <body> on its
+         own, which would make the reader's place look untouched afterwards. */
+      var hadFocus = drawer.contains(document.activeElement);
+
+      setOpen(false);
+
+      if (!hadFocus) {
+        return;
+      }
+
+      /* The toggle is display:none now that the bar's links are back, so
+         focus follows the navigation to the first link that replaced it. */
+      var first = document.querySelector('.nav-bar__links a') || toggle;
+      first.focus({ preventScroll: true });
     });
 
     setOpen(false);

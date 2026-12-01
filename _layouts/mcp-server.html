@@ -95,7 +95,7 @@ layout: default
           <p class="eyebrow-mono eyebrow-mono--muted">Tags</p>
           <div class="tool-list">
             {%- for tag in page.tags %}
-            <span class="tag-mono">{{ tag }}</span>
+            {% include tag-link.html tag=tag %}
             {%- endfor %}
           </div>
         </div>

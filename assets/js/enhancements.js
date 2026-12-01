@@ -16,7 +16,6 @@
   if (base.charAt(base.length - 1) !== '/') { base += '/'; }
 
   var STORE = {
-    theme: 'yop_theme',
     installs: 'yop_install_history'
   };
 
@@ -96,51 +95,7 @@
     } catch (error) {}
   }
 
-  /* ---------------------------------------------------------------------
-     Theme
-     ------------------------------------------------------------------ */
-
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    if (themeMeta) { themeMeta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#fafafa'); }
-    each(document.querySelectorAll('[data-theme-toggle]'), function (button) {
-      button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    });
-  }
-
-  function setTheme(theme) {
-    applyTheme(theme);
-    write(STORE.theme, theme);
-    broadcast({ type: 'theme', value: theme });
-  }
-
-  function toggleTheme() {
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  }
-
-  function initSettings() {
-    var storedTheme = read(STORE.theme, '');
-    /* DESIGN.md ships light-first. The toggle is an accessibility escape
-       hatch, so only an explicit choice of dark is restored. */
-    applyTheme(storedTheme === 'dark' ? 'dark' : 'light');
-
-    each(document.querySelectorAll('[data-theme-toggle]'), function (button) {
-      on(button, 'click', toggleTheme);
-    });
-
-    if ('BroadcastChannel' in window) {
-      try {
-        channel = new window.BroadcastChannel('yoprompts');
-        channel.addEventListener('message', function (event) {
-          var data = event.data || {};
-          if (data.type === 'theme') { applyTheme(data.value); }
-        });
-      } catch (error) { channel = null; }
-    }
-  }
+  /* There is one theme, so nothing is read, written or restored here. */
 
   /* ---------------------------------------------------------------------
      Global search
@@ -427,6 +382,13 @@
     on(document, 'keydown', function (event) {
       var key = event.key;
 
+      /* The mobile drawer is modal: while it is open the page behind it, these
+         dialogs included, is inert, and the drawer owns the keyboard. Its own
+         Escape and Tab handling lives in main.js. */
+      if (document.querySelector('[data-drawer-toggle][aria-expanded="true"]')) {
+        return;
+      }
+
       if ((event.ctrlKey || event.metaKey) && key.toLowerCase() === 'k') {
         event.preventDefault();
         openSearch();
@@ -462,8 +424,6 @@
       } else if (key === 'g') {
         pendingG = true;
         pendingTimer = window.setTimeout(function () { pendingG = false; }, 1200);
-      } else if (key === 't') {
-        toggleTheme();
       }
     });
   }
@@ -1138,7 +1098,6 @@
   /* Boot ----------------------------------------------------------------- */
 
   function boot() {
-    initSettings();
     initSearch();
     initShortcuts();
     initBackToTop();

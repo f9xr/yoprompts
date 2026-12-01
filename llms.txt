@@ -11,6 +11,7 @@ results, an example of the output shape, and an FAQ.
 
 ## Core
 
+- [Resource catalog](https://f9xr.org/yoprompts/catalog/): one directory for prompts, skills, MCP servers, and agent files, with prompt and skill category indexes.
 - [All prompts](
 https://f9xr.org/yoprompts
 /prompts/): searchable and filterable index of the whole library.

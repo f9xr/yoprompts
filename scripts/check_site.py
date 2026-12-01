@@ -1,17 +1,35 @@
 """Validate the built site: front matter integrity, internal links, headings,
-duplicate ids, meta descriptions, JSON-LD, prompt required fields, and the
-related-link graph for both the MCP and prompt collections.
+duplicate ids, meta descriptions, JSON-LD, prompt required fields, the
+related-link graph for both the MCP and prompt collections, and that every
+desktop-bar entry also exists in the drawer at the same URL.
 
 Run after `jekyll build`:
 
     python3 scripts/check_site.py _site            # fail on any related-link problem
     python3 scripts/check_site.py _site --report   # full list of prompts with no inbound link
+    python3 scripts/check_site.py _site --network  # also verify upstream source URLs
+
+`--network` is off by default so a normal build stays offline and fast. When
+enabled it checks, for every entry in the four collections, that the declared
+source URL resolves, that the file an entry reproduces exists at the source,
+and that a branch named in `repo_url` or `repo_branch` is the repository's
+default branch. That last one is what turns into a broken "View file on
+GitHub" link and a page that cannot load its SKILL.md, because the layouts
+default to `main` when the URL names no branch.
+
+Default-branch lookups use ungh.cc unless GITHUB_TOKEN is set, the same
+no-quota path as scripts/fetch_stars.py. File existence is checked against
+raw.githubusercontent.com, which is not rate limited.
 """
 
 import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 
 # AGENTS.md and DESIGN.md entries are editorial picks, not generated prose, so
 # the fields the card, the meta row and the licence claim depend on are checked.
@@ -28,6 +46,12 @@ REQUIRED_PROMPT_FIELDS = [
 
 BASEURL = '/yoprompts'
 
+NETWORK_COLLECTIONS = ('_prompts', '_skills', '_mcp_servers', '_agent_files')
+NETWORK_WORKERS = 8
+NETWORK_TIMEOUT = 25
+NETWORK_USER_AGENT = 'yoprompts-check-site (+https://f9xr.org/yoprompts/)'
+GITHUB_URL = re.compile(r'^https?://(?:www\.)?github\.com/([^/]+)/([^/#?]+)(.*)$')
+
 
 def read(path):
     with open(path, encoding='utf-8', errors='ignore') as handle:
@@ -39,6 +63,117 @@ def html_pages(root):
         for name in names:
             if name.endswith('.html'):
                 yield os.path.join(dirpath, name)
+
+
+VOID_ELEMENTS = {
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
+    'meta', 'param', 'source', 'track', 'wbr',
+}
+
+
+class NavLinks(HTMLParser):
+    """Collect the bar's links and the drawer's links from one built page.
+
+    The bar is a filtered view of the same nav data the drawer renders, so
+    every bar entry (including dropdown children) must also appear in the
+    drawer at the same URL. The panel's "All <section>" row is a shortcut to
+    the section page rather than a drawer entry, and is skipped.
+    """
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.bar = []
+        self.drawer = []
+        self.seen = set()
+        self._scope = None
+        self._depth = 0
+        self._href = None
+        self._classes = ()
+        self._text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in VOID_ELEMENTS:
+            return
+
+        attributes = dict(attrs)
+        classes = (attributes.get('class') or '').split()
+
+        if self._scope is None:
+            # Matched on class alone, not tag. The drawer's wrapper became a
+            # <nav> once already, and a tag test would have switched this
+            # drift check off silently instead of failing.
+            if 'nav-bar__links' in classes:
+                scope = 'bar'
+            elif 'nav-drawer' in classes:
+                scope = 'drawer'
+            else:
+                return
+            self._scope = scope
+            self.seen.add(scope)
+            return
+
+        if tag == 'a':
+            self._href = attributes.get('href') or ''
+            self._classes = classes
+            self._text = []
+        self._depth += 1
+
+    def handle_endtag(self, tag):
+        if self._scope is None or tag in VOID_ELEMENTS:
+            return
+
+        if tag == 'a' and self._href is not None:
+            text = ' '.join(''.join(self._text).split())
+            if text and self._href:
+                if self._scope == 'bar':
+                    if 'nav-menu__link--all' not in self._classes:
+                        self.bar.append((text, self._href))
+                elif 'nav-link' in self._classes:
+                    self.drawer.append((text, self._href))
+            self._href = None
+            self._text = []
+
+        self._depth -= 1
+        if self._depth < 0:
+            self._scope = None
+            self._depth = 0
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+
+def nav_drift(html):
+    """Return one description per bar entry missing from, or changed in, the drawer."""
+    page = NavLinks()
+    page.feed(html)
+
+    if not page.seen:
+        return []  # a page without the site nav, such as a redirect stub
+    if page.seen == {'bar'}:
+        return ['the desktop bar is present but the drawer is not']
+    if page.seen == {'drawer'}:
+        return ['the drawer is present but the desktop bar is not']
+    if not page.bar or not page.drawer:
+        return ['the nav is present but no links were found in %s'
+                % ('both navs' if not page.bar and not page.drawer
+                   else 'the desktop bar' if not page.bar else 'the drawer')]
+
+    drawer_by_label = {}
+    for text, href in page.drawer:
+        drawer_by_label.setdefault(text, set()).add(href)
+
+    problems = []
+    for text, href in page.bar:
+        hrefs = drawer_by_label.get(text)
+        if hrefs and href in hrefs:
+            continue
+        if hrefs:
+            problems.append('bar link %r points at %s but the drawer has %s'
+                            % (text, href, ', '.join(sorted(hrefs))))
+        else:
+            problems.append('bar link %r is missing from the drawer' % text)
+    return problems
 
 
 def resolve(root, page, link):
@@ -84,7 +219,173 @@ def front_matter_list(fm, key):
     return []
 
 
-def main(root, report=False):
+def scalar_fields(fm):
+    """Read single-line front matter scalars into a dict.
+
+    Only the keys the network checks use are read, so block scalars and inline
+    lists are ignored rather than parsed.
+    """
+    fields = {}
+    for match in re.finditer(r'^([a-z_]+):[ \t]*(\S.*?)[ \t]*$', fm, re.M):
+        value = match.group(2).strip().strip('"\'')
+        if value[:1] in ('|', '>', '[', '{'):
+            continue
+        fields[match.group(1)] = value
+    return fields
+
+
+def http_status(url, method='GET'):
+    """Return an int status, or a short string when the request never ran."""
+    request = urllib.request.Request(url, method=method, headers={
+        'Accept': '*/*',
+        'User-Agent': NETWORK_USER_AGENT,
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=NETWORK_TIMEOUT) as response:
+            return response.status
+    except urllib.error.HTTPError as error:
+        return error.code
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        reason = getattr(error, 'reason', error)
+        return str(reason) or 'unreachable'
+
+
+def github_parts(url):
+    """Split a GitHub URL into its repository, named branch and subpath."""
+    match = GITHUB_URL.match(url or '')
+    if not match:
+        return None
+    repo = '%s/%s' % (match.group(1), re.sub(r'\.git$', '', match.group(2)))
+    segments = [part for part in match.group(3).split('/') if part]
+    branch, subpath, names_file = '', '', False
+    if len(segments) >= 2 and segments[0] in ('tree', 'blob'):
+        branch = segments[1]
+        names_file = segments[0] == 'blob'
+        subpath = '/'.join(segments[2:])
+    return {'repo': repo, 'branch': branch, 'subpath': subpath, 'blob': names_file}
+
+
+def get_json(url, token=None):
+    request = urllib.request.Request(url, headers={
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': NETWORK_USER_AGENT,
+    })
+    if token:
+        request.add_header('Authorization', 'Bearer %s' % token)
+    try:
+        with urllib.request.urlopen(request, timeout=NETWORK_TIMEOUT) as response:
+            return json.loads(response.read().decode('utf-8'))
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
+        return None
+
+
+def default_branch(repo, token):
+    """Resolve a repository's default branch without spending API quota."""
+    urls = ['https://api.github.com/repos/%s' % repo] if token \
+        else ['https://ungh.cc/repos/%s' % repo, 'https://api.github.com/repos/%s' % repo]
+    for url in urls:
+        data = get_json(url, token)
+        if not isinstance(data, dict):
+            continue
+        payload = data.get('repo') if isinstance(data.get('repo'), dict) else data
+        branch = payload.get('defaultBranch') or payload.get('default_branch')
+        if isinstance(branch, str) and branch:
+            return branch
+    return None
+
+
+def reproduced_file(folder, fields, parsed):
+    """The file an entry publishes under its licence, if it publishes one.
+
+    Skills and agent files render the upstream file on the page, so a missing
+    file is a broken page even when the repository URL itself resolves. MCP
+    entries link the repository and reproduce nothing.
+    """
+    if folder == '_skills':
+        name = fields.get('source_file') or 'SKILL.md'
+    elif folder == '_agent_files':
+        name = fields.get('source_file') or 'AGENTS.md'
+    else:
+        return ''
+    if parsed and parsed['blob']:
+        return ''  # the URL already names the file
+    return name
+
+
+def audit_network():
+    """Verify upstream sources for every entry in the four collections."""
+    entries = []
+    for folder in NETWORK_COLLECTIONS:
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith('.md'):
+                continue
+            path = os.path.join(folder, name)
+            fm = front_matter(path)
+            if fm is None:
+                continue
+            fields = scalar_fields(fm)
+            entries.append((folder, path, fields, fields.get('repo_url') or fields.get('source_url') or ''))
+
+    problems = []
+    token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or None
+
+    repos = sorted({github_parts(url)['repo'] for _, _, _, url in entries if github_parts(url)})
+    with ThreadPoolExecutor(max_workers=NETWORK_WORKERS) as pool:
+        branches = dict(zip(repos, pool.map(lambda repo: default_branch(repo, token), repos)))
+
+    def check(entry):
+        folder, path, fields, url = entry
+        found = []
+        if not url:
+            return found
+
+        status = http_status(url)
+        if isinstance(status, str) or status >= 400:
+            found.append('%s: source URL %s does not resolve (%s)' % (path, url, status))
+            return found
+
+        parsed = github_parts(url)
+        if not parsed:
+            return found  # a non-GitHub source: resolving is the whole check
+
+        declared = parsed['branch'] or fields.get('repo_branch', '')
+        default = branches.get(parsed['repo'])
+        if declared and default and declared != default:
+            found.append('%s: declares branch %r but %s defaults to %r'
+                         % (path, declared, parsed['repo'], default))
+
+        filename = reproduced_file(folder, fields, parsed)
+        if filename:
+            branch = declared or default
+            if not branch:
+                found.append('%s: cannot verify %s, no branch known for %s'
+                             % (path, filename, parsed['repo']))
+                return found
+            subpath = parsed['subpath']
+            file_path = '/'.join(part for part in (subpath, filename) if part)
+            raw = 'https://raw.githubusercontent.com/%s/%s/%s' % (parsed['repo'], branch, file_path)
+            raw_status = http_status(raw, 'HEAD')
+            if isinstance(raw_status, str) or raw_status >= 400:
+                found.append('%s: %s file %s missing on branch %r (%s)'
+                             % (path, fields.get('license', 'licensed'), file_path, branch, raw_status))
+        return found
+
+    with ThreadPoolExecutor(max_workers=NETWORK_WORKERS) as pool:
+        for found in pool.map(check, entries):
+            problems.extend(found)
+
+    checked = sum(1 for entry in entries if entry[3])
+    unverified = [repo for repo, branch in branches.items() if not branch]
+    print('Network checks: %d entries, %d with a source URL, %d repositories.'
+          % (len(entries), checked, len(repos)))
+    if unverified:
+        print('  no default branch returned for: %s' % ', '.join(unverified))
+    return problems
+
+
+def main(root, report=False, network=False):
     errors = []
 
     # Collection documents: required fields, unique slugs, usable title tags.
@@ -211,10 +512,26 @@ def main(root, report=False):
 
     prompt_orphans = sorted(slug for slug, count in prompt_inbound.items() if count == 0)
 
-    # Rendered pages.
+    if network:
+        network_problems = audit_network()
+        if network_problems:
+            print('%d source URL problem(s):' % len(network_problems))
+            for problem in network_problems:
+                print('  ' + problem)
+        errors.extend(network_problems)
+
+    # Rendered pages. The nav is one include rendered into every page, so a
+    # drift shows up on all of them; it is recorded once, with the first page
+    # that showed it, instead of once per page.
     titles = {}
+    nav_problems = {}
     for page in html_pages(root):
         html = read(page)
+
+        main_start = html.find('<main')
+        for problem in nav_drift(html[:main_start] if main_start != -1 else html[:60000]):
+            nav_problems.setdefault(problem, page)
+
         h1s = len(re.findall(r'<h1[\s>]', html))
         if h1s != 1:
             errors.append('%s: %d <h1> elements' % (page, h1s))
@@ -242,6 +559,9 @@ def main(root, report=False):
             if not resolve(root, page, match.group(1)):
                 errors.append('%s: broken internal link %s' % (page, match.group(1)))
 
+    for problem, page in nav_problems.items():
+        errors.append('%s: %s' % (page, problem))
+
     for title, pages in titles.items():
         if len(pages) > 1:
             errors.append('duplicate <title> %r on %s' % (title, ', '.join(pages[:3])))
@@ -268,12 +588,14 @@ if __name__ == '__main__':
     # Prompt related rules used to sit behind --strict-prompts. They are now
     # unconditional, so the flag is tolerated rather than silently ignored: a
     # caller passing it should not be left believing enforcement is optional.
-    unknown = flags - {'--report', '--strict-prompts'}
+    unknown = flags - {'--report', '--strict-prompts', '--network'}
     if unknown:
         print('unknown flag(s): %s\n'
               '  --report           list every prompt with no inbound related link\n'
+              '  --network          verify upstream source URLs, files and branches\n'
               '  --strict-prompts   accepted for compatibility; prompt rules always apply'
               % ', '.join(sorted(unknown)))
         sys.exit(2)
 
-    sys.exit(main(paths[0] if paths else '_site', report='--report' in flags))
+    sys.exit(main(paths[0] if paths else '_site', report='--report' in flags,
+                  network='--network' in flags))

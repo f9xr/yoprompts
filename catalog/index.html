@@ -1,0 +1,224 @@
+---
+layout: default
+title: AI Resource Catalog
+title_tag: "AI resource catalog: prompts, skills and MCP servers"
+body-class: page
+permalink: /catalog/
+description: >-
+  One directory for every YoPrompts collection: prompts by job, agent skills,
+  MCP servers, and the AGENTS.md and DESIGN.md files that steer coding agents.
+seo:
+  type: CollectionPage
+---
+
+{%- assign prompt_count = site.prompts | size -%}
+{%- assign skill_count = site.skills | size -%}
+{%- assign mcp_count = site.mcp_servers | size -%}
+{%- assign agent_file_count = site.agent_files | size -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": {{ page.url | absolute_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | strip_newlines | strip | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} },
+      "about": ["AI prompts", "AI agent skills", "MCP servers", "agent context files"],
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "YoPrompts resource collections",
+        "numberOfItems": 4,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Prompts", "url": {{ '/prompts/' | absolute_url | jsonify }} },
+          { "@type": "ListItem", "position": 2, "name": "AI Agent Skills", "url": {{ '/ai-agent-skills/' | absolute_url | jsonify }} },
+          { "@type": "ListItem", "position": 3, "name": "MCP Server Index", "url": {{ '/mcp-server-index/' | absolute_url | jsonify }} },
+          { "@type": "ListItem", "position": 4, "name": "Agent Files", "url": {{ '/agent-files/' | absolute_url | jsonify }} }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ page.url | absolute_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Catalog", "item": {{ page.url | absolute_url | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>
+
+<div class="band band--flush-top">
+  <div class="container">
+    {% include breadcrumbs.html trail="Home~/|Catalog" %}
+  </div>
+</div>
+
+<section class="band band--flush-top">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow-mono">Catalog</p>
+        <h1 class="display-lg section-head__title" id="catalog-heading">Every resource, one directory</h1>
+        <p class="body-lg section-head__lede">
+          YoPrompts publishes four kinds of reusable material: prompts you can
+          paste, agent skills you can install, MCP servers that connect an
+          agent to a tool, and the context files that tell a coding agent how a
+          repository works. This page is the map. Pick a shelf, then narrow by
+          category.
+        </p>
+      </div>
+    </div>
+
+    <div class="skills-stats">
+      <div class="skills-stat"><span class="skills-stat__n">{{ prompt_count }}</span><span class="eyebrow-mono eyebrow-mono--muted">Prompts</span></div>
+      <div class="skills-stat"><span class="skills-stat__n">{{ skill_count }}</span><span class="eyebrow-mono eyebrow-mono--muted">Skills</span></div>
+      <div class="skills-stat"><span class="skills-stat__n">{{ mcp_count }}</span><span class="eyebrow-mono eyebrow-mono--muted">MCP servers</span></div>
+      <div class="skills-stat"><span class="skills-stat__n">{{ agent_file_count }}</span><span class="eyebrow-mono eyebrow-mono--muted">Agent files</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tight" aria-labelledby="catalog-shelves-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="display-md section-head__title" id="catalog-shelves-title">The four shelves</h2>
+        <p class="body-lg section-head__lede">
+          Each collection has a full index, a searchable filter, and its own
+          detail pages. Start with the shelf that matches the job in front of
+          you.
+        </p>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      <article class="category-card">
+        <span class="category-card__icon" aria-hidden="true">{% include icon.html name='file-text' class='icon--lg' %}</span>
+        <span class="tag-mono tag-mono--accent">{{ prompt_count }} prompts</span>
+        <h3 class="category-card__name">Prompts</h3>
+        <p class="body-sm text-body">Ready-made prompts for writing, coding, research, marketing, data work, and the rest of the job list. Copy one, fill the blanks, run it.</p>
+        <a class="link-inline body-sm" href="{{ '/prompts/' | relative_url }}">Browse all prompts</a>
+      </article>
+
+      <article class="category-card">
+        <span class="category-card__icon" aria-hidden="true">{% include icon.html name='sparkles' class='icon--lg' %}</span>
+        <span class="tag-mono tag-mono--accent">{{ skill_count }} skills</span>
+        <h3 class="category-card__name">AI Agent Skills</h3>
+        <p class="body-sm text-body">Installable SKILL.md packages for Claude Code, Codex, Gemini CLI, Cursor, and Copilot. Each entry names its creator and licence.</p>
+        <a class="link-inline body-sm" href="{{ '/ai-agent-skills/' | relative_url }}">Browse all skills</a>
+      </article>
+
+      <article class="category-card">
+        <span class="category-card__icon" aria-hidden="true">{% include icon.html name='terminal' class='icon--lg' %}</span>
+        <span class="tag-mono tag-mono--accent">{{ mcp_count }} servers</span>
+        <h3 class="category-card__name">MCP Servers</h3>
+        <p class="body-sm text-body">Model Context Protocol servers that give an agent access to search, databases, repositories, design tools, and production systems.</p>
+        <a class="link-inline body-sm" href="{{ '/mcp-server-index/' | relative_url }}">Browse the MCP index</a>
+      </article>
+
+      <article class="category-card">
+        <span class="category-card__icon" aria-hidden="true">{% include icon.html name='bot' class='icon--lg' %}</span>
+        <span class="tag-mono tag-mono--accent">{{ agent_file_count }} files</span>
+        <h3 class="category-card__name">Agent Files</h3>
+        <p class="body-sm text-body">AGENTS.md and DESIGN.md files published by real projects. Copy the conventions and the reasoning behind a working repository.</p>
+        <a class="link-inline body-sm" href="{{ '/agent-files/' | relative_url }}">Browse agent files</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tight" aria-labelledby="catalog-prompt-categories">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow-mono">Prompt categories</p>
+        <h2 class="display-md section-head__title" id="catalog-prompt-categories">Start from the job</h2>
+        <p class="body-lg section-head__lede">
+          Every prompt hub is a real URL with its own index, so you can link a
+          colleague straight to the category instead of a filtered view.
+        </p>
+      </div>
+    </div>
+
+    <div class="cross-links">
+      <div class="cross-link-group">
+        <p class="cross-link-group__title">Prompt categories</p>
+        {%- for cat in site.data.categories -%}
+          {%- assign cat_count = site.prompts | where: "category", cat.slug | size -%}
+          {%- if cat_count > 0 -%}
+          <a class="cross-link" href="{{ '/prompts/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.label }} <span>{{ cat_count }}</span></a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="cross-link-group">
+        <p class="cross-link-group__title">Skill categories</p>
+        {%- for cat in site.data.skill_categories -%}
+          {%- assign skill_cat_count = site.skills | where: "category", cat.slug | size -%}
+          {%- if skill_cat_count > 0 -%}
+          <a class="cross-link" href="{{ '/ai-agent-skills/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.label }} <span>{{ skill_cat_count }}</span></a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tight" aria-labelledby="catalog-how-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="display-md section-head__title" id="catalog-how-title">How to use the catalog</h2>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <p class="eyebrow-mono eyebrow-mono--muted">1. Pick the shelf</p>
+        <p class="body-sm card__body">A one-off request is usually a prompt. A repeated workflow is usually a skill. A live connection to a system is an MCP server. Repository conventions are an agent file.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow-mono eyebrow-mono--muted">2. Read before you copy</p>
+        <p class="body-sm card__body">Every detail page states what the item does, what it needs, and what it will not do. Skills and agent files also show the source and the licence.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow-mono eyebrow-mono--muted">3. Follow the related links</p>
+        <p class="body-sm card__body">Each entry links to neighbours that pair with it. That graph is usually faster than search when you are learning a new part of the stack.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tight" aria-labelledby="catalog-more-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="display-md section-head__title" id="catalog-more-title">Keep going</h2>
+        <p class="body-lg section-head__lede">
+          The machine-readable sitemap lists every URL, the HTML sitemap groups
+          them by section, and the RSS feed carries the newest prompts.
+        </p>
+      </div>
+    </div>
+    <div class="cross-links">
+      <div class="cross-link-group">
+        <p class="cross-link-group__title">Directory</p>
+        <a class="cross-link" href="{{ '/html-sitemap/' | relative_url }}">HTML sitemap <span>every page</span></a>
+        <a class="cross-link" href="{{ '/sitemap.xml' | relative_url }}">XML sitemap <span>crawlers</span></a>
+        <a class="cross-link" href="{{ '/feed.xml' | relative_url }}">RSS feed <span>newest prompts</span></a>
+        <a class="cross-link" href="{{ '/submit-a-prompt/' | relative_url }}">Submit a prompt <span>contribute</span></a>
+      </div>
+      <div class="cross-link-group">
+        <p class="cross-link-group__title">Learn</p>
+        <a class="cross-link" href="{{ '/resources/' | relative_url }}">Prompting basics <span>guide</span></a>
+        <a class="cross-link" href="{{ '/about/' | relative_url }}">About YoPrompts <span>team</span></a>
+        <a class="cross-link" href="{{ '/contact/' | relative_url }}">Contact <span>feedback</span></a>
+      </div>
+    </div>
+  </div>
+</section>
