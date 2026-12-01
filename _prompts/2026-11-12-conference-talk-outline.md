@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [document-to-deck, viral-conference-talk-pitch, demo-video-replica]
+related: [document-to-deck, viral-conference-talk-pitch, demo-video-replica, speaker-notes-builder]
 skills: [writing-guidelines, research-synthesis]
 art: workflow
 tags: [conference talk, presentation, speaker notes, storytelling, outline, public speaking]
