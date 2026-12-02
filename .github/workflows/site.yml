@@ -26,5 +26,12 @@ jobs:
       - name: Build
         run: bundle exec jekyll build
 
+      # all-urls.txt and llms.txt are tracked but not produced by Jekyll, so
+      # they silently fell behind whenever a page was added. This recomputes
+      # both from the build just made and fails if either differs from the
+      # committed file, so the inventories always match what the site publishes.
+      - name: Check URL and LLM inventories
+        run: python3 scripts/refresh_inventories.py --check
+
       - name: Check output
         run: python3 scripts/check_site.py _site

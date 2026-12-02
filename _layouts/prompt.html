@@ -138,6 +138,23 @@ layout: default
     <div class="detail-cols">
       <div>
 
+        {%- comment -%}
+          The workflow list is what the prompt makes the model do, which is a
+          different question from the usage steps below. It also feeds the
+          homepage featured panel, so it is required on every prompt and
+          rendered here rather than being carried as unused front matter.
+        {%- endcomment -%}
+        {%- if page.workflow and page.workflow.size > 0 %}
+        <section class="detail-section" aria-labelledby="workflow-title">
+          <h2 class="display-sm detail-section__title" id="workflow-title">What the prompt does</h2>
+          <ol class="numbered-list">
+            {%- for step in page.workflow %}
+            <li>{{ step | escape }}</li>
+            {%- endfor %}
+          </ol>
+        </section>
+        {%- endif %}
+
         <section class="detail-section" aria-labelledby="how-title">
           <h2 class="display-sm detail-section__title" id="how-title">How to use this prompt</h2>
           <ol class="numbered-list">

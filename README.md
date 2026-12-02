@@ -232,7 +232,7 @@ and a missing one breaks the page or its structured data:
 | `read_time` | int | Minutes. Be honest; 8 is not a default. |
 | `excerpt` | string | One or two sentences. Shown on cards and in meta descriptions. Keep it under 160 characters so it is not truncated in the search snippet. |
 | `prompt` | block | **The prompt itself**, as a YAML block scalar. |
-| `workflow` | list | Short strings, one per step. Drives the featured panel. |
+| `workflow` | list | Short strings, one per step. Rendered as "What the prompt does" on the page, and drives the featured panel. |
 | `art` | string | `workflow`, `terminal`, `chart`, or `palette`. |
 | `how_to_use` | list | Ordered steps. Also becomes `HowTo` schema - must not be empty. |
 | `tags` | list | Search keywords. Include terms a user would actually type. |
