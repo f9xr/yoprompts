@@ -12,11 +12,11 @@ actually publishes.
 - llms-full.txt: the same entries, each with the readable text of its page, so
   an agent can read the whole library without crawling the site.
 
-The DESIGN.md and AGENTS.md bodies are not in the build: the pages load them
-from GitHub in the browser. A normal run fetches them and caches them in
-`_cache/agent_files.json`; `--check` reads that cache and never opens a socket,
-so CI needs no network. The cached text is a snapshot, so a refresh run is what
-picks up an upstream edit.
+The DESIGN.md and AGENTS.md bodies live in `_data/agent_files/<slug>.yml`, so
+Jekyll renders them into the pages and this script reads them from the same
+build. A normal run refetches them from the publisher's repository first;
+`--check` never opens a socket, so CI needs no network. A body is a snapshot,
+so a refresh run is what picks up an upstream edit.
 
 Usage (after `bundle exec jekyll build`):
 
@@ -31,13 +31,10 @@ the build instead of shipping a stale inventory.
 from __future__ import annotations
 
 import argparse
-import base64
 import html
-import json
 import os
 import re
 import sys
-import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -47,9 +44,14 @@ BUILD_DIR = os.path.join(ROOT, "_site")
 ALL_URLS = os.path.join(ROOT, "all-urls.txt")
 LLMS_TXT = os.path.join(ROOT, "llms.txt")
 LLMS_FULL = os.path.join(ROOT, "llms-full.txt")
-# Snapshot of the agent-file bodies, which the pages fetch from GitHub. Written
-# by a normal run so `--check` can rebuild llms-full.txt without a network.
-CACHE = os.path.join(ROOT, "_cache", "agent_files.json")
+# The agent-file bodies, one file per page slug. Jekyll reads them as
+# `site.data.agent_files` and renders each into its page, so the text reaches
+# both the site and llms-full.txt without a browser fetch.
+DATA_DIR = os.path.join(ROOT, "_data", "agent_files")
+# The agent-files collection. Its front matter says where each body comes from;
+# reading that instead of the build keeps a refetch independent of how old the
+# build is.
+AGENT_DIR = os.path.join(ROOT, "_agent_files")
 
 # The tag hub and its per-tag pages are deliberately left out of the URL
 # inventory: they are generated from prompt tags and change on their own.
@@ -156,19 +158,20 @@ file rather than a live copy. Anything else behind a script is still missing.
 """
 
 
+def yaml_scalar(text: str, key: str) -> str:
+    """Read a single-line `key: value` scalar without needing a YAML parser."""
+    found = re.search(rf'^{key}:[ \t]*"?([^"\n]+?)"?[ \t]*$', text, re.M)
+    return found.group(1) if found else ""
+
+
 def read_site_base() -> str:
-    """Join `url` and `baseurl` from _config.yml without needing a YAML parser."""
+    """Join `url` and `baseurl` from _config.yml."""
     with open(os.path.join(ROOT, "_config.yml"), encoding="utf-8") as handle:
         config = handle.read()
-
-    def value(key: str) -> str:
-        found = re.search(rf'^{key}:[ \t]*"?([^"\n]+?)"?[ \t]*$', config, re.M)
-        return found.group(1) if found else ""
-
-    url = value("url")
+    url = yaml_scalar(config, "url")
     if not url:
         raise SystemExit("_config.yml is missing a `url:` value")
-    return (url.rstrip("/") + value("baseurl").rstrip("/")).rstrip("/")
+    return (url.rstrip("/") + yaml_scalar(config, "baseurl").rstrip("/")).rstrip("/")
 
 
 def page_dirs(build_dir: str) -> dict[str, str]:
@@ -239,12 +242,6 @@ class PageText(HTMLParser):
         if self.verbatim_tag:
             if tag == self.verbatim_tag:
                 self.verbatim_depth += 1
-            return
-        if tag == "pre" and "data-repo-url" in values:
-            # The agent-file page with no bundled body: its text is fetched in
-            # the browser, so the build only holds a "Fetching from GitHub..."
-            # placeholder. The real file comes from the cache instead.
-            self.skip_tag, self.skip_depth = tag, 1
             return
         if tag == "pre" or classes & VERBATIM_CLASSES:
             self.verbatim_tag, self.verbatim_depth = tag, 1
@@ -346,168 +343,108 @@ def page_text(path: str) -> str:
     return "\n".join(text).strip()
 
 
-# The agent-file page carries what it needs to fetch its body in data
-# attributes on the placeholder <pre>, so the built page is enough and no YAML
-# parsing is needed.
-SKILL_CONTENT = re.compile(r'<pre\b[^>]*\bid="skill-md-content"[^>]*>')
-HTML_ATTR = re.compile(r'([a-z-]+)="([^"]*)"')
+FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---", re.S)
 
 
-def agent_file_source(path: str) -> dict[str, str] | None:
-    """Return where an agent-file page loads its body from, or None.
-
-    None means the build already contains the file text (a page with
-    `file_content` in its front matter), so there is nothing to fetch.
-    """
-    with open(path, encoding="utf-8") as handle:
-        page = handle.read()
-    found = SKILL_CONTENT.search(page)
-    if not found:
-        return None
-    attrs = dict(HTML_ATTR.findall(found.group(0)))
-    repo_url = html.unescape(attrs.get("data-repo-url", ""))
+def agent_source(slug: str) -> dict[str, str] | None:
+    """Return where an agent file's body comes from, or None if it names no repo."""
+    with open(os.path.join(AGENT_DIR, f"{slug}.md"), encoding="utf-8") as handle:
+        match = FRONT_MATTER.match(handle.read())
+    block = match.group(1) if match else ""
+    repo_url = yaml_scalar(block, "repo_url")
     if not repo_url:
         return None
     return {
         "repo_url": repo_url,
-        "branch": html.unescape(attrs.get("data-repo-branch", "")) or "main",
-        "source_file": html.unescape(attrs.get("data-source-file", "")) or "AGENTS.md",
+        "branch": yaml_scalar(block, "repo_branch") or "main",
+        "source_file": yaml_scalar(block, "source_file") or "AGENTS.md",
     }
 
 
-def github_location(repo_url: str, branch: str, source_file: str) -> tuple[str, str, str, str] | None:
-    """Return (owner, repo, branch, path) for a GitHub URL, following tree links.
+def fetch_agent_file(source: dict[str, str]) -> str | None:
+    """Return the publisher's copy of an agent file, or None if it cannot be read.
 
-    Same reading of `repo_url` as _layouts/agent-file.html, so the cached text
-    is the file the page would have loaded.
+    Resolves `repo_url` the way _layouts/agent-file.html builds its GitHub link,
+    then takes the file from raw.githubusercontent: no token and no API quota.
     """
-    rest = re.sub(r"^https?://github\.com/", "", repo_url).removesuffix(".git")
+    rest = re.sub(r"^https?://github\.com/", "", source["repo_url"]).removesuffix(".git")
     parts = [part for part in rest.split("/") if part]
     if len(parts) < 2:
         return None
-    owner, repo = parts[0], parts[1]
+    owner, repo, branch = parts[0], parts[1], source["branch"]
     subpath = ""
     if len(parts) > 3 and parts[2] == "tree":
         branch = parts[3]
         subpath = "/".join(parts[4:])
-    return owner, repo, branch, (subpath + "/" + source_file).lstrip("/")
-
-
-def http_text(url: str) -> str | None:
-    """Return the body of a GET request, or None when it cannot be read."""
+    path = urllib.parse.quote("/".join(filter(None, [subpath, source["source_file"]])))
     request = urllib.request.Request(
-        url, headers={"User-Agent": "yoprompts-inventory"}
+        f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}",
+        headers={"User-Agent": "yoprompts-inventory"},
     )
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            return response.read().decode("utf-8", "replace")
-    except (urllib.error.URLError, OSError, ValueError):
+            text = response.read().decode("utf-8", "replace")
+    except OSError:
         return None
+    return text.replace("\r\n", "\n").strip("\n") + "\n"
 
 
-def fetch_agent_file(owner: str, repo: str, branch: str, file_path: str) -> str | None:
-    """Fetch one file from GitHub, raw first and the contents API second."""
-    quoted = urllib.parse.quote(file_path)
-    raw = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{quoted}"
-    text = http_text(raw)
-    if text:
-        return text
-    payload = http_text(f"https://api.github.com/repos/{owner}/{repo}/contents/{quoted}")
-    if not payload:
-        return None
-    try:
-        data = json.loads(payload)
-    except json.JSONDecodeError:
-        return None
-    if not isinstance(data, dict) or data.get("encoding") != "base64":
-        return None
-    content = data.get("content")
-    if not isinstance(content, str) or not content:
-        return None
-    return base64.b64decode(content).decode("utf-8", "replace")
+def agent_data_path(slug: str) -> str:
+    return os.path.join(DATA_DIR, f"{slug}.yml")
 
 
-def load_agent_cache() -> dict:
-    """Return the cached agent-file snapshot, keys are page slugs."""
-    try:
-        with open(CACHE, encoding="utf-8") as handle:
-            data = json.load(handle)
-    except FileNotFoundError:
-        return {}
-    except json.JSONDecodeError:
-        print(f"{CACHE}: not valid JSON, ignoring the cache", file=sys.stderr)
-        return {}
-    files = data.get("files") if isinstance(data, dict) else None
-    return files if isinstance(files, dict) else {}
+def read_agent_body(slug: str) -> str | None:
+    """Return the stored body of an agent file, or None if it has none.
 
-
-def collect_agent_files(
-    pages: dict[str, str], allow_network: bool
-) -> dict[str, tuple[str, str]]:
-    """Return slug -> (file name, text) for agent-file pages with a remote body.
-
-    Only a normal run fetches: `--check` runs on every push and has to work
-    without a network, so it reads the committed snapshot in `_cache` and stays
-    silent about upstream edits until someone refreshes the cache.
+    write_agent_body puts the whole file in one `text: |2` block indented two
+    spaces, so reading it back is a dedent, not a YAML parse.
     """
-    prefix = "agent-files/"
-    stored = load_agent_cache()
-    texts: dict[str, tuple[str, str]] = {}
-    missing: list[str] = []
-    fresh: dict[str, dict] = {}
-    changed = False
+    try:
+        with open(agent_data_path(slug), encoding="utf-8") as handle:
+            stored = handle.read()
+    except FileNotFoundError:
+        return None
+    _header, marker, block = stored.partition("\ntext: |2\n")
+    if not marker:
+        raise SystemExit(f"{agent_data_path(slug)}: missing a `text: |2` block")
+    return "\n".join(line.removeprefix("  ") for line in block.splitlines()) + "\n"
 
-    for rel in sorted(pages):
-        if not rel.startswith(prefix) or "/" in rel[len(prefix):]:
+
+def write_agent_body(slug: str, text: str) -> None:
+    indented = "\n".join("  " + line if line else "" for line in text.rstrip("\n").split("\n"))
+    with open(agent_data_path(slug), "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(
+            "# Fetched from the publisher's repository by\n"
+            "# scripts/refresh_inventories.py. Do not edit by hand.\n"
+            # `|2` sets the indent explicitly, so a body that starts with a
+            # space keeps it instead of shifting the whole block.
+            "text: |2\n" + indented + "\n"
+        )
+
+
+def refresh_agent_files() -> list[str]:
+    """Fetch every agent-file body into _data/agent_files and return the changed slugs.
+
+    The pages render their body from that data, so a changed file only reaches
+    the site, and llms-full.txt, after another build.
+    """
+    changed: list[str] = []
+    for name in sorted(os.listdir(AGENT_DIR)):
+        if not name.endswith(".md"):
             continue
-        source = agent_file_source(pages[rel])
+        slug = name.removesuffix(".md")
+        source = agent_source(slug)
         if source is None:
             continue
-        slug = rel[len(prefix):]
-        basename = source["source_file"].rsplit("/", 1)[-1]
-        key = f"{source['repo_url']} {source['branch']} {source['source_file']}"
-        cached = stored.get(slug) if isinstance(stored.get(slug), dict) else {}
-        text = None
-
-        if allow_network:
-            location = github_location(source["repo_url"], source["branch"], source["source_file"])
-            if location:
-                text = fetch_agent_file(*location)
-            if text:
-                text = text.replace("\r\n", "\n").strip("\n") + "\n"
-                if cached.get("text") != text or cached.get("source") != key:
-                    changed = True
-                fresh[slug] = {"source": key, "text": text}
-                print(f"{os.path.relpath(CACHE, ROOT)}: fetched {slug}")
-            else:
-                print(
-                    f"{os.path.relpath(CACHE, ROOT)}: could not fetch {slug}, using the cached copy",
-                    file=sys.stderr,
-                )
-
+        text = fetch_agent_file(source)
         if text is None:
-            text = cached.get("text") if isinstance(cached.get("text"), str) else None
-        if text:
-            texts[slug] = (basename, text)
-            if slug not in fresh:
-                fresh[slug] = dict(cached, source=cached.get("source", key))
-        else:
-            missing.append(slug)
-
-    if allow_network and (changed or set(fresh) != set(stored)):
-        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-        with open(CACHE, "w", encoding="utf-8", newline="\n") as handle:
-            json.dump({"files": fresh}, handle, indent=1, sort_keys=True)
-            handle.write("\n")
-        print(f"{os.path.relpath(CACHE, ROOT)}: rewritten ({len(fresh)} files)")
-
-    if missing:
-        print(
-            f"{os.path.relpath(CACHE, ROOT)}: no text for {len(missing)} agent file(s): "
-            + ", ".join(missing),
-            file=sys.stderr,
-        )
-    return texts
+            print(f"_data/agent_files/{slug}.yml: could not fetch", file=sys.stderr)
+            continue
+        if text == read_agent_body(slug):
+            continue
+        write_agent_body(slug, text)
+        changed.append(slug)
+    return changed
 
 
 def render_all_urls(pages: dict[str, str], base: str) -> str:
@@ -522,13 +459,11 @@ def render_all_urls(pages: dict[str, str], base: str) -> str:
 def section_entries(
     pages: dict[str, str], base: str, heading: str, directory: str,
     excluded: set[str],
-) -> list[tuple[str, str, str, str, str]]:
-    """Return (title, url, description, file, path) per page, sorted by title.
+) -> list[tuple[str, str, str, str]]:
+    """Return (title, url, description, file) per page, sorted by title.
 
     Shared by llms.txt and llms-full.txt so the two always list the same
-    entries in the same order; only the rendering differs. The last item is the
-    page's project-relative path, which llms-full.txt uses to find its agent
-    file body.
+    entries in the same order; only the rendering differs.
     """
     prefix = directory + "/"
     entries = []
@@ -541,7 +476,7 @@ def section_entries(
         meta = extract_meta(path)
         if meta is None:
             continue  # moved URL or unlisted page, not a live entry
-        entries.append((meta[0], f"{base}/{rel}/", meta[1], path, rel))
+        entries.append((meta[0], f"{base}/{rel}/", meta[1], path))
     if not entries:
         raise SystemExit(f"no pages found for the {heading} section")
     entries.sort(key=lambda entry: entry[0].lower())
@@ -553,26 +488,18 @@ def render_llms(pages: dict[str, str], base: str) -> str:
     for heading, directory, excluded in SECTIONS:
         entries = section_entries(pages, base, heading, directory, excluded)
         lines = [f"## {heading}", ""]
-        lines += [f"- [{title}]({url}): {desc}" for title, url, desc, *_ in entries]
+        lines += [f"- [{title}]({url}): {desc}" for title, url, desc, _path in entries]
         blocks.append("\n".join(lines) + "\n")
     return "\n".join(blocks)
 
 
-def render_llms_full(pages: dict[str, str], base: str, agent_files: dict[str, tuple[str, str]]) -> str:
+def render_llms_full(pages: dict[str, str], base: str) -> str:
     blocks = [llms_full_header(base)]
     for heading, directory, excluded in SECTIONS:
         entries = section_entries(pages, base, heading, directory, excluded)
         chunks = [f"## {heading}"]
-        for title, url, desc, path, rel in entries:
-            body = page_text(path)
-            # The agent-file bodies are fetched in the browser, so print the
-            # cached copy under its own heading to keep it apart from the page
-            # prose above it. The page already has a heading named after the
-            # file, hence the different wording here.
-            agent = agent_files.get(rel[len(directory) + 1:])
-            if agent:
-                body += f"\n\n#### The {agent[0]} file\n\n{fenced(agent[1]).strip(chr(10))}"
-            chunks.append(f"### {title}\n{url}\n\n> {desc}\n\n{body}")
+        for title, url, desc, path in entries:
+            chunks.append(f"### {title}\n{url}\n\n> {desc}\n\n{page_text(path)}")
         blocks.append("\n\n".join(chunks) + "\n")
     return "\n".join(blocks)
 
@@ -597,13 +524,25 @@ def main() -> int:
             f"{args.build_dir} does not exist. Run `bundle exec jekyll build` first."
         )
 
+    # Refetch the agent-file bodies first: they are page data, so a changed one
+    # reaches the build only with the next `jekyll build`. Stop rather than
+    # write an inventory that build would contradict.
+    if not args.check:
+        changed = refresh_agent_files()
+        if changed:
+            print(
+                f"_data/agent_files: updated {', '.join(changed)}\n"
+                "Run `bundle exec jekyll build` again, then rerun this script.",
+                file=sys.stderr,
+            )
+            return 1
+
     pages = page_dirs(args.build_dir)
     base = read_site_base()
-    agent_files = collect_agent_files(pages, allow_network=not args.check)
     outputs = [
         (ALL_URLS, render_all_urls(pages, base)),
         (LLMS_TXT, render_llms(pages, base)),
-        (LLMS_FULL, render_llms_full(pages, base, agent_files)),
+        (LLMS_FULL, render_llms_full(pages, base)),
     ]
 
     stale = []

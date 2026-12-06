@@ -217,6 +217,7 @@ https://f9xr.org/yoprompts/mcp-server-index/snyk/
 https://f9xr.org/yoprompts/mcp-server-index/sqlite/
 https://f9xr.org/yoprompts/mcp-server-index/stripe/
 https://f9xr.org/yoprompts/mcp-server-index/supabase/
+https://f9xr.org/yoprompts/mcp-server-index/taaft/
 https://f9xr.org/yoprompts/mcp-server-index/tavily/
 https://f9xr.org/yoprompts/mcp-server-index/terraform/
 https://f9xr.org/yoprompts/mcp-server-index/time/

@@ -331,6 +331,7 @@ results, an example of the output shape, and an FAQ.
 - [SQLite MCP Server](https://f9xr.org/yoprompts/mcp-server-index/sqlite/): Give an agent read and write access to a local SQLite database file for schema inspection, queries, and lightweight analysis.
 - [Stripe MCP](https://f9xr.org/yoprompts/mcp-server-index/stripe/): Stripe’s hosted server for inspecting customers, payments, invoices, and products, with documentation search built in.
 - [Supabase MCP](https://f9xr.org/yoprompts/mcp-server-index/supabase/): Connect an agent to a Supabase project for schema inspection, SQL queries, migrations, edge functions, and logs.
+- [TAAFT MCP](https://f9xr.org/yoprompts/mcp-server-index/taaft/): There’s An AI For That’s free remote server: search its AI tools directory, news, models, papers and fundraises with no account or API key.
 - [Tavily MCP](https://f9xr.org/yoprompts/mcp-server-index/tavily/): AI-powered real-time web search and content extraction, available as a hosted MCP endpoint with OAuth or an API key.
 - [Terraform MCP Server](https://f9xr.org/yoprompts/mcp-server-index/terraform/): Connects an agent to the Terraform Registry and HCP Terraform for provider docs, module discovery, and workspace operations.
 - [Time MCP](https://f9xr.org/yoprompts/mcp-server-index/time/): Gives an agent the current time in a chosen timezone and converts between zones, so schedules and deadlines stop drifting.

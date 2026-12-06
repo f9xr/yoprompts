@@ -19780,6 +19780,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -20156,6 +20160,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -20882,6 +20890,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -20993,6 +21005,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -21501,6 +21517,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -21613,6 +21633,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -21722,6 +21746,10 @@ inside it. Copy a path with the button beside it.
 
 This entry bundles several skills, so the repository README is shown
 here. Open the file on GitHub to browse every skill in the bundle.
+
+```
+Fetching README.md from GitHub...
+```
 
 #### Project
 
@@ -21835,6 +21863,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -22303,6 +22335,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -22745,6 +22781,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -22856,6 +22896,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -22966,6 +23010,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -23559,6 +23607,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -23807,6 +23859,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -23919,6 +23975,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -24030,6 +24090,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -24675,6 +24739,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -25095,6 +25163,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -25362,6 +25434,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -25473,6 +25549,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -25583,6 +25663,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -26048,6 +26132,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -26532,6 +26620,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -26817,6 +26909,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -26926,6 +27022,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -27170,6 +27270,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -27439,6 +27543,10 @@ inside it. Copy a path with the button beside it.
 This entry bundles several skills, so the repository README is shown
 here. Open the file on GitHub to browse every skill in the bundle.
 
+```
+Fetching README.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -27549,6 +27657,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -28579,6 +28691,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -28851,6 +28967,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -29320,6 +29440,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -29738,6 +29862,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -30200,6 +30328,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -30310,6 +30442,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -30422,6 +30558,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -30532,6 +30672,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -30644,6 +30788,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -30930,6 +31078,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -32063,6 +32215,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -32370,6 +32526,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -32483,6 +32643,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -32593,6 +32757,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -32705,6 +32873,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -32988,6 +33160,10 @@ inside it. Copy a path with the button beside it.
 
 This entry bundles several skills, so the repository README is shown
 here. Open the file on GitHub to browse every skill in the bundle.
+
+```
+Fetching README.md from GitHub...
+```
 
 #### Project
 
@@ -33489,6 +33665,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -33996,6 +34176,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -34106,6 +34290,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -34219,6 +34407,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -34330,6 +34522,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -35001,6 +35197,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -35112,6 +35312,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -35222,6 +35426,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -35335,6 +35543,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -35447,6 +35659,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -35557,6 +35773,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -35857,6 +36077,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -36338,6 +36562,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -36449,6 +36677,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -36562,6 +36794,10 @@ inside it. Copy a path with the button beside it.
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
 
+```
+Fetching SKILL.md from GitHub...
+```
+
 #### Project
 
 Contributors --
@@ -36673,6 +36909,10 @@ inside it. Copy a path with the button beside it.
 
 The complete skill definition, exactly as an agent reads it. Review
 the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
 
 #### Project
 
@@ -41772,6 +42012,101 @@ What happens if the server is unreachable?
 
 The agent loses access to that server's tools until it is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
+### TAAFT MCP
+https://f9xr.org/yoprompts/mcp-server-index/taaft/
+
+> There’s An AI For That’s free remote server: search its AI tools directory, news, models, papers and fundraises with no account or API key.
+
+#### About this server
+
+TAAFT runs a public MCP server at https://theresanaiforthat.com/mcp/ over Streamable HTTP. There is no account, no API key and no Node.js step: paste that URL into a client that speaks remote MCP and the directory is searchable from the chat.
+
+The surface follows one pattern, a search_ call and a get_ call per catalogue: AI tools, deals, MCP servers, tasks, models, companies, robots, devices, organizations, investors, countries, events, fundraising rounds, research papers and repositories. search_tools takes a query with optional type, sort and limit, and returns entries where url points at the TAAFT page and website_url at the external site through TAAFT’s redirect. Detail calls take the identifier a search returned: a slug almost everywhere, id for fundraising rounds and the news pairs.
+
+search_news and search_breakthroughs filter by keyword, date range, topic, source and minimum importance, and sort by latest, importance or popularity. list_features runs the other direction, listing every feature with its tool and model counts, and list_feature_tools and list_feature_models expand one into a full listing. The README documents 28 tools at server version 1.3.0; the live tools/list now reports 37, so read the current schemas instead of hard-coding them.
+
+The endpoint is free but not unlimited: 30 requests per minute and 1,000 per UTC day per IP, answered with HTTP 429 and Retry-After when either is spent. Clients behind one outbound IP share that budget. Every tool is read-only, and returned URLs carry referral parameters, so pass them through unchanged.
+
+Clients with a one-line installer need no config file: claude mcp add --transport http taaft https://theresanaiforthat.com/mcp/, codex mcp add taaft --url https://theresanaiforthat.com/mcp/, or code --add-mcp with {"name":"taaft","type":"http","url":"https://theresanaiforthat.com/mcp/"}. Claude.ai and ChatGPT take the endpoint as a custom connector or plugin with authentication set to None.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the TAAFT MCP server to this session, then prove it works.
+
+Server: TAAFT MCP
+Transport: remote
+Reference: https://theresanaiforthat.com/mcp/Configuration to add:
+{
+  "mcpServers": {
+    "taaft": {
+      "type": "http",
+      "url": "https://theresanaiforthat.com/mcp/"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "taaft": {
+      "type": "http",
+      "url": "https://theresanaiforthat.com/mcp/"
+    }
+  }
+}
+```
+
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
+FAQ
+
+#### Frequently asked questions
+
+What is TAAFT MCP?
+
+There's An AI For That's free remote server: search its AI tools directory, news, models, papers and fundraises with no account or API key.
+
+How do I add this MCP server to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. The server uses remote transport.
+
+Which transport does this server use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code?
+
+Open the repository to review the source, licence and issue tracker.
+
+What happens if the server is unreachable?
+
+The agent loses access to that server's tools until it is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
 ### Tavily MCP
 https://f9xr.org/yoprompts/mcp-server-index/tavily/
 
@@ -42218,14 +42553,6 @@ The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
 
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The README.md file
-
 ````
 # AGENTS.md
 
@@ -42278,6 +42605,12 @@ that explains the project’s goals in a simple way, and featuring some examples
 3. Open your browser and go to http://localhost:3000
 ````
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### Ai2 Asta DESIGN.md
 https://f9xr.org/yoprompts/agent-files/ai2-asta-design/
 
@@ -42298,14 +42631,6 @@ The repo carries a whole family of these files alongside their asset folders, an
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The DESIGN.md file
 
 ```
 ---
@@ -42867,6 +43192,12 @@ The `button-default-outlined` uses `teal-40` for text and border so it reads aga
 - **Don't** use high-saturation colors for decorative purposes — keep the palette restrained to let content breathe.
 ```
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### Ant Design AGENTS.md
 https://f9xr.org/yoprompts/agent-files/ant-design-agents/
 
@@ -42889,14 +43220,6 @@ The file is written in Chinese, which makes it a useful counterexample to the as
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The AGENTS.md file
 
 ````
 # Ant Design 项目开发指南
@@ -43199,6 +43522,12 @@ ant-design/
 **"以下情况说明本准则生效："** diff 中不必要的改动减少，因过度复杂导致的重写减少，澄清问题发生在实现之前而非犯错之后。
 ````
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### Ant Design DESIGN.md
 https://f9xr.org/yoprompts/agent-files/ant-design-design/
 
@@ -43219,14 +43548,6 @@ It is written to the Google Labs format at version alpha, so it follows the fixe
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The DESIGN.md file
 
 ```
 ---
@@ -43563,6 +43884,12 @@ The primary theme configuration entry is `ConfigProvider`'s `theme` prop:
 For custom theme generation, keep Ant Design's interaction structure, density, state feedback, and component semantics first. Then change the smallest necessary seed set: usually `colorPrimary`, status colors, `borderRadius`, `fontFamily`, `fontSize`, and neutral surface bases. Brand pages may look distinct, but forms, tables, navigation, overlays, focus states, and validation feedback should still feel like Ant Design. Avoid generating custom CSS rules that bypass tokens, algorithms, `theme.components`, CSS variables, or extracted static styles; if a theme cannot be expressed through those official layers, treat that as a design-system extension rather than a one-off page style.
 ```
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### Apache Airflow AGENTS.md
 https://f9xr.org/yoprompts/agent-files/airflow-agents/
 
@@ -43583,14 +43910,6 @@ It is Apache-2.0 and carries its SPDX header, so the structure is reusable even 
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The AGENTS.md file
 
 ````
  <!-- SPDX-License-Identifier: Apache-2.0
@@ -43685,7 +44004,6 @@ The `uv.lock` file is generated by `uv lock`, `uv sync` and is committed to the 
 versions of all dependencies used for development of Airflow. If at any point in time you have a conflict
 with `uv.lock`, simply delete it and run `uv lock` to regenerate it.
 
-
 ## Architecture Boundaries
 
 1. Users author Dags with the Task SDK (`airflow.sdk`).
@@ -43772,7 +44090,6 @@ reported as such are described in "What is NOT considered a security vulnerabili
 - Put any files you generate (PR reviews, reports, scratch output) under `files/`.
 - Create `files/` if it doesn't exist.
 
-
 ## Commits and PRs
 
 Use the contribution skills below when available. If the runtime does not support
@@ -43850,6 +44167,12 @@ body-only review is the explicit opt-out (`inline:off`).
 - [`contributing-docs/19_execution_api_versioning.rst`](contributing-docs/19_execution_api_versioning.rst)
 ````
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### Astro AGENTS.md
 https://f9xr.org/yoprompts/agent-files/astro-agents/
 
@@ -43868,14 +44191,6 @@ The “every changed line should trace directly to the user’s request” test 
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The AGENTS.md file
 
 ````
 # Think Before Coding
@@ -44045,6 +44360,12 @@ When writing unit tests, read [`reference/unit-testing.md`](./reference/unit-tes
 When a bug works in `astro build` but fails in `astro dev` with errors like `require is not defined`, the root cause is almost always Vite's dep optimizer failing to pre-bundle a CJS dependency. `astro build` uses Vite's Rolldown-based build and handles CJS→ESM reliably. `astro dev` relies on Rolldown's optimizer scan, which is intentionally shallow and will miss deps that are only reachable through non-JS files (like `.astro` components in `node_modules`). The key files are `packages/astro/src/vite-plugin-environment/index.ts` (sets `optimizeDeps.entries`) and `packages/astro/src/core/create-vite.ts` (wires up `vitefu`/`crawlFrameworkPkgs`). For a full deep-dive including a debugging playbook and potential fixes, see [`reference/optimize-deps.md`](./reference/optimize-deps.md).
 ````
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### CLAUDE.md
 https://f9xr.org/yoprompts/agent-files/claude-md/
 
@@ -44063,14 +44384,6 @@ It also shows a useful limit. The file warns that the automated hardening check 
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The CLAUDE.md file
 
 ```
 # CLAUDE.md
@@ -44115,6 +44428,12 @@ Keep each workflow's `permissions:` block minimal, and never print tokens or
 environment variables in workflow logs.
 ```
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### Cursor Rules
 https://f9xr.org/yoprompts/agent-files/cursor-rules/
 
@@ -44133,14 +44452,6 @@ The collection also shows the failure mode. A rule file that tries to cover an e
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The README.md file
 
 ````
 # Awesome Cursor Rules [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
@@ -44164,7 +44475,7 @@ Cursor Project Rules enhance Cursor AI editor behavior with project-specific gui
 	  <a href="https://coderabbit.ai/?utm_source=oss&utm_medium=sponsorship&utm_campaign=awesome-cursorrules">
 		  <img alt="CodeRabbit.ai Sponsorship Logo" src="./cr_logo.png" width=350>
 	  </a>
-	<h3><a href="https://getunblocked.com/unblocked-mcp/?utm_source=oss&utm_medium=sponsorship&utm_campaign=awesome-cursorrules">Unblocked MCP- Supercharge Cursor with your team’s knowledge</h3> 
+	<h3><a href="https://getunblocked.com/unblocked-mcp/?utm_source=oss&utm_medium=sponsorship&utm_campaign=awesome-cursorrules">Unblocked MCP- Supercharge Cursor with your team’s knowledge</h3>
 	  <a href="https://getunblocked.com/unblocked-mcp/?utm_source=oss&utm_medium=sponsorship&utm_campaign=awesome-cursorrules">
 		  <img alt="Unblocked Sponsorship Logo" src="https://github.com/claire-gong-18/awesome-cursorrules/blob/main/Unblocked-logo-sq-words-over-gradient-1024w.png?raw=true" width=250>
 	  </a>
@@ -44409,7 +44720,7 @@ By adding selected `.mdc` files to `.cursor/rules/`, you can use these rules dir
 - [VSCode Extension (Electron/TypeScript)](https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/vscode-extension-dev-typescript-cursorrules-prompt-file.mdc) - VSCode extension development with Electron and TypeScript integration.
 - [Web App Optimization](https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/web-app-optimization-cursorrules-prompt-file.mdc) - Web app development with optimization integration.
 - [Ankra CLI (Kubernetes Cluster Management)](https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/ankra-cli.mdc) - Ankra CLI development with Kubernetes cluster management integration.
-    
+
 ### Language-Specific
 
 - [AutoML and Hyperparameter Optimization](https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/automl-hyperparameter-optimization.mdc) - Python ML model search, validation design, search spaces, experiment tracking, and time-series AutoML.
@@ -44512,6 +44823,12 @@ Please ensure your contribution is original or properly credited if based on exi
 - [Warp](https://go.warp.dev/awesome-cursorrules) - Terminal workflows for coding with multiple AI agents.
 ````
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### DESIGN.md Format Specification
 https://f9xr.org/yoprompts/agent-files/design-md-spec/
 
@@ -44534,14 +44851,6 @@ The repository ships the CLI that validates a file against the spec and exports 
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The spec.md file
 
 `````
 <!-- Generated from spec.mdx + spec-config.ts | version: alpha -->
@@ -45170,6 +45479,12 @@ When a DESIGN.md consumer encounters content not defined by this spec:
 | Duplicate top-level YAML key | Error; reject the file | `colors` defined in both front matter and a code block |
 `````
 
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
 ### GEMINI.md
 https://f9xr.org/yoprompts/agent-files/gemini-md/
 
@@ -45188,14 +45503,6 @@ The file also sets the quality bar explicitly: the unit, integration, memory and
 The file as its publisher maintains it. Read it before you copy it:
 the conventions in it are the ones an agent will start enforcing in
 your repository.
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-#### The GEMINI.md file
 
 ```
 # Gemini CLI Project Context
@@ -45295,3 +45602,9 @@ powerful tool for developers.
 - Suggest documentation updates when code changes render existing documentation
   obsolete or incomplete.
 ```
+
+#### Project
+
+Contributors --
+Last commit --
+View repository

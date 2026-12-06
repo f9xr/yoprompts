@@ -879,10 +879,6 @@
     installBuilder();
     scaffold();
     readmeSnippet();
-
-    if (content.hasAttribute('data-repo-url')) {
-      window.setTimeout(function () { paintMetrics(); scanSecurity(); triggers(); }, 2500);
-    }
   }
 
   function markdownToHtml(markdown) {
