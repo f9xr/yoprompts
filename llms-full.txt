@@ -20809,6 +20809,124 @@ Can I edit a skill before installing it?
 
 Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
+### Better Interface Skills
+https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/
+
+> Sixteen review and build skills for interface craft, covering accessibility, layout, typography, colour, motion, UI polish, and interface writing.
+
+#### About this skill
+
+Better Interface Skills splits interface quality into separate crafts, so an agent can work on one at a time or review all of them together. better-interface reads a screen, flow, or whole interface across accessibility, layout, writing, typography, colour, UI polish, and motion, then returns a single ranked report.
+
+The focused skills carry exact values rather than principles. better-ui gives border radii, optical alignment, shadow, and icon states. better-motion sets duration, easing, scale, and distance, with recipes for enters, exits, icon swaps, shared layout animation, and drag. better-typography covers the type scale, spacing, font features, wrapping, truncation, and punctuation, and better-colors builds palettes, names semantic tokens, converts formats, and measures contrast.
+
+better-accessibility checks keyboard and focus behaviour, ARIA, accessible names, forms, screen-reader announcements, motion, and zoom against WCAG 2.2. better-layout handles grouping, alignment, reading order, and room for translated text. better-writing covers labels, errors, empty states, and confirmations in the product’s voice.
+
+The working skills are user-invoked: interface-review reviews a branch or pull request for interface regressions, explain-interface explains how a live page or animation was built, break and state-machine render a component under every scenario or state, variant builds several versions to pick from, build-design builds from a Figma file with the project’s own tokens, and afk and upskill run unattended improvements or propose the skills and hooks a project keeps needing.
+
+#### How to use it
+
+```
+Use better-interface to review this checkout flow across layout,
+typography, colour, and motion, and return one ranked report.
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the published summary
+
+No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+Install with the
+Skills CLI,
+which copies the skill into the right folder for your agent:
+
+npx skills add jakubkrehel/skills
+
+If the repository bundles several skills, append
+@skill-name to pick one, or follow the repository README.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
+
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Better Interface Skills skill do?
+
+Sixteen review and build skills for interface craft, covering accessibility, layout, typography, colour, motion, UI polish, and interface writing.
+
+How do I install Better Interface Skills?
+
+Run npx skills add jakubkrehel/skills
+with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
+
+Which AI agents can use this skill?
+
+It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is this skill free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit a skill before installing it?
+
+Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
 ### Brainstorming
 https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/
 
@@ -23628,6 +23746,119 @@ Deploys an app or site to Vercel, choosing between git push, CLI linking, or a c
 How do I install Deploy to Vercel?
 
 Run npx skills add vercel-labs/agent-skills@deploy-to-vercel
+with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
+
+Which AI agents can use this skill?
+
+It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is this skill free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit a skill before installing it?
+
+Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
+### Design Engineering Skills
+https://f9xr.org/yoprompts/ai-agent-skills/design-engineering-skills/
+
+> A twenty-skill bundle for interface motion and craft: choosing easing and duration, reviewing animation, choreography, gestures, and mobile polish.
+
+#### About this skill
+
+Design Engineering Skills is a bundle of twenty skills about the small decisions that make an interface feel right, written from experience at Vercel and Linear. The premise is blunt: agents pick the wrong ingredients, such as ease-in for an entering element or a solid border where a semi-transparent shadow belongs.
+
+The core skill is emil-design-eng. Around it sit animate for building motion from scratch, animate-expo for React Native gestures and haptics, review-animations and improve-animations for auditing what exists, find-animation-opportunities and remove-animations for adding or cutting motion, choreograph for sequencing several elements, and animation-performance for frame drops.
+
+The rest cover taste and vocabulary: apple-design distils WWDC motion guidance, gestures covers drag and swipe that track a finger, mobile-native fixes the phone-specific papercuts, pick-ui-library stops the agent from hand-rolling a component, break-ui stress-tests worst-case data, and fix-layout-shift records shifts before and after a fix. learn-taste writes each correction back into DESIGN.md as a rule.
+
+Install the whole bundle, or name one skill to add only that workflow. A Claude Code plugin form is also published, which namespaces the skills under emil:.
+
+#### How to use it
+
+```
+Use the emil animate skill to build the enter animation for this dialog,
+then review-animations to check the easing and duration.
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the published summary
+
+No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+Run these commands in your agent to install the skill:
+
+npx skills@latest add emilkowalski/skills
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
+
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Design Engineering Skills skill do?
+
+A twenty-skill bundle for interface motion and craft: choosing easing and duration, reviewing animation, choreography, gestures, and mobile polish.
+
+How do I install Design Engineering Skills?
+
+Run npx skills@latest add emilkowalski/skills
 with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
 
 Which AI agents can use this skill?
@@ -34754,6 +34985,124 @@ It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenA
 Is this skill free to use?
 
 It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit a skill before installing it?
+
+Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
+### Transitions Dev
+https://f9xr.org/yoprompts/ai-agent-skills/transitions-dev/
+
+> Packages eighteen copy-ready CSS transitions, plus a UI generation reveal, as an agent skill with portable snippets that respect reduced motion.
+
+#### About this skill
+
+Transitions Dev is a catalogue of eighteen interaction patterns, each with a self-contained CSS snippet: card resize, number pop-in, notification badge, text state swap, menu dropdown, modal, panel reveal, page side-by-side, icon swap, success check, avatar group hover, error shake, and the rest.
+
+The snippet is the point. Each one sets semantic custom properties on :root, namespaces its rules under t-* classes, and adds a prefers-reduced-motion guard, so it drops into any project without the demo markup or sizing. The skill files are generated from the showcase page, which keeps the written guidance in step with what the site demonstrates.
+
+The same install also adds transitions-ui-generation, which makes a UI look as if an agent is writing it: a dotted wireframe is drawn from the element’s own structure, then the real interface appears. It runs in skeleton and skeleton-texts modes and has variants for big type, small text, images, and all of them together.
+
+There is a CLI for pulling a single recipe (npx transitions-dev add card-resize) and a Refine panel that injects a timeline into a running app. The transitions may be used in unlimited personal and commercial work; the one restriction is that the library itself is not republished as a competing kit. The tooling is MIT.
+
+#### How to use it
+
+```
+Use the transitions-dev skill to make this card resize smoothly when it
+expands, with the same motion tokens as transitions.dev.
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the published summary
+
+No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+Install with the
+Skills CLI,
+which copies the skill into the right folder for your agent:
+
+npx skills add Jakubantalik/transitions.dev
+
+If the repository bundles several skills, append
+@skill-name to pick one, or follow the repository README.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
+
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Transitions Dev skill do?
+
+Packages eighteen copy-ready CSS transitions, plus a UI generation reveal, as an agent skill with portable snippets that respect reduced motion.
+
+How do I install Transitions Dev?
+
+Run npx skills add Jakubantalik/transitions.dev
+with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
+
+Which AI agents can use this skill?
+
+It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is this skill free to use?
+
+It is published under the Custom (free use) licence. Check the source repository for the full terms.
 
 Can I edit a skill before installing it?
 

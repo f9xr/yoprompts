@@ -22,6 +22,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/analytics-tracking-plan/
 https://f9xr.org/yoprompts/ai-agent-skills/api-contract-review/
 https://f9xr.org/yoprompts/ai-agent-skills/api-docs-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/avoid-ai-writing/
+https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/
 https://f9xr.org/yoprompts/ai-agent-skills/brand-guidelines/
 https://f9xr.org/yoprompts/ai-agent-skills/budget-forecast/
@@ -61,6 +62,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/customer-interview-synthesis/
 https://f9xr.org/yoprompts/ai-agent-skills/data-story/
 https://f9xr.org/yoprompts/ai-agent-skills/decision-log-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/deploy-to-vercel/
+https://f9xr.org/yoprompts/ai-agent-skills/design-engineering-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/design-token-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/discernment-nudge/
 https://f9xr.org/yoprompts/ai-agent-skills/doc-coauthoring/
@@ -136,6 +138,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/taste-skill/
 https://f9xr.org/yoprompts/ai-agent-skills/test-driven-development/
 https://f9xr.org/yoprompts/ai-agent-skills/theme-factory/
 https://f9xr.org/yoprompts/ai-agent-skills/threat-model/
+https://f9xr.org/yoprompts/ai-agent-skills/transitions-dev/
 https://f9xr.org/yoprompts/ai-agent-skills/unit-economics-review/
 https://f9xr.org/yoprompts/ai-agent-skills/unit-test-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/using-git-worktrees/
