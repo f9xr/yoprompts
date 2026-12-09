@@ -27174,6 +27174,126 @@ Can I edit a skill before installing it?
 
 Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
+### Libraries Dev
+https://f9xr.org/yoprompts/ai-agent-skills/libraries-dev/
+
+> Seven React packages and on-device models for AI interface effects, plus the skill that picks the right one for the wait, the voice input, or the generated image.
+
+#### About this skill
+
+Libraries Dev is a set of seven React packages that add the visual cues an AI interface needs: a beam of light that rides a card border, orbs that signal what an agent is doing, bot avatars with idle and working states, shapes that merge like liquid, a glow that rises with your voice, brushed metal for a call to action, and an image loader that dissolves a pixel mosaic into the real photo.
+
+The repository also ships three on-device models and a Studio for tuning every option. The pure skill is narrower than the packages. It covers the seven libraries, the placement rules for each one, and the props that the free detail pages document.
+
+The rules are about restraint. A wait under two seconds gets nothing. A wait of two seconds or more gets thinking orbs next to a label. A wait over three seconds also gets a border beam on the element doing the work. Two effects never go on one element or on neighbours. WebGL costs more than a canvas, so liquid metal and the image loader come last.
+
+The skill has three verbs. libraries reveal lists the seven packages. libraries review reads package.json and the code, then reports where each effect fits as path/File.tsx:42 lines, with no edits. libraries apply installs one package where it fits and wires the state to the real loading flag.
+
+Each package is MIT and installs on its own from npm, for example npm install border-beam, with React 18 or later and zero runtime dependencies. The image loader also needs three as a peer dependency. The models are not MIT and use a separate licence, so the skill does not install them.
+
+#### How to use it
+
+```
+Review my project for libraries.dev and list where each effect fits, then
+apply a thinking orb beside the streaming reply.
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the published summary
+
+No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+Install with the
+Skills CLI,
+which copies the skill into the right folder for your agent:
+
+npx skills add Jakubantalik/Libraries.dev
+
+If the repository bundles several skills, append
+@skill-name to pick one, or follow the repository README.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
+
+#### Project
+
+Contributors --
+Last commit --
+View repository
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Libraries Dev skill do?
+
+Seven React packages and on-device models for AI interface effects, plus the skill that picks the right one for the wait, the voice input, or the generated image.
+
+How do I install Libraries Dev?
+
+Run npx skills add Jakubantalik/Libraries.dev
+with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
+
+Which AI agents can use this skill?
+
+It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is this skill free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit a skill before installing it?
+
+Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
 ### LinkedIn Post Writer
 https://f9xr.org/yoprompts/ai-agent-skills/post-writer/
 

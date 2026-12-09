@@ -85,6 +85,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/integration-spec-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/internal-comms/
 https://f9xr.org/yoprompts/ai-agent-skills/knowledge-base-builder/
 https://f9xr.org/yoprompts/ai-agent-skills/landing-page-design/
+https://f9xr.org/yoprompts/ai-agent-skills/libraries-dev/
 https://f9xr.org/yoprompts/ai-agent-skills/llm-cost-budget/
 https://f9xr.org/yoprompts/ai-agent-skills/localization-review/
 https://f9xr.org/yoprompts/ai-agent-skills/marketing-skills/
