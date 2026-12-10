@@ -34254,9 +34254,10 @@ Every accepted risk carries a named owner and a list of launch gates, because a 
 #### How to use it
 
 ```
-Threat model this feature. Name the assets, the actors, and where trust
-changes. List the threats that are actually reachable, rank them, and give
-the cheapest control for each. Skip anything that is only theoretical.
+Threat model this feature. Name the assets, the actors, and where
+trust changes. List the threats that are actually reachable, rank
+them, and give the cheapest control for each. Skip anything that
+is only theoretical.
 
 Feature or architecture:
 [paste the design, data flow, or diagram description]

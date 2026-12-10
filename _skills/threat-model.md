@@ -10,9 +10,10 @@ license: "MIT"
 version: "1.0.0"
 tags: [security, threat modelling, architecture, trust boundaries, risk, design]
 usage: |
-  Threat model this feature. Name the assets, the actors, and where trust
-  changes. List the threats that are actually reachable, rank them, and give
-  the cheapest control for each. Skip anything that is only theoretical.
+  Threat model this feature. Name the assets, the actors, and where
+  trust changes. List the threats that are actually reachable, rank
+  them, and give the cheapest control for each. Skip anything that
+  is only theoretical.
 
   Feature or architecture:
   [paste the design, data flow, or diagram description]
