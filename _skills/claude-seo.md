@@ -22,6 +22,7 @@ install: |
   /plugin marketplace add AgriciDaniel/claude-seo
   /plugin install claude-seo@agricidaniel-claude-seo
   /seo setup
+related_skills: [seo-codebase-audit, programmatic-seo, web-performance-audit]
 ---
 
 Claude SEO is an open-source plugin that turns Claude Code into an SEO analyst with a repeatable workflow. It covers technical SEO, content quality (E-E-A-T), Schema.org markup, sitemaps, Core Web Vitals, local SEO, backlinks, AI search optimization (GEO), ecommerce, hreflang, search experience optimization, topic clustering, and drift monitoring.
