@@ -21,6 +21,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/algorithmic-art/
 https://f9xr.org/yoprompts/ai-agent-skills/analytics-tracking-plan/
 https://f9xr.org/yoprompts/ai-agent-skills/api-contract-review/
 https://f9xr.org/yoprompts/ai-agent-skills/api-docs-writer/
+https://f9xr.org/yoprompts/ai-agent-skills/avoid-ai-writing/
 https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/
 https://f9xr.org/yoprompts/ai-agent-skills/brand-guidelines/
@@ -71,6 +72,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/email-auth-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/eval-harness-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/executing-plans/
 https://f9xr.org/yoprompts/ai-agent-skills/experiment-design/
+https://f9xr.org/yoprompts/ai-agent-skills/feature-threat-model/
 https://f9xr.org/yoprompts/ai-agent-skills/figma-designer/
 https://f9xr.org/yoprompts/ai-agent-skills/financial-model-review/
 https://f9xr.org/yoprompts/ai-agent-skills/find-skills/
@@ -118,7 +120,11 @@ https://f9xr.org/yoprompts/ai-agent-skills/saas-spend-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/sales-call-coach/
 https://f9xr.org/yoprompts/ai-agent-skills/sales-proposal-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/security-review/
+https://f9xr.org/yoprompts/ai-agent-skills/seo-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/seo-codebase-audit/
+https://f9xr.org/yoprompts/ai-agent-skills/seo-geo/
+https://f9xr.org/yoprompts/ai-agent-skills/seo-local/
+https://f9xr.org/yoprompts/ai-agent-skills/seo-schema/
 https://f9xr.org/yoprompts/ai-agent-skills/skill-creator/
 https://f9xr.org/yoprompts/ai-agent-skills/slack-gif-creator/
 https://f9xr.org/yoprompts/ai-agent-skills/slo-designer/
@@ -148,6 +154,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/webhook-reliability-review/
 https://f9xr.org/yoprompts/ai-agent-skills/workflow-automator/
 https://f9xr.org/yoprompts/ai-agent-skills/writing-guidelines/
 https://f9xr.org/yoprompts/ai-agent-skills/writing-plans/
+https://f9xr.org/yoprompts/ai-agent-skills/writing-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/xlsx/
 https://f9xr.org/yoprompts/catalog/
 https://f9xr.org/yoprompts/categories/
