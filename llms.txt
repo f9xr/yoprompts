@@ -154,13 +154,11 @@ results, an example of the output shape, and an FAQ.
 - [Account Plan Writer](https://f9xr.org/yoprompts/ai-agent-skills/account-plan-writer/): Turns what you actually know about an account into a plan with a named buying group, a defensible entry point, and the next three moves.
 - [Agent Memory Architect](https://f9xr.org/yoprompts/ai-agent-skills/agent-memory-architect/): Designs what an agent should remember, where each memory lives, when it expires, and how it is retrieved without flooding the context window.
 - [Agent Permissions Audit](https://f9xr.org/yoprompts/ai-agent-skills/agent-permissions-audit/): Audits what an AI agent can actually do: every tool, MCP server, OAuth scope and token it holds, what it can reach with them, and the smallest set it needs.
-- [AI Search Optimization](https://f9xr.org/yoprompts/ai-agent-skills/seo-geo/): Improves how a page is cited by AI Overviews, ChatGPT, Perplexity, and Gemini through entity clarity, passage structure, crawler access, and brand signals.
 - [AI Slop Scan](https://f9xr.org/yoprompts/ai-agent-skills/ai-slop-scan/): Scores a draft for AI slop across vocabulary, rhythm, structure, evidence, and formatting, then returns exact line fixes instead of vague advice.
 - [Algorithmic Art](https://f9xr.org/yoprompts/ai-agent-skills/algorithmic-art/): Creates generative art with p5.js, using seeded randomness, interactive parameters, and reproducible output.
 - [Analytics Tracking Plan](https://f9xr.org/yoprompts/ai-agent-skills/analytics-tracking-plan/): Defines events, properties, naming rules, ownership, and QA for a product area so the numbers mean the same thing in every tool.
 - [API Contract Review](https://f9xr.org/yoprompts/ai-agent-skills/api-contract-review/): Compares two API contract versions, separates breaking from compatible changes, and writes the migration note clients actually need.
 - [API Docs Writer](https://f9xr.org/yoprompts/ai-agent-skills/api-docs-writer/): Turns an endpoint, schema, or OpenAPI file into reference docs with real request examples, error cases, and the details developers actually search for.
-- [Avoid AI Writing](https://f9xr.org/yoprompts/ai-agent-skills/avoid-ai-writing/): Audit and rewrite text to remove machine-written patterns, with a detect-only mode, a voice profile, and an iterate-to-convergence pass.
 - [Better Interface Skills](https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/): Sixteen review and build skills for interface craft, covering accessibility, layout, typography, colour, motion, UI polish, and interface writing.
 - [Brainstorming](https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/): Runs a structured question-and-answer before any building starts, so the first draft is aimed at the real problem.
 - [Brand Guidelines](https://f9xr.org/yoprompts/ai-agent-skills/brand-guidelines/): Applies Anthropic’s official colors and typography to artifacts, with the rules for when each style belongs.
@@ -192,7 +190,6 @@ results, an example of the output shape, and an FAQ.
 - [Eval Harness Writer](https://f9xr.org/yoprompts/ai-agent-skills/eval-harness-writer/): Builds an evaluation harness for an LLM feature with a real dataset, explicit graders, regression gates, and a report a team can act on.
 - [Executing plans](https://f9xr.org/yoprompts/ai-agent-skills/executing-plans/): Works through an existing implementation plan step by step, verifying each checkpoint instead of racing to the end.
 - [Experiment Design](https://f9xr.org/yoprompts/ai-agent-skills/experiment-design/): Turns a product question into a testable experiment with a primary metric, guardrails, sample size, and a decision rule written before launch.
-- [Feature Threat Model](https://f9xr.org/yoprompts/ai-agent-skills/feature-threat-model/): Runs a fast, scoped threat model for one feature: assets, trust boundaries, abuse cases, controls, and the risks that need an owner.
 - [Figma Designer](https://f9xr.org/yoprompts/ai-agent-skills/figma-designer/): Designs inside Figma with real variables, text styles, auto layout, and component states instead of loose layers and hardcoded values.
 - [Financial Model Review](https://f9xr.org/yoprompts/ai-agent-skills/financial-model-review/): Audits a spreadsheet model for broken formulas, hidden hardcodes, unit mismatches, and assumptions that do not survive a sensitivity check.
 - [Find Skills](https://f9xr.org/yoprompts/ai-agent-skills/find-skills/): A meta-skill that teaches an agent to search and install other skills with the Skills CLI when a task needs a capability it does not have.
@@ -208,7 +205,6 @@ results, an example of the output shape, and an FAQ.
 - [Libraries Dev](https://f9xr.org/yoprompts/ai-agent-skills/libraries-dev/): Seven React packages and on-device models for AI interface effects, plus the skill that picks the right one for the wait, the voice input, or the generated image.
 - [LinkedIn Post Writer](https://f9xr.org/yoprompts/ai-agent-skills/post-writer/): Drafts LinkedIn posts in a saved voice profile, turning rough notes, transcripts, or a topic into a publish-ready post.
 - [LLM Cost Budget](https://f9xr.org/yoprompts/ai-agent-skills/llm-cost-budget/): Estimates token cost per feature, models the effect of caching and routing, and writes a budget with the levers that actually move the number.
-- [Local SEO](https://f9xr.org/yoprompts/ai-agent-skills/seo-local/): Audits Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure for local search visibility.
 - [Localization Review](https://f9xr.org/yoprompts/ai-agent-skills/localization-review/): Reviews translated copy for meaning, tone, and register, then flags hardcoded terms, broken variables, and strings that will not fit the interface.
 - [Marketing Skills Toolkit](https://f9xr.org/yoprompts/ai-agent-skills/marketing-skills/): A 43-skill marketing bundle covering positioning, copywriting, CRO, SEO, analytics, paid ads, lifecycle email, and growth engineering.
 - [MCP Builder](https://f9xr.org/yoprompts/ai-agent-skills/mcp-builder/): Builds production-quality MCP servers in Python or TypeScript, from tool design and schema to evaluations and documentation.
@@ -241,9 +237,7 @@ results, an example of the output shape, and an FAQ.
 - [SaaS Spend Audit](https://f9xr.org/yoprompts/ai-agent-skills/saas-spend-audit/): Audits recurring software spend for unused seats, duplicate tools, auto-renewals, and contracts that no longer match usage, with a cut list ranked by savings and risk.
 - [Sales Call Coach](https://f9xr.org/yoprompts/ai-agent-skills/sales-call-coach/): Reviews a sales call transcript against the deal stage, finds the moment the call turned, and returns two changes for the next conversation.
 - [Sales Proposal Writer](https://f9xr.org/yoprompts/ai-agent-skills/sales-proposal-writer/): Builds a client-ready proposal from discovery notes: problem, scope, success measures, timeline, price, and the assumptions that protect the deal.
-- [Schema Markup](https://f9xr.org/yoprompts/ai-agent-skills/seo-schema/): Detects, validates, and generates Schema.org JSON-LD for pages and entities, with guidance on active rich-result types and deprecated markup.
 - [Security Review](https://f9xr.org/yoprompts/ai-agent-skills/security-review/): Reviews a change for the security bugs that actually ship: auth gaps, injection, secret handling, unsafe defaults, and missing tenant checks.
-- [SEO Audit](https://f9xr.org/yoprompts/ai-agent-skills/seo-audit/): Runs a scored, prioritized full-site SEO audit across technical health, content, on-page markup, schema, performance, images, and AI search readiness.
 - [SEO Codebase Audit](https://f9xr.org/yoprompts/ai-agent-skills/seo-codebase-audit/): Evidence-driven audit of a static repository across 24 SEO pillars, producing a prioritized remediation report and a CSV export.
 - [Skill Creator](https://f9xr.org/yoprompts/ai-agent-skills/skill-creator/): An interactive guide for writing, testing, and improving SKILL.md files, including eval runs, benchmark comparison, and description optimization.
 - [Slack GIF Creator](https://f9xr.org/yoprompts/ai-agent-skills/slack-gif-creator/): Builds small animated GIFs sized and paced for Slack emoji and message reactions.
@@ -258,7 +252,7 @@ results, an example of the output shape, and an FAQ.
 - [Taste Skill](https://f9xr.org/yoprompts/ai-agent-skills/taste-skill/): A design-direction skill for landing pages and redesigns that deals a researched art direction, then gates the build with real browser measurements.
 - [Test-driven development](https://f9xr.org/yoprompts/ai-agent-skills/test-driven-development/): Forces the red, green, refactor cycle so new code arrives with a failing test that proves it does something.
 - [Theme Factory](https://f9xr.org/yoprompts/ai-agent-skills/theme-factory/): Applies a coherent set of colors, fonts, and spacing to slides, documents, reports, and HTML artifacts.
-- [Threat Model](https://f9xr.org/yoprompts/ai-agent-skills/threat-model/): Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, and the cheapest control for each.
+- [Threat Model](https://f9xr.org/yoprompts/ai-agent-skills/threat-model/): Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, the cheapest control for each, and the owner of every risk you accept.
 - [Transitions Dev](https://f9xr.org/yoprompts/ai-agent-skills/transitions-dev/): Packages eighteen copy-ready CSS transitions, plus a UI generation reveal, as an agent skill with portable snippets that respect reduced motion.
 - [Unit Economics Review](https://f9xr.org/yoprompts/ai-agent-skills/unit-economics-review/): Checks CAC, margin, payback, and retention for the definitions that make them comparable, then says which number would have to change for the business to work.
 - [Unit Test Writer](https://f9xr.org/yoprompts/ai-agent-skills/unit-test-writer/): Reads a function and its callers, then writes focused tests for behaviour, edge cases, and failure paths without testing the implementation.
@@ -274,7 +268,6 @@ results, an example of the output shape, and an FAQ.
 - [Workflow Automator](https://f9xr.org/yoprompts/ai-agent-skills/workflow-automator/): Maps a recurring manual task into a trigger, ordered steps, tool calls, failure handling, and a test plan before any code is written.
 - [Writing Guidelines](https://f9xr.org/yoprompts/ai-agent-skills/writing-guidelines/): Reviews docs and prose against Vercel’s writing handbook, covering voice, structure, lists, code samples, typography, and AI workflow.
 - [Writing plans](https://f9xr.org/yoprompts/ai-agent-skills/writing-plans/): Turns a spec into an ordered implementation plan with small, verifiable steps before any code is written.
-- [Writing skills](https://f9xr.org/yoprompts/ai-agent-skills/writing-skills/): Guidance for authoring a SKILL.md that an agent can follow: tight scope, testable instructions and a description that triggers correctly.
 - [XLSX](https://f9xr.org/yoprompts/ai-agent-skills/xlsx/): Create and edit Excel workbooks with formulas, formatting, charts, pivot tables, and analysis that stays auditable.
 
 ## MCP servers

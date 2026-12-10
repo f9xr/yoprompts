@@ -4,7 +4,7 @@ title_tag: "Threat Model — AI agent skill for Security"
 slug: threat-model
 category: security
 date: 2026-11-12
-excerpt: "Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, and the cheapest control for each."
+excerpt: "Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, the cheapest control for each, and the owner of every risk you accept."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
@@ -94,7 +94,11 @@ skill_file: |
      Control: ... (prevention/detection) Cost: S/M/L
 
   Accepted risks
-  - threat, why accepted, what would change that
+  - threat, why accepted, owner, what would change that
+
+  Launch gates
+  - the controls that must ship before launch, and the one check that
+    proves each one works
 
   Dropped as unreachable
   - threat, why it does not apply here
@@ -113,10 +117,15 @@ skill_file: |
   - Say when a control belongs in the platform rather than the feature.
   - Never claim a risk is handled without naming the mechanism.
   - If two threats share one fix, say so and put the fix first.
+  - Do not accept a high risk without a person's name against it.
+  - Do not offer "validate input" as a control. Name the check and where it
+    runs.
+  - Do not trust the internal network, and do not expand the work into a
+    penetration test plan.
 ---
 
-Threat models fail when they are written as an inventory of everything that has ever gone wrong anywhere. This one is scoped to the boundaries of one system, so the list stays short enough to act on.
+Threat models fail when they are written as an inventory of everything that has ever gone wrong anywhere. This one is scoped to the boundaries of one system, so the list stays short enough to act on. It works on one feature as well as on a whole system: keep the scope to the design in front of you, and the same sections still hold.
 
 The ranking is deliberately economic. A design review that asks for five controls when two would cover the realistic attacks is a review the team will route around.
 
-Pair it with Security Review for the code-level pass and Agent Permissions Audit when the system includes an AI agent with tools.
+Every accepted risk carries a named owner and a list of launch gates, because a risk with no owner is a risk nobody fixes. Pair it with Security Review for the code-level pass and Agent Permissions Audit when the system includes an AI agent with tools.

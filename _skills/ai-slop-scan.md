@@ -19,7 +19,7 @@ usage: |
 
   Draft:
   [paste the text]
-related_skills: [avoid-ai-writing, humanizer, human-article-writer, copy-editing]
+related_skills: [humanizer, human-article-writer, copy-editing]
 skill_file: |
   ---
   name: ai-slop-scan

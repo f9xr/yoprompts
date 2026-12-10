@@ -18,7 +18,7 @@ usage: |
 
   URL and access to metrics:
   [provide]
-related_skills: [seo-audit, accessibility-audit, frontend-design]
+related_skills: [claude-seo, accessibility-audit, frontend-design]
 skill_file: |
   ---
   name: web-performance-audit

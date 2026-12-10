@@ -18,7 +18,7 @@ usage: |
 
   Page or component:
   [paste HTML or describe the screen]
-related_skills: [frontend-design, web-design-guidelines, seo-audit]
+related_skills: [frontend-design, web-design-guidelines, claude-seo]
 skill_file: |
   ---
   name: accessibility-audit

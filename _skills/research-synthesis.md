@@ -79,7 +79,7 @@ skill_file: |
   A reader should be able to make the decision after reading the first three
   sentences, and should be able to audit every claim from the bullets below
   them.
-related_skills: [xlsx, seo-audit, pricing]
+related_skills: [xlsx, claude-seo, pricing]
 ---
 
 This skill treats synthesis as an evidence problem rather than a writing problem. It separates what the sources say from what the reader wants to be true, then makes the gap visible.

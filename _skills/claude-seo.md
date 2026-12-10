@@ -28,4 +28,8 @@ Claude SEO is an open-source plugin that turns Claude Code into an SEO analyst w
 
 Full site audits fan out across specialist agents in parallel, and every recommendation comes with the observation it rests on, its dependencies, and a check for how you would know the fix failed.
 
+Four of the sub-skills carry most of the work and are worth knowing by name. An audit crawls a site and returns a scored report, with blockers separated from quick wins and each finding tied to the page or template that needs work. Local SEO covers the Google Business Profile, NAP consistency, citations, reviews and location pages. Schema detects, validates and generates JSON-LD, and flags markup that no longer earns a rich result. GEO, or generative engine optimization, improves how a page is cited by AI Overviews, ChatGPT, Perplexity and Gemini through entity clarity and passage structure.
+
+The audit works without paid data. Optional DataForSEO and Google API integrations add live search and performance numbers, and the report says which ones were unavailable.
+
 The repository includes deterministic scripts, optional MCP extensions, SPA-aware rendering, and hardened fetchers that reject SSRF and DNS-rebinding attempts.

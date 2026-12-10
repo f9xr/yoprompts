@@ -11,7 +11,7 @@ seo:
   type: "WebPage"
 picks: []
 related: [website-code-audit, seo-content-strategy, accessibility-audit-prompt]
-skills: [web-performance-audit, seo-audit]
+skills: [web-performance-audit, claude-seo]
 mcp_servers: [chrome-devtools]
 art: chart
 tags: [performance, core web vitals, lcp, inp, cls, frontend, seo]

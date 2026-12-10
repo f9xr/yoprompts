@@ -19704,118 +19704,6 @@ Can I edit a skill before installing it?
 
 Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
-### AI Search Optimization
-https://f9xr.org/yoprompts/ai-agent-skills/seo-geo/
-
-> Improves how a page is cited by AI Overviews, ChatGPT, Perplexity, and Gemini through entity clarity, passage structure, crawler access, and brand signals.
-
-#### About this skill
-
-AI Search Optimization audits content for answer engines rather than only classic rankings. It checks whether AI crawlers can reach the page, whether entities and claims are unambiguous, and whether passages can stand alone as answers.
-
-The skill covers citability, source attribution, brand mentions, retrieval-friendly headings, and the difference between traffic from AI Overviews and traffic from chat assistants. It also explains which claims need first-party evidence.
-
-Recommendations are grouped into quick wins, medium-effort changes, and high-impact structural work, with a note on what cannot be verified without access to each platform.
-
-#### How to use it
-
-```
-/seo-geo https://example.com
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the published summary
-
-No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-Run these commands in your agent to install the skill:
-
-/plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-```
-Fetching SKILL.md from GitHub...
-```
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-FAQ
-
-#### Frequently asked questions
-
-What does the AI Search Optimization skill do?
-
-Improves how a page is cited by AI Overviews, ChatGPT, Perplexity, and Gemini through entity clarity, passage structure, crawler access, and brand signals.
-
-How do I install AI Search Optimization?
-
-Run /plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the MIT licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
 ### AI Slop Scan
 https://f9xr.org/yoprompts/ai-agent-skills/ai-slop-scan/
 
@@ -20692,108 +20580,6 @@ What does the API Docs Writer skill do?
 Turns an endpoint, schema, or OpenAPI file into reference docs with real request examples, error cases, and the details developers actually search for.
 
 How do I install API Docs Writer?
-
-Copy the SKILL.md content from this page into your agent's skills folder.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the MIT licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
-### Avoid AI Writing
-https://f9xr.org/yoprompts/ai-agent-skills/avoid-ai-writing/
-
-> Audit and rewrite text to remove machine-written patterns, with a detect-only mode, a voice profile, and an iterate-to-convergence pass.
-
-#### About this skill
-
-This skill treats AI writing as a set of specific, nameable patterns rather than a vague feeling. It can audit a draft without changing it, edit a file in place, or iterate until the tell-tale constructions are gone.
-
-It supports optional voice profiles (casual, professional, technical, warm, or blunt) so the rewrite lands in a register you choose instead of a generic neutral tone.
-
-Works in any assistant that supports the agentskills.io SKILL.md format, including Claude Code, Cursor, VS Code Copilot, and OpenHands. No external tools or APIs are required.
-
-#### How to use it
-
-```
-Remove the AI-isms from this draft. Keep every number, name, and quote.
-
-Then list the patterns you found and what you changed.
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the published summary
-
-No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-No published CLI command is available for this skill. Use the
-manual path in Option 2 instead.
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-No markdown source is attached to this entry yet.
-
-FAQ
-
-#### Frequently asked questions
-
-What does the Avoid AI Writing skill do?
-
-Audit and rewrite text to remove machine-written patterns, with a detect-only mode, a voice profile, and an iterate-to-convergence pass.
-
-How do I install Avoid AI Writing?
 
 Copy the SKILL.md content from this page into your agent's skills folder.
 
@@ -21796,6 +21582,10 @@ https://f9xr.org/yoprompts/ai-agent-skills/claude-seo/
 Claude SEO is an open-source plugin that turns Claude Code into an SEO analyst with a repeatable workflow. It covers technical SEO, content quality (E-E-A-T), Schema.org markup, sitemaps, Core Web Vitals, local SEO, backlinks, AI search optimization (GEO), ecommerce, hreflang, search experience optimization, topic clustering, and drift monitoring.
 
 Full site audits fan out across specialist agents in parallel, and every recommendation comes with the observation it rests on, its dependencies, and a check for how you would know the fix failed.
+
+Four of the sub-skills carry most of the work and are worth knowing by name. An audit crawls a site and returns a scored report, with blockers separated from quick wins and each finding tied to the page or template that needs work. Local SEO covers the Google Business Profile, NAP consistency, citations, reviews and location pages. Schema detects, validates and generates JSON-LD, and flags markup that no longer earns a rich result. GEO, or generative engine optimization, improves how a page is cited by AI Overviews, ChatGPT, Perplexity and Gemini through entity clarity and passage structure.
+
+The audit works without paid data. Optional DataForSEO and Google API integrations add live search and performance numbers, and the report says which ones were unavailable.
 
 The repository includes deterministic scripts, optional MCP extensions, SPA-aware rendering, and hardened fetchers that reject SSRF and DNS-rebinding attempts.
 
@@ -25173,141 +24963,6 @@ Can I edit a skill before installing it?
 
 Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
-### Feature Threat Model
-https://f9xr.org/yoprompts/ai-agent-skills/feature-threat-model/
-
-> Runs a fast, scoped threat model for one feature: assets, trust boundaries, abuse cases, controls, and the risks that need an owner.
-
-#### About this skill
-
-The useful threat model is the one that fits in a design review. A page of generic threats trains the team to skim; five decisions with owners change what gets built.
-
-This skill keeps the scope to one feature and pushes every finding toward a control or an owned risk. The output is short by design.
-
-#### How to use it
-
-```
-Threat model the invite flow described below. Keep it to one page, name
-the owner for every residual risk, and give me the blocking launch gates.
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the full SKILL.md
-
-No privileged, destructive or outbound command patterns in this file.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-No published CLI command is available for this skill. Use the
-manual path in Option 2 instead.
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-```
-# Feature Threat Model
-
-## What this skill does
-
-Produces a short, decision-oriented threat model for a single feature.
-
-## When to use it
-
-- Before building a feature that touches identity, money, or personal data.
-- Before exposing an internal service to a new actor.
-- When a design review needs a security section.
-
-## Process
-
-1. Scope the feature and list the assets it touches.
-2. Mark the trust boundaries where data or authority changes hands.
-3. Write realistic abuse cases at each boundary.
-4. For each case, choose prevent, detect, or accept.
-5. Record residual risk with a named owner.
-6. Set the blocking launch gates.
-
-## Output
-
-- One-page model with assets, boundaries, and abuse cases.
-- A control per case, with what it does not cover.
-- Residual risks and owners.
-- A short launch-gate list.
-
-## Rules
-
-- Do not list a threat without an asset and a boundary.
-- Do not offer "validate input" as a mitigation.
-- Do not trust the internal network.
-- Do not accept a high risk without a person's name.
-- Do not expand into a full penetration test plan.
-```
-
-FAQ
-
-#### Frequently asked questions
-
-What does the Feature Threat Model skill do?
-
-Runs a fast, scoped threat model for one feature: assets, trust boundaries, abuse cases, controls, and the risks that need an owner.
-
-How do I install Feature Threat Model?
-
-Copy the SKILL.md content from this page into your agent's skills folder.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the CC BY 4.0 licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
 ### Figma Designer
 https://f9xr.org/yoprompts/ai-agent-skills/figma-designer/
 
@@ -26299,12 +25954,18 @@ Humanizer names the specific patterns that make text read as machine-written and
 
 It works in three modes: pasted text, a named file, or an embedded pass inside another task. A writing sample overrides the defaults, so the rewrite matches the writer’s sentence length, punctuation, and vocabulary instead of flattening everything into the same neutral voice.
 
+Three options change how hard it works. A detect-only mode returns the patterns it found and edits nothing, which is the version to run before a rewrite on a draft you did not write. A voice profile sets the register to casual, professional, technical, warm, or blunt, so the output has a target instead of a neutral middle. An iterate-to-convergence pass repeats the rewrite until no pattern remains, and stops when the text stops changing.
+
 The skill keeps claims intact. It may shorten, merge, or restructure, but it does not add a fact, name, number, or citation that was not in the source.
+
+It needs no external tools or APIs, so it runs in any assistant that loads a SKILL.md. For a scored report with line numbers, run AI Slop Scan first, then this skill on the passages it flags.
 
 #### How to use it
 
 ```
 /humanizer [paste your text here]
+
+Or, for a report only: audit this draft for AI tells and change nothing.
 ```
 
 #### What this skill asks for
@@ -27541,118 +27202,6 @@ It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenA
 Is this skill free to use?
 
 It is published under the CC BY 4.0 licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
-### Local SEO
-https://f9xr.org/yoprompts/ai-agent-skills/seo-local/
-
-> Audits Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure for local search visibility.
-
-#### About this skill
-
-Local SEO reviews the signals that decide map-pack and local organic visibility. It starts with business category and service area, then checks name, address, and phone consistency across the site and major citations.
-
-The skill inspects Google Business Profile fields, review patterns, local schema, location page depth, and internal links between locations and services. Multi-location businesses get a structure review so pages do not compete with each other.
-
-Output is prioritized by likely impact and effort, with separate fixes for the website, the profile, and third-party listings.
-
-#### How to use it
-
-```
-/seo-local https://example.com
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the published summary
-
-No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-Run these commands in your agent to install the skill:
-
-/plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-```
-Fetching SKILL.md from GitHub...
-```
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-FAQ
-
-#### Frequently asked questions
-
-What does the Local SEO skill do?
-
-Audits Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure for local search visibility.
-
-How do I install Local SEO?
-
-Run /plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the MIT licence. Check the source repository for the full terms.
 
 Can I edit a skill before installing it?
 
@@ -32490,118 +32039,6 @@ Can I edit a skill before installing it?
 
 Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
-### Schema Markup
-https://f9xr.org/yoprompts/ai-agent-skills/seo-schema/
-
-> Detects, validates, and generates Schema.org JSON-LD for pages and entities, with guidance on active rich-result types and deprecated markup.
-
-#### About this skill
-
-Schema Markup inspects a URL or supplied markup, identifies the entities on the page, and checks the JSON-LD against current Schema.org and search-engine support.
-
-It can generate templates for Organization, LocalBusiness, Article, BlogPosting, FAQ, Product, and related types, then validate the result. The skill also flags deprecated types that no longer produce rich results.
-
-Existing markup is never replaced blindly. It explains what is missing, what conflicts, and which properties need real page data before the snippet is safe to ship.
-
-#### How to use it
-
-```
-/seo-schema https://example.com
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the published summary
-
-No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-Run these commands in your agent to install the skill:
-
-/plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-```
-Fetching SKILL.md from GitHub...
-```
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-FAQ
-
-#### Frequently asked questions
-
-What does the Schema Markup skill do?
-
-Detects, validates, and generates Schema.org JSON-LD for pages and entities, with guidance on active rich-result types and deprecated markup.
-
-How do I install Schema Markup?
-
-Run /plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the MIT licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
 ### Security Review
 https://f9xr.org/yoprompts/ai-agent-skills/security-review/
 
@@ -32801,118 +32238,6 @@ Can I edit a skill before installing it?
 
 Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
-### SEO Audit
-https://f9xr.org/yoprompts/ai-agent-skills/seo-audit/
-
-> Runs a scored, prioritized full-site SEO audit across technical health, content, on-page markup, schema, performance, images, and AI search readiness.
-
-#### About this skill
-
-The SEO Audit skill crawls a whole site and returns a scored report rather than a flat checklist. It separates blockers from quick wins, weights findings by impact, and writes the output as a prioritized action list.
-
-It checks crawl configuration, indexation, canonicals, internal links, content quality, on-page markup, structured data, Core Web Vitals, image handling, and AI search readiness. Each finding names the evidence and the page or template that needs work.
-
-Optional DataForSEO and Google API integrations add live search and performance data. Without them the skill still works from the crawl and reports which integrations were unavailable.
-
-#### How to use it
-
-```
-/seo-audit https://example.com
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the published summary
-
-No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-Run these commands in your agent to install the skill:
-
-/plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-```
-Fetching SKILL.md from GitHub...
-```
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-FAQ
-
-#### Frequently asked questions
-
-What does the SEO Audit skill do?
-
-Runs a scored, prioritized full-site SEO audit across technical health, content, on-page markup, schema, performance, images, and AI search readiness.
-
-How do I install SEO Audit?
-
-Run /plugin marketplace add AgriciDaniel/claude-seo
-/plugin install claude-seo@claude-seo
-with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the MIT licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
 ### SEO Codebase Audit
 https://f9xr.org/yoprompts/ai-agent-skills/seo-codebase-audit/
 
@@ -33041,6 +32366,10 @@ Skill Creator walks through the authoring loop instead of generating a file and 
 The review step produces qualitative output and a quantitative benchmark with pass rate, time, and token deltas. Feedback then drives the next revision, and the loop repeats until the skill holds up beyond the original examples.
 
 It also includes a separate description optimization pass, since the front matter description is the main trigger for whether an agent reaches for a skill at all.
+
+The scoping rules come first. One job per skill: a file that covers triage, review and release triggers at the wrong time and gives vague instructions when it does load. The description says when to use the skill, the body says what to do, in that order. A SKILL.md has two readers to satisfy, the model that decides whether to load it and the model that follows it.
+
+The same advice covers a skill that misfires or edits one before publishing. The last test is the plainest: does the description match the requests you would actually type?
 
 #### How to use it
 
@@ -34912,15 +34241,15 @@ Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not nee
 ### Threat Model
 https://f9xr.org/yoprompts/ai-agent-skills/threat-model/
 
-> Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, and the cheapest control for each.
+> Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, the cheapest control for each, and the owner of every risk you accept.
 
 #### About this skill
 
-Threat models fail when they are written as an inventory of everything that has ever gone wrong anywhere. This one is scoped to the boundaries of one system, so the list stays short enough to act on.
+Threat models fail when they are written as an inventory of everything that has ever gone wrong anywhere. This one is scoped to the boundaries of one system, so the list stays short enough to act on. It works on one feature as well as on a whole system: keep the scope to the design in front of you, and the same sections still hold.
 
 The ranking is deliberately economic. A design review that asks for five controls when two would cover the realistic attacks is a review the team will route around.
 
-Pair it with Security Review for the code-level pass and Agent Permissions Audit when the system includes an AI agent with tools.
+Every accepted risk carries a named owner and a list of launch gates, because a risk with no owner is a risk nobody fixes. Pair it with Security Review for the code-level pass and Agent Permissions Audit when the system includes an AI agent with tools.
 
 #### How to use it
 
@@ -35065,7 +34394,11 @@ Threats (ranked)
    Control: ... (prevention/detection) Cost: S/M/L
 
 Accepted risks
-- threat, why accepted, what would change that
+- threat, why accepted, owner, what would change that
+
+Launch gates
+- the controls that must ship before launch, and the one check that
+  proves each one works
 
 Dropped as unreachable
 - threat, why it does not apply here
@@ -35084,6 +34417,11 @@ Open questions
 - Say when a control belongs in the platform rather than the feature.
 - Never claim a risk is handled without naming the mechanism.
 - If two threats share one fix, say so and put the fix first.
+- Do not accept a high risk without a person's name against it.
+- Do not offer "validate input" as a control. Name the check and where it
+  runs.
+- Do not trust the internal network, and do not expand the work into a
+  penetration test plan.
 ````
 
 FAQ
@@ -35092,7 +34430,7 @@ FAQ
 
 What does the Threat Model skill do?
 
-Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, and the cheapest control for each.
+Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, the cheapest control for each, and the owner of every risk you accept.
 
 How do I install Threat Model?
 
@@ -37168,122 +36506,6 @@ Turns a spec into an ordered implementation plan with small, verifiable steps be
 How do I install Writing plans?
 
 Run npx skills add obra/superpowers@writing-plans
-with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
-
-Which AI agents can use this skill?
-
-It follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
-
-Is this skill free to use?
-
-It is published under the MIT licence. Check the source repository for the full terms.
-
-Can I edit a skill before installing it?
-
-Yes. SKILL.md is plain text. Save a copy, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
-
-### Writing skills
-https://f9xr.org/yoprompts/ai-agent-skills/writing-skills/
-
-> Guidance for authoring a SKILL.md that an agent can follow: tight scope, testable instructions and a description that triggers correctly.
-
-#### About this skill
-
-The skill treats a SKILL.md as a specification with two audiences: the model that decides whether to load it, and the model that follows it. The description has to say when to use the skill, and the body has to say what to do, in that order.
-
-It pushes for one job per skill. A file that covers triage, review and release will trigger at the wrong time and give vague instructions when it does load.
-
-Use it when you are creating a skill, editing one that misfires, or checking a skill before publishing. It finishes with a test: does the description match the requests you would actually type?
-
-#### How to use it
-
-```
-Use the writing-skills skill to turn these release-checklist notes into a
-SKILL.md with a description that triggers at the right moment.
-```
-
-#### What this skill asks for
-
-Graded when this page was built, with the same command checks the
-SKILL.md validator in the Lab
-runs on a pasted file. A grade is a reading aid, not an audit.
-
-Low risk
-Read from the published summary
-
-No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
-
-##### Tools it declares
-
-No allowed-tools field, so the skill runs with whatever access the agent already has.
-
-#### Install this skill
-
-Choose either option. The CLI copies the skill into the right folder
-for you; the manual path works without extra tooling.
-
-##### Option 1: CLI
-
-Install with the
-Skills CLI,
-which copies the skill into the right folder for your agent:
-
-npx skills add obra/superpowers@writing-skills
-
-If the repository bundles several skills, append
-@skill-name to pick one, or follow the repository README.
-
-##### Option 2: Manual
-
-Create the folder for your agent, then save the SKILL.md file
-inside it. Copy a path with the button beside it.
-
-| Agent
-| Project path
-| Global path
-
-| Claude Code
-| {project}/.claude/skills/
-| ~/.claude/skills/
-
-| GitHub Copilot
-| {project}/.github/skills/
-| ~/.copilot/skills/
-
-| OpenAI Codex
-| {project}/.agents/skills/
-| ~/.codex/skills/
-
-| Cursor
-| {project}/.cursor/skills/
-| Not supported
-
-#### SKILL.md
-
-The complete skill definition, exactly as an agent reads it. Review
-the instructions and the allowed tools before you install it.
-
-```
-Fetching SKILL.md from GitHub...
-```
-
-#### Project
-
-Contributors --
-Last commit --
-View repository
-
-FAQ
-
-#### Frequently asked questions
-
-What does the Writing skills skill do?
-
-Guidance for authoring a SKILL.md that an agent can follow: tight scope, testable instructions and a description that triggers correctly.
-
-How do I install Writing skills?
-
-Run npx skills add obra/superpowers@writing-skills
 with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
 
 Which AI agents can use this skill?

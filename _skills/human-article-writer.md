@@ -22,7 +22,7 @@ usage: |
 
   Here is one paragraph from our site so the voice matches:
   [paste a real paragraph]
-related_skills: [humanizer, avoid-ai-writing, copy-editing, seo-audit]
+related_skills: [humanizer, copy-editing, claude-seo]
 skill_file: |
   ---
   name: human-article-writer

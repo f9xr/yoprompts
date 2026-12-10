@@ -19,3 +19,7 @@ Skill Creator walks through the authoring loop instead of generating a file and 
 The review step produces qualitative output and a quantitative benchmark with pass rate, time, and token deltas. Feedback then drives the next revision, and the loop repeats until the skill holds up beyond the original examples.
 
 It also includes a separate description optimization pass, since the front matter description is the main trigger for whether an agent reaches for a skill at all.
+
+The scoping rules come first. One job per skill: a file that covers triage, review and release triggers at the wrong time and gives vague instructions when it does load. The description says when to use the skill, the body says what to do, in that order. A SKILL.md has two readers to satisfy, the model that decides whether to load it and the model that follows it.
+
+The same advice covers a skill that misfires or edits one before publishing. The last test is the plainest: does the description match the requests you would actually type?
