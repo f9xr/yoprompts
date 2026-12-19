@@ -80,6 +80,7 @@ SKIP_TAGS = {
 SKIP_IDS = {
     "related-title", "related-skills-title", "related-mcp-title",
     "related-category-title", "related-files-title",
+    "project-meta-title",
     "use-cases-title", "features-title", "comments-title",
 }
 SKIP_CLASSES = {

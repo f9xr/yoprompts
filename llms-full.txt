@@ -20877,13 +20877,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -21507,13 +21500,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 14k
-Forks 570
-Last commit6 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -21624,13 +21610,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -21740,13 +21719,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -22253,13 +22225,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -22369,13 +22334,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -22489,13 +22447,6 @@ here. Open the file on GitHub to browse every skill in the bundle.
 Fetching README.md from GitHub...
 ```
 
-#### Project
-
-Stars 36k
-Forks 4656
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -22606,13 +22557,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -23079,13 +23023,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 4.9k
-Forks 1052
-Last commit2 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -23526,13 +23463,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -23642,13 +23572,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -23757,13 +23680,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -24975,13 +24891,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -25088,13 +24997,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 66k
-Forks 3968
-Last commit5 days ago
-View repository
 
 FAQ
 
@@ -25342,13 +25244,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -25459,13 +25354,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -25575,13 +25463,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -26225,13 +26106,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -26515,13 +26389,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 18k
-Forks 1447
-Last commit1 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -26787,13 +26654,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 44k
-Forks 3950
-Last commit2 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -26903,13 +26763,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -27018,13 +26871,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 4.9k
-Forks 1052
-Last commit2 months ago
-View repository
 
 FAQ
 
@@ -27494,13 +27340,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 81k
-Forks 6460
-Last commit5 days ago
-View repository
 
 FAQ
 
@@ -27982,13 +27821,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -28486,13 +28318,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 18k
-Forks 1447
-Last commit1 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -28606,13 +28431,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 5.4k
-Forks 327
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -28721,13 +28539,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 4.9k
-Forks 1052
-Last commit2 months ago
-View repository
 
 FAQ
 
@@ -29131,13 +28942,6 @@ here. Open the file on GitHub to browse every skill in the bundle.
 Fetching README.md from GitHub...
 ```
 
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -29246,13 +29050,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -30281,13 +30078,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -30558,13 +30348,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -31032,13 +30815,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -31455,13 +31231,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 67k
-Forks 9967
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -31922,13 +31691,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -32037,13 +31799,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
 
 FAQ
 
@@ -32154,13 +31909,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -32269,13 +32017,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
 
 FAQ
 
@@ -32386,13 +32127,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -32677,13 +32411,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -34216,13 +33943,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 2
-Forks 0
-Last commit2 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -34336,13 +34056,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -34452,13 +34165,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -34740,13 +34446,6 @@ here. Open the file on GitHub to browse every skill in the bundle.
 ```
 Fetching README.md from GitHub...
 ```
-
-#### Project
-
-Stars 4.9k
-Forks 1052
-Last commit2 months ago
-View repository
 
 FAQ
 
@@ -35246,13 +34945,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 4.7k
-Forks 308
-Last commit1 months ago
-View repository
 
 FAQ
 
@@ -35758,13 +35450,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -35873,13 +35558,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 130k
-Forks 8807
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -35991,13 +35669,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -36107,13 +35778,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -36437,13 +36101,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 6.9k
-Forks 339
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -36912,13 +36569,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -37224,13 +36874,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -37339,13 +36982,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
 
 FAQ
 
@@ -37457,13 +37093,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -37574,13 +37203,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -37689,13 +37311,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
 
 FAQ
 
@@ -37994,13 +37609,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -38480,13 +38088,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 36k
-Forks 3160
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -38597,13 +38198,6 @@ the instructions and the allowed tools before you install it.
 Fetching SKILL.md from GitHub...
 ```
 
-#### Project
-
-Stars 339k
-Forks 30252
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -38713,13 +38307,6 @@ the instructions and the allowed tools before you install it.
 ```
 Fetching SKILL.md from GitHub...
 ```
-
-#### Project
-
-Stars 209k
-Forks 24424
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -38881,13 +38468,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 456
-Forks 132
-Last commit12 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -38962,13 +38542,6 @@ npx -y @apify/actors-mcp-server
 # environment
 APIFY_TOKEN=your-apify-token
 ```
-
-#### Project
-
-Stars 21k
-Forks 550
-Last commit4 days ago
-View repository
 
 FAQ
 
@@ -39231,13 +38804,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 1.2k
-Forks 84
-Last commit11 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -39308,13 +38874,6 @@ already have.
 ```
 ./toolbox --tools-file tools.yaml
 ```
-
-#### Project
-
-Stars 17k
-Forks 1862
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -39406,13 +38965,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 1.6k
-Forks 247
-Last commit4 days ago
-View repository
 
 FAQ
 
@@ -39507,13 +39059,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 605
-Forks 124
-Last commit1 years ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -39598,13 +39143,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 64k
-Forks 5031
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -39713,13 +39251,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 932
-Forks 217
-Last commit7 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -39802,13 +39333,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 4.5k
-Forks 598
-Last commit1 months ago
-View repository
 
 FAQ
 
@@ -39893,13 +39417,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 10
-Forks 2
-Last commit29 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -39970,13 +39487,6 @@ already have.
 ```
 npx ctx7 setup
 ```
-
-#### Project
-
-Stars 67k
-Forks 3383
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -40064,13 +39574,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 50
-Forks 4
-Last commit1 months ago
-View repository
 
 FAQ
 
@@ -40165,13 +39668,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 3
-Forks 3
-Last commit15 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -40257,13 +39753,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 763
-Forks 100
-Last commit4 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -40334,13 +39823,6 @@ already have.
 ```
 uvx mcp-server-motherduck --db-path /data/warehouse.duckdb
 ```
-
-#### Project
-
-Stars 548
-Forks 93
-Last commit1 months ago
-View repository
 
 FAQ
 
@@ -40418,13 +39900,6 @@ npx -y @elastic/mcp-server-elasticsearch
 ES_URL=https://localhost:9200
 ES_API_KEY=your-api-key
 ```
-
-#### Project
-
-Stars 748
-Forks 166
-Last commit4 days ago
-View repository
 
 FAQ
 
@@ -40509,13 +39984,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 1.5k
-Forks 273
-Last commit4 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -40599,13 +40067,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 5.3k
-Forks 424
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -40676,13 +40137,6 @@ already have.
 ```
 uvx mcp-server-fetch
 ```
-
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
 
 FAQ
 
@@ -40839,13 +40293,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -40937,13 +40384,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 8.0k
-Forks 975
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -41014,13 +40454,6 @@ already have.
 ```
 uvx mcp-server-git --repository /path/to/repo
 ```
-
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
 
 FAQ
 
@@ -41120,13 +40553,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 35k
-Forks 5564
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -41308,13 +40734,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -41405,13 +40824,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 2.4k
-Forks 314
-Last commit9 days ago
-View repository
 
 FAQ
 
@@ -41505,13 +40917,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 3.7k
-Forks 531
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -41683,13 +41088,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 332
-Forks 113
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -41781,13 +41179,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 1.1k
-Forks 77
-Last commit1 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -41872,13 +41263,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 1.6k
-Forks 294
-Last commit11 days ago
-View repository
 
 FAQ
 
@@ -42048,13 +41432,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -42149,13 +41526,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 1.1k
-Forks 303
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -42254,13 +41624,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 999
-Forks 265
-Last commit3 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -42344,13 +41707,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 674
-Forks 138
-Last commit2 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -42433,13 +41789,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 76
-Forks 45
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -42600,13 +41949,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 4.5k
-Forks 509
-Last commit3 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -42685,13 +42027,6 @@ OPENSEARCH_URL=https://localhost:9200
 OPENSEARCH_USERNAME=admin
 OPENSEARCH_PASSWORD=your-password
 ```
-
-#### Project
-
-Stars 162
-Forks 120
-Last commit8 days ago
-View repository
 
 FAQ
 
@@ -42777,13 +42112,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 41k
-Forks 3618
-Last commit3 days ago
-View repository
 
 FAQ
 
@@ -42878,13 +42206,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -42972,13 +42293,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 152
-Forks 28
-Last commit11 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -43061,13 +42375,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 339
-Forks 86
-Last commit15 days ago
-View repository
 
 FAQ
 
@@ -43163,13 +42470,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 1.5k
-Forks 314
-Last commit15 days ago
-View repository
 
 FAQ
 
@@ -43268,13 +42568,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 648
-Forks 132
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -43357,13 +42650,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 207
-Forks 112
-Last commit14 days ago
-View repository
 
 FAQ
 
@@ -43448,13 +42734,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 592
-Forks 97
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -43537,13 +42816,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 999
-Forks 200
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -43629,13 +42901,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
 
 FAQ
 
@@ -43817,13 +43082,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -43990,13 +43248,6 @@ already have.
 snyk mcp -t stdio --profile=lite
 ```
 
-#### Project
-
-Stars 5.7k
-Forks 701
-Last commit2 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -44092,13 +43343,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -44181,13 +43425,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 2.1k
-Forks 409
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -44273,13 +43510,6 @@ already have.
   }
 }
 ```
-
-#### Project
-
-Stars 3.0k
-Forks 471
-Last commit2 days ago
-View repository
 
 FAQ
 
@@ -44370,13 +43600,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 1
-Forks 1
-Last commit2 months ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -44447,13 +43670,6 @@ already have.
 ```
 claude mcp add --transport http tavily https://mcp.tavily.com/mcp
 ```
-
-#### Project
-
-Stars 2.5k
-Forks 314
-Last commit6 days ago
-View repository
 
 FAQ
 
@@ -44558,13 +43774,6 @@ already have.
 }
 ```
 
-#### Project
-
-Stars 1.5k
-Forks 205
-Last commit3 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -44636,13 +43845,6 @@ already have.
 uvx mcp-server-time --local-timezone=Europe/London
 ```
 
-#### Project
-
-Stars 93k
-Forks 12080
-Last commit5 days ago
-View repository
-
 FAQ
 
 #### Frequently asked questions
@@ -44713,13 +43915,6 @@ already have.
 ```
 npx -y @twilio-alpha/mcp ACCOUNT_SID/API_KEY:API_SECRET
 ```
-
-#### Project
-
-Stars 114
-Forks 42
-Last commit10 months ago
-View repository
 
 FAQ
 
@@ -44902,13 +44097,6 @@ that explains the project’s goals in a simple way, and featuring some examples
    ```
 3. Open your browser and go to http://localhost:3000
 ````
-
-#### Project
-
-Stars 26k
-Forks 2037
-Last commit3 months ago
-View repository
 
 ### Ai2 Asta DESIGN.md
 https://f9xr.org/yoprompts/agent-files/ai2-asta-design/
@@ -45491,13 +44679,6 @@ The `button-default-outlined` uses `teal-40` for text and border so it reads aga
 - **Don't** use high-saturation colors for decorative purposes — keep the palette restrained to let content breathe.
 ```
 
-#### Project
-
-Stars 7
-Forks 1
-Last commit3 days ago
-View repository
-
 ### Ant Design AGENTS.md
 https://f9xr.org/yoprompts/agent-files/ant-design-agents/
 
@@ -45821,13 +45002,6 @@ ant-design/
 
 **"以下情况说明本准则生效："** diff 中不必要的改动减少，因过度复杂导致的重写减少，澄清问题发生在实现之前而非犯错之后。
 ````
-
-#### Project
-
-Stars 101k
-Forks 54599
-Last commit2 days ago
-View repository
 
 ### Ant Design DESIGN.md
 https://f9xr.org/yoprompts/agent-files/ant-design-design/
@@ -46185,13 +45359,6 @@ The primary theme configuration entry is `ConfigProvider`'s `theme` prop:
 For custom theme generation, keep Ant Design's interaction structure, density, state feedback, and component semantics first. Then change the smallest necessary seed set: usually `colorPrimary`, status colors, `borderRadius`, `fontFamily`, `fontSize`, and neutral surface bases. Brand pages may look distinct, but forms, tables, navigation, overlays, focus states, and validation feedback should still feel like Ant Design. Avoid generating custom CSS rules that bypass tokens, algorithms, `theme.components`, CSS variables, or extracted static styles; if a theme cannot be expressed through those official layers, treat that as a design-system extension rather than a one-off page style.
 ```
 
-#### Project
-
-Stars 101k
-Forks 54599
-Last commit2 days ago
-View repository
-
 ### Apache Airflow AGENTS.md
 https://f9xr.org/yoprompts/agent-files/airflow-agents/
 
@@ -46470,13 +45637,6 @@ body-only review is the explicit opt-out (`inline:off`).
 - [`contributing-docs/19_execution_api_versioning.rst`](contributing-docs/19_execution_api_versioning.rst)
 ````
 
-#### Project
-
-Stars 48k
-Forks 18608
-Last commit2 days ago
-View repository
-
 ### Astro AGENTS.md
 https://f9xr.org/yoprompts/agent-files/astro-agents/
 
@@ -46672,13 +45832,6 @@ When writing unit tests, read [`reference/unit-testing.md`](./reference/unit-tes
 When a bug works in `astro build` but fails in `astro dev` with errors like `require is not defined`, the root cause is almost always Vite's dep optimizer failing to pre-bundle a CJS dependency. `astro build` uses Vite's Rolldown-based build and handles CJS→ESM reliably. `astro dev` relies on Rolldown's optimizer scan, which is intentionally shallow and will miss deps that are only reachable through non-JS files (like `.astro` components in `node_modules`). The key files are `packages/astro/src/vite-plugin-environment/index.ts` (sets `optimizeDeps.entries`) and `packages/astro/src/core/create-vite.ts` (wires up `vitefu`/`crawlFrameworkPkgs`). For a full deep-dive including a debugging playbook and potential fixes, see [`reference/optimize-deps.md`](./reference/optimize-deps.md).
 ````
 
-#### Project
-
-Stars 65k
-Forks 3995
-Last commit2 days ago
-View repository
-
 ### CLAUDE.md
 https://f9xr.org/yoprompts/agent-files/claude-md/
 
@@ -46740,13 +45893,6 @@ must set no permission mode at all. Do not skip or weaken the check.
 Keep each workflow's `permissions:` block minimal, and never print tokens or
 environment variables in workflow logs.
 ```
-
-#### Project
-
-Stars 159k
-Forks 25166
-Last commit3 days ago
-View repository
 
 ### Cursor Rules
 https://f9xr.org/yoprompts/agent-files/cursor-rules/
@@ -47136,13 +46282,6 @@ Please ensure your contribution is original or properly credited if based on exi
 - [Unblocked MCP](https://getunblocked.com/unblocked-mcp/?utm_source=oss&utm_medium=sponsorship&utm_campaign=awesome-cursorrules) - Team knowledge for Cursor workflows.
 - [Warp](https://go.warp.dev/awesome-cursorrules) - Terminal workflows for coding with multiple AI agents.
 ````
-
-#### Project
-
-Stars 41k
-Forks 3599
-Last commit6 months ago
-View repository
 
 ### DESIGN.md Format Specification
 https://f9xr.org/yoprompts/agent-files/design-md-spec/
@@ -47794,13 +46933,6 @@ When a DESIGN.md consumer encounters content not defined by this spec:
 | Duplicate top-level YAML key | Error; reject the file | `colors` defined in both front matter and a code block |
 `````
 
-#### Project
-
-Stars 30k
-Forks 2382
-Last commit8 days ago
-View repository
-
 ### GEMINI.md
 https://f9xr.org/yoprompts/agent-files/gemini-md/
 
@@ -47918,10 +47050,3 @@ powerful tool for developers.
 - Suggest documentation updates when code changes render existing documentation
   obsolete or incomplete.
 ```
-
-#### Project
-
-Stars 110k
-Forks 15172
-Last commit2 days ago
-View repository
