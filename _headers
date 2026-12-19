@@ -24,3 +24,9 @@
 
 /search.json
   Cache-Control: public, max-age=600
+
+/agent-catalog.json
+  Cache-Control: public, max-age=600
+
+/agent-guide.txt
+  Cache-Control: public, max-age=600

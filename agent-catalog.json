@@ -1,0 +1,161 @@
+---
+layout: null
+permalink: /agent-catalog.json
+sitemap: false
+---
+{%- comment -%}
+  Machine-readable catalog for AI agents that choose their own resources.
+
+  An agent fetches this one file, matches the task against each item's title,
+  summary, tags and category, then opens the chosen item's page for the full
+  prompt text, SKILL.md, MCP config or agent file. Bodies and live star counts
+  are left out so the file stays small enough to read in one request.
+
+  Generated at build time, so counts and links can never drift from the pages.
+{%- endcomment -%}
+{
+  "name": "YoPrompts",
+  "kind": "agent-resource-catalog",
+  "version": "1.0",
+  "description": {{ site.description | strip_newlines | strip | jsonify }},
+  "home": {{ '/' | absolute_url | jsonify }},
+  "guide": {{ '/for-agents/' | absolute_url | jsonify }},
+  "guide_text": {{ '/agent-guide.txt' | absolute_url | jsonify }},
+  "inventory": {{ '/llms.txt' | absolute_url | jsonify }},
+  "full_text": {{ '/llms-full.txt' | absolute_url | jsonify }},
+  "search_index": {{ '/search.json' | absolute_url | jsonify }},
+  "generated_at": {{ site.time | date_to_xmlschema | jsonify }},
+  "selection": {
+    "goal": "Given a user's task, pick the single best resource from this catalog, explain why, and open its page before using or recommending it.",
+    "steps": [
+      "Name the job the user is trying to finish, not the tool or model they mentioned.",
+      "Match the job against each item's title, summary, tags and category. Prefer an exact workflow match over a broad topic match.",
+      "Pick the shelf by how the resource is used: a prompt for a one-off answer, a skill for a repeatable workflow inside a coding agent, an MCP server when the agent needs live access to a system or data, and an agent file when it needs to follow a repository's conventions.",
+      "Open the chosen item's url and read the page before acting. Skills and agent files name the install path and licence. MCP servers include a config_json block. Prompts carry the full prompt text on the page.",
+      "Reply with the pick, its url, one sentence on why it fits, and the install command or config when the item has one. Name one backup only when the fit is close.",
+      "Never invent an item, install command, licence or tool that is not in this catalog or on the fetched page. If nothing fits, say so and point to the closest shelf."
+    ],
+    "reply_format": [
+      "Pick: <title> (<type>)",
+      "Why: <one sentence>",
+      "Get it: <url>",
+      "Install or config: <command or config, if any>"
+    ],
+    "etiquette": "Fetch this catalog once and cache it. Do not crawl every page. Use full_text only when the user asks for a broad comparison or several items."
+  },
+  "shelves": [
+    {
+      "id": "prompt",
+      "name": "Prompts",
+      "count": {{ site.prompts | size }},
+      "url": {{ '/prompts/' | absolute_url | jsonify }},
+      "pick_when": "The user needs one strong answer, draft, review or decision now and will paste the prompt into a chat model or reuse it by hand.",
+      "deliver": "Copy the prompt from the item page and fill its bracketed inputs."
+    },
+    {
+      "id": "skill",
+      "name": "AI agent skills",
+      "count": {{ site.skills | size }},
+      "url": {{ '/ai-agent-skills/' | absolute_url | jsonify }},
+      "pick_when": "The user wants a coding agent such as Claude Code, Codex, Cursor, Copilot or Gemini CLI to repeat a workflow, or needs an installable SKILL.md package.",
+      "deliver": "Use the install command when the item has one, or save the SKILL.md from the page. Check the licence and source."
+    },
+    {
+      "id": "mcp",
+      "name": "MCP servers",
+      "count": {{ site.mcp_servers | size }},
+      "url": {{ '/mcp-server-index/' | absolute_url | jsonify }},
+      "pick_when": "The agent needs live access to an external system, API, database, design tool or data source through the Model Context Protocol.",
+      "deliver": "Merge the config_json block into the MCP client config, restart the client, and check the transport and credentials."
+    },
+    {
+      "id": "agent-file",
+      "name": "Agent files",
+      "count": {{ site.agent_files | size }},
+      "url": {{ '/agent-files/' | absolute_url | jsonify }},
+      "pick_when": "The agent needs the conventions, architecture notes or design rules a real project uses, in the form of an AGENTS.md or DESIGN.md file.",
+      "deliver": "Copy the file from the page or read the publisher's source repository, and adapt paths before installing it."
+    }
+  ],
+  "items": [
+{%- assign first_item = true -%}
+{%- for item in site.prompts -%}
+    {%- unless first_item %},{% endunless -%}{%- assign first_item = false -%}
+    {%- assign item_install = "" %}
+    {
+      "id": {{ item.slug | prepend: "prompt/" | jsonify }},
+      "type": "prompt",
+      "title": {{ item.title | jsonify }},
+      "url": {{ item.url | absolute_url | jsonify }},
+      "summary": {{ item.excerpt | strip_html | strip_newlines | strip | jsonify }},
+      "category": {{ item.category | default: "" | jsonify }},
+      "category_label": {{ item.category_label | default: item.category | default: "" | jsonify }},
+      "difficulty": {{ item.difficulty | default: "" | jsonify }},
+      "tools": {{ item.tools | jsonify }},
+      "tags": {{ item.tags | jsonify }},
+      "related_skills": {{ item.skills | jsonify }},
+      "related_mcp": {{ item.mcp_servers | jsonify }},
+      "install": ""
+    }
+{%- endfor -%}
+{%- for item in site.skills -%}
+    {%- unless first_item %},{% endunless -%}{%- assign first_item = false -%}
+    {%- assign item_install = item.install | default: "" | strip %}
+    {%- if item_install == "" and item.usage contains "npx skills add" %}
+      {%- assign item_install = item.usage | strip %}
+    {%- endif %}
+    {%- if item_install == "" and item.repo_url %}
+      {%- assign rp = item.repo_url | remove: "https://github.com/" | remove: ".git" | split: "/" %}
+      {%- assign item_install = "npx skills add " | append: rp[0] | append: "/" | append: rp[1] | append: "@" | append: item.slug %}
+    {%- endif %}
+    {
+      "id": {{ item.slug | prepend: "skill/" | jsonify }},
+      "type": "skill",
+      "title": {{ item.title | jsonify }},
+      "url": {{ item.url | absolute_url | jsonify }},
+      "summary": {{ item.excerpt | strip_html | strip_newlines | strip | jsonify }},
+      "category": {{ item.category | default: "" | jsonify }},
+      "creator": {{ item.creator | default: "" | jsonify }},
+      "license": {{ item.license | default: "" | jsonify }},
+      "repo": {{ item.repo_url | default: "" | jsonify }},
+      "install": {{ item_install | jsonify }},
+      "usage": {{ item.usage | default: "" | strip | jsonify }},
+      "tags": {{ item.tags | jsonify }},
+      "related_skills": {{ item.related_skills | jsonify }}
+    }
+{%- endfor -%}
+{%- for item in site.mcp_servers -%}
+    {%- unless first_item %},{% endunless -%}{%- assign first_item = false -%}
+    {
+      "id": {{ item.slug | prepend: "mcp/" | jsonify }},
+      "type": "mcp",
+      "title": {{ item.title | jsonify }},
+      "url": {{ item.url | absolute_url | jsonify }},
+      "summary": {{ item.excerpt | strip_html | strip_newlines | strip | jsonify }},
+      "transport": {{ item.transport | default: "local" | jsonify }},
+      "creator": {{ item.creator | default: "" | jsonify }},
+      "license": {{ item.license | default: "" | jsonify }},
+      "repo": {{ item.repo_url | default: "" | jsonify }},
+      "homepage": {{ item.homepage | default: "" | jsonify }},
+      "config_json": {{ item.config | default: "" | strip | jsonify }},
+      "tags": {{ item.tags | jsonify }}
+    }
+{%- endfor -%}
+{%- for item in site.agent_files -%}
+    {%- unless first_item %},{% endunless -%}{%- assign first_item = false -%}
+    {
+      "id": {{ item.slug | prepend: "agent-file/" | jsonify }},
+      "type": "agent-file",
+      "title": {{ item.title | jsonify }},
+      "url": {{ item.url | absolute_url | jsonify }},
+      "summary": {{ item.excerpt | strip_html | strip_newlines | strip | jsonify }},
+      "file_type": {{ item.file_type | default: "" | jsonify }},
+      "source_file": {{ item.source_file | default: "AGENTS.md" | jsonify }},
+      "repo": {{ item.repo_url | default: "" | jsonify }},
+      "creator": {{ item.creator | default: "" | jsonify }},
+      "license": {{ item.license | default: "" | jsonify }},
+      "tags": {{ item.tags | jsonify }}
+    }
+{%- endfor %}
+  ]
+}

@@ -126,6 +126,9 @@ results, an example of the output shape, and an FAQ.
 ## Core
 
 - [Resource catalog]({base}/catalog/): one directory for prompts, skills, MCP servers, and agent files, with prompt and skill category indexes.
+- [For AI agents]({base}/for-agents/): point an agent at the library and let it choose the resource a task needs.
+- [Agent catalog]({base}/agent-catalog.json): every item with title, summary, tags, category and install data, generated from the build.
+- [Agent guide]({base}/agent-guide.txt): the selection protocol and fetch order as plain text.
 - [Full text]({base}/llms-full.txt): this whole library in one file, every entry here with the readable text of its page.
 - [All prompts]({base}/prompts/): searchable and filterable index of the whole library.
 - [AI agent skills]({base}/ai-agent-skills/): installable skills that extend what an AI agent can do.

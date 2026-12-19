@@ -161,6 +161,7 @@ https://f9xr.org/yoprompts/contact/
 https://f9xr.org/yoprompts/cookies/
 https://f9xr.org/yoprompts/cookies/preferences/
 https://f9xr.org/yoprompts/disclaimer/
+https://f9xr.org/yoprompts/for-agents/
 https://f9xr.org/yoprompts/html-sitemap/
 https://f9xr.org/yoprompts/lab/
 https://f9xr.org/yoprompts/mcp-server-index/

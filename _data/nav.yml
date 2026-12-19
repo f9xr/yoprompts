@@ -11,6 +11,8 @@ primary:
     url: /categories/
   - label: Catalog
     url: /catalog/
+  - label: For agents
+    url: /for-agents/
   - label: Skills
     url: /ai-agent-skills/
     bar: true

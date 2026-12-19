@@ -12,6 +12,9 @@ results, an example of the output shape, and an FAQ.
 ## Core
 
 - [Resource catalog](https://f9xr.org/yoprompts/catalog/): one directory for prompts, skills, MCP servers, and agent files, with prompt and skill category indexes.
+- [For AI agents](https://f9xr.org/yoprompts/for-agents/): point an agent at the library and let it choose the resource a task needs.
+- [Agent catalog](https://f9xr.org/yoprompts/agent-catalog.json): every item with title, summary, tags, category and install data, generated from the build.
+- [Agent guide](https://f9xr.org/yoprompts/agent-guide.txt): the selection protocol and fetch order as plain text.
 - [Full text](https://f9xr.org/yoprompts/llms-full.txt): this whole library in one file, every entry here with the readable text of its page.
 - [All prompts](https://f9xr.org/yoprompts/prompts/): searchable and filterable index of the whole library.
 - [AI agent skills](https://f9xr.org/yoprompts/ai-agent-skills/): installable skills that extend what an AI agent can do.

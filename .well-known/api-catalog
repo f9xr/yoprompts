@@ -3,10 +3,13 @@
     {
       "anchor": "https://f9xr.org/yoprompts/",
       "service-doc": [
-        { "href": "https://f9xr.org/yoprompts/resources/", "type": "text/html", "title": "Prompting basics and guides" }
+        { "href": "https://f9xr.org/yoprompts/resources/", "type": "text/html", "title": "Prompting basics and guides" },
+        { "href": "https://f9xr.org/yoprompts/for-agents/", "type": "text/html", "title": "Let an AI agent choose a resource" }
       ],
       "service-desc": [
-        { "href": "https://f9xr.org/yoprompts/llms.txt", "type": "text/plain", "title": "Machine-readable index of the library" }
+        { "href": "https://f9xr.org/yoprompts/llms.txt", "type": "text/plain", "title": "Machine-readable index of the library" },
+        { "href": "https://f9xr.org/yoprompts/agent-guide.txt", "type": "text/plain", "title": "Agent selection guide" },
+        { "href": "https://f9xr.org/yoprompts/agent-catalog.json", "type": "application/json", "title": "Agent resource catalog" }
       ],
       "status": [
         { "href": "https://f9xr.org/yoprompts/sitemap.xml", "type": "application/xml", "title": "Sitemap" }
