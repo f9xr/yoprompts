@@ -8,7 +8,7 @@ excerpt: "Design and ship SEO pages at scale from templates and data feeds, with
 creator: "Corey Haines"
 license: "MIT"
 repo_url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/programmatic-seo"
-tags: [seo, programmatic, templates, scale]
+tags: [seo, templates]
 usage: |
   npx skills add coreyhaines31/marketingskills@programmatic-seo
 ---

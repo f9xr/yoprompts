@@ -8,7 +8,7 @@ excerpt: "A twenty-skill bundle for interface motion and craft: choosing easing 
 creator: "Emil Kowalski"
 license: "MIT"
 repo_url: "https://github.com/emilkowalski/skills"
-tags: [motion, animation, design engineering, ui, interaction]
+tags: [motion, animation, ui]
 usage: |
   Use the emil animate skill to build the enter animation for this dialog,
   then review-animations to check the easing and duration.

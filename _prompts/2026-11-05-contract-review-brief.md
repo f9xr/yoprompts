@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [pricing-and-positioning, fact-check-my-claim, privacy-policy-draft]
 art: workflow
-tags: [contract, legal, risk, negotiation, business, agreements]
+tags: [contract, legal, risk, negotiation, business]
 excerpt: "Reads a commercial contract and returns the deal summary, the clauses that create exposure, and the language to negotiate."
 prompt: |
   You are a commercial contracts reviewer. You read for exposure, not for

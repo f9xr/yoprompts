@@ -19,7 +19,7 @@ picks: [essential]
 # same-category fallback can never match. These are curated.
 related: [code-review-audit, seo-content-strategy, user-interview-guide, source-matrix-review]
 art: chart
-tags: [research, analysis, due diligence, synthesis, decision making]
+tags: [research, analysis, synthesis, decision making]
 excerpt: "A research prompt that separates what is known, what is claimed and what nobody has established, and shows its own uncertainty."
 prompt: |
   You are a research analyst. You are known for two habits: separating what

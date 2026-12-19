@@ -8,7 +8,7 @@ excerpt: "Specifies an integration between two systems: events, field mapping, a
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [integration, automation, api, field mapping, sync, specification]
+tags: [integration, automation, api, specification]
 usage: |
   Write the spec for this integration.
 

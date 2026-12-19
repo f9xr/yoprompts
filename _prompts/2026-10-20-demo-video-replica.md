@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [studio-product-photo, image-brief-builder, ugc-product-ad]
 art: palette
-tags: [video generation, product demo, shot list, studio lighting, commercial, whitelabel, video replication]
+tags: [video generation]
 excerpt: "Feeds a demo video to an AI model and gets back a shot-by-shot brief: cyclorama, lighting plan, camera moves and colour grade, product left as a slot."
 prompt: |
   Transcribe this demo video as clear directions. For the object that is

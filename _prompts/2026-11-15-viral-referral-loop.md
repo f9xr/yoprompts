@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [pricing-and-positioning, viral-welcome-email-sequence]
 art: chart
-tags: [referrals, growth loops, retention, incentives]
+tags: [retention]
 excerpt: "Models the economics of a referral programme before writing a word of copy, so you find out it cannot work on paper instead of after launch."
 prompt: |
   You are a growth engineer who has shipped four referral programmes and

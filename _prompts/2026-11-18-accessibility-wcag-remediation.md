@@ -13,7 +13,7 @@ picks: []
 related: [accessibility-audit-prompt, website-code-audit, core-web-vitals-audit]
 skills: [accessibility-audit, frontend-design]
 art: workflow
-tags: [accessibility, wcag, a11y, frontend, remediation, keyboard]
+tags: [accessibility, wcag, a11y, frontend, keyboard]
 excerpt: "Groups accessibility findings into root causes, separates blockers from polish, and writes a fix plan with code-level guidance and a retest step."
 prompt: |
   You are a frontend engineer who fixes accessibility defects rather than

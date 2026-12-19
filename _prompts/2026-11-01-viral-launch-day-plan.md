@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-product-launch-post, viral-ad-angle-matrix, viral-email-subject-lines]
 art: chart
-tags: [launch, marketing, campaign, planning, social media, email]
+tags: [launch, marketing, planning, social media, email]
 excerpt: "Turns a launch into a seven-day plan with one message, native assets per channel, a single metric, and a clear stop rule."
 prompt: |
   You are a launch editor. You believe most launches fail from too many

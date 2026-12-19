@@ -21,7 +21,6 @@ https://f9xr.org/yoprompts/ai-agent-skills/algorithmic-art/
 https://f9xr.org/yoprompts/ai-agent-skills/analytics-tracking-plan/
 https://f9xr.org/yoprompts/ai-agent-skills/api-contract-review/
 https://f9xr.org/yoprompts/ai-agent-skills/api-docs-writer/
-https://f9xr.org/yoprompts/ai-agent-skills/avoid-ai-writing/
 https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/
 https://f9xr.org/yoprompts/ai-agent-skills/brand-guidelines/
@@ -59,8 +58,11 @@ https://f9xr.org/yoprompts/ai-agent-skills/copy-editing/
 https://f9xr.org/yoprompts/ai-agent-skills/copywriting/
 https://f9xr.org/yoprompts/ai-agent-skills/cro/
 https://f9xr.org/yoprompts/ai-agent-skills/customer-interview-synthesis/
+https://f9xr.org/yoprompts/ai-agent-skills/data-dictionary-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/data-story/
+https://f9xr.org/yoprompts/ai-agent-skills/database-migration-review/
 https://f9xr.org/yoprompts/ai-agent-skills/decision-log-writer/
+https://f9xr.org/yoprompts/ai-agent-skills/dependency-upgrade-review/
 https://f9xr.org/yoprompts/ai-agent-skills/deploy-to-vercel/
 https://f9xr.org/yoprompts/ai-agent-skills/design-engineering-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/design-token-audit/
@@ -72,7 +74,6 @@ https://f9xr.org/yoprompts/ai-agent-skills/email-auth-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/eval-harness-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/executing-plans/
 https://f9xr.org/yoprompts/ai-agent-skills/experiment-design/
-https://f9xr.org/yoprompts/ai-agent-skills/feature-threat-model/
 https://f9xr.org/yoprompts/ai-agent-skills/figma-designer/
 https://f9xr.org/yoprompts/ai-agent-skills/financial-model-review/
 https://f9xr.org/yoprompts/ai-agent-skills/find-skills/
@@ -83,6 +84,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/humanizer/
 https://f9xr.org/yoprompts/ai-agent-skills/incident-postmortem/
 https://f9xr.org/yoprompts/ai-agent-skills/integration-spec-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/internal-comms/
+https://f9xr.org/yoprompts/ai-agent-skills/interview-scorecard-builder/
 https://f9xr.org/yoprompts/ai-agent-skills/knowledge-base-builder/
 https://f9xr.org/yoprompts/ai-agent-skills/landing-page-design/
 https://f9xr.org/yoprompts/ai-agent-skills/libraries-dev/
@@ -119,12 +121,9 @@ https://f9xr.org/yoprompts/ai-agent-skills/runbook-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/saas-spend-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/sales-call-coach/
 https://f9xr.org/yoprompts/ai-agent-skills/sales-proposal-writer/
+https://f9xr.org/yoprompts/ai-agent-skills/security-questionnaire-review/
 https://f9xr.org/yoprompts/ai-agent-skills/security-review/
-https://f9xr.org/yoprompts/ai-agent-skills/seo-audit/
 https://f9xr.org/yoprompts/ai-agent-skills/seo-codebase-audit/
-https://f9xr.org/yoprompts/ai-agent-skills/seo-geo/
-https://f9xr.org/yoprompts/ai-agent-skills/seo-local/
-https://f9xr.org/yoprompts/ai-agent-skills/seo-schema/
 https://f9xr.org/yoprompts/ai-agent-skills/skill-creator/
 https://f9xr.org/yoprompts/ai-agent-skills/slack-gif-creator/
 https://f9xr.org/yoprompts/ai-agent-skills/slo-designer/
@@ -143,6 +142,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/transitions-dev/
 https://f9xr.org/yoprompts/ai-agent-skills/unit-economics-review/
 https://f9xr.org/yoprompts/ai-agent-skills/unit-test-writer/
 https://f9xr.org/yoprompts/ai-agent-skills/using-git-worktrees/
+https://f9xr.org/yoprompts/ai-agent-skills/ux-writing-review/
 https://f9xr.org/yoprompts/ai-agent-skills/vercel-cli-with-tokens/
 https://f9xr.org/yoprompts/ai-agent-skills/vercel-optimize/
 https://f9xr.org/yoprompts/ai-agent-skills/verification-before-completion/
@@ -154,7 +154,6 @@ https://f9xr.org/yoprompts/ai-agent-skills/webhook-reliability-review/
 https://f9xr.org/yoprompts/ai-agent-skills/workflow-automator/
 https://f9xr.org/yoprompts/ai-agent-skills/writing-guidelines/
 https://f9xr.org/yoprompts/ai-agent-skills/writing-plans/
-https://f9xr.org/yoprompts/ai-agent-skills/writing-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/xlsx/
 https://f9xr.org/yoprompts/catalog/
 https://f9xr.org/yoprompts/categories/
@@ -177,6 +176,7 @@ https://f9xr.org/yoprompts/mcp-server-index/chroma/
 https://f9xr.org/yoprompts/mcp-server-index/chrome-devtools/
 https://f9xr.org/yoprompts/mcp-server-index/clickhouse/
 https://f9xr.org/yoprompts/mcp-server-index/cloudflare/
+https://f9xr.org/yoprompts/mcp-server-index/cloudinary/
 https://f9xr.org/yoprompts/mcp-server-index/context7/
 https://f9xr.org/yoprompts/mcp-server-index/datadog/
 https://f9xr.org/yoprompts/mcp-server-index/deepgram/
@@ -196,6 +196,7 @@ https://f9xr.org/yoprompts/mcp-server-index/google-drive/
 https://f9xr.org/yoprompts/mcp-server-index/google-search-console/
 https://f9xr.org/yoprompts/mcp-server-index/grafana/
 https://f9xr.org/yoprompts/mcp-server-index/hubspot/
+https://f9xr.org/yoprompts/mcp-server-index/hugging-face/
 https://f9xr.org/yoprompts/mcp-server-index/inspo/
 https://f9xr.org/yoprompts/mcp-server-index/kubernetes/
 https://f9xr.org/yoprompts/mcp-server-index/linear/
@@ -210,8 +211,11 @@ https://f9xr.org/yoprompts/mcp-server-index/opensearch/
 https://f9xr.org/yoprompts/mcp-server-index/playwright/
 https://f9xr.org/yoprompts/mcp-server-index/postgres/
 https://f9xr.org/yoprompts/mcp-server-index/posthog/
+https://f9xr.org/yoprompts/mcp-server-index/postman/
 https://f9xr.org/yoprompts/mcp-server-index/qdrant/
 https://f9xr.org/yoprompts/mcp-server-index/redis/
+https://f9xr.org/yoprompts/mcp-server-index/render/
+https://f9xr.org/yoprompts/mcp-server-index/resend/
 https://f9xr.org/yoprompts/mcp-server-index/sentry/
 https://f9xr.org/yoprompts/mcp-server-index/sequential-thinking/
 https://f9xr.org/yoprompts/mcp-server-index/shopify/
@@ -233,7 +237,6 @@ https://f9xr.org/yoprompts/prompts/accessibility-audit-prompt/
 https://f9xr.org/yoprompts/prompts/accessibility-wcag-remediation/
 https://f9xr.org/yoprompts/prompts/ai-image-prompt-generator/
 https://f9xr.org/yoprompts/prompts/analytics-event-plan/
-https://f9xr.org/yoprompts/prompts/api-docs-writer/
 https://f9xr.org/yoprompts/prompts/api-rate-limit-design/
 https://f9xr.org/yoprompts/prompts/api-reference-docs/
 https://f9xr.org/yoprompts/prompts/backlink-outreach-system/
@@ -262,15 +265,19 @@ https://f9xr.org/yoprompts/prompts/consistent-character-series/
 https://f9xr.org/yoprompts/prompts/contract-review-brief/
 https://f9xr.org/yoprompts/prompts/core-web-vitals-audit/
 https://f9xr.org/yoprompts/prompts/customer-support-macro-writer/
+https://f9xr.org/yoprompts/prompts/data-dictionary/
 https://f9xr.org/yoprompts/prompts/data-retention-policy/
+https://f9xr.org/yoprompts/prompts/database-migration-review/
 https://f9xr.org/yoprompts/prompts/debug-this-error/
 https://f9xr.org/yoprompts/prompts/decade-reboot-selfie/
 https://f9xr.org/yoprompts/prompts/decision-memo/
 https://f9xr.org/yoprompts/prompts/deep-research-synthesis/
 https://f9xr.org/yoprompts/prompts/demo-video-replica/
+https://f9xr.org/yoprompts/prompts/dependency-upgrade-plan/
 https://f9xr.org/yoprompts/prompts/disposable-camera-party-photo/
 https://f9xr.org/yoprompts/prompts/document-to-deck/
 https://f9xr.org/yoprompts/prompts/email-deliverability-audit/
+https://f9xr.org/yoprompts/prompts/error-message-rewrite/
 https://f9xr.org/yoprompts/prompts/face-rater-female/
 https://f9xr.org/yoprompts/prompts/face-rater-male/
 https://f9xr.org/yoprompts/prompts/face-rater/
@@ -287,6 +294,7 @@ https://f9xr.org/yoprompts/prompts/image-brief-builder/
 https://f9xr.org/yoprompts/prompts/inbox-triage-system/
 https://f9xr.org/yoprompts/prompts/incident-postmortem-prompt/
 https://f9xr.org/yoprompts/prompts/instagram-carousel-planner/
+https://f9xr.org/yoprompts/prompts/interview-scorecard-builder/
 https://f9xr.org/yoprompts/prompts/job-offer-negotiation/
 https://f9xr.org/yoprompts/prompts/landing-page-copy/
 https://f9xr.org/yoprompts/prompts/launch-announcement/
@@ -303,7 +311,6 @@ https://f9xr.org/yoprompts/prompts/one-idea-post-week/
 https://f9xr.org/yoprompts/prompts/performance-review-self-assessment/
 https://f9xr.org/yoprompts/prompts/pitch-deck-teardown/
 https://f9xr.org/yoprompts/prompts/podcast-episode-notes/
-https://f9xr.org/yoprompts/prompts/podcast-show-notes/
 https://f9xr.org/yoprompts/prompts/pricing-and-positioning/
 https://f9xr.org/yoprompts/prompts/pricing-experiment-plan/
 https://f9xr.org/yoprompts/prompts/privacy-policy-draft/
@@ -312,7 +319,6 @@ https://f9xr.org/yoprompts/prompts/professional-headshot/
 https://f9xr.org/yoprompts/prompts/programmatic-seo-pages/
 https://f9xr.org/yoprompts/prompts/promotion-case/
 https://f9xr.org/yoprompts/prompts/prompt-injection-threat-review/
-https://f9xr.org/yoprompts/prompts/prompt-optimizer/
 https://f9xr.org/yoprompts/prompts/prompt-rewrite/
 https://f9xr.org/yoprompts/prompts/pull-request-description/
 https://f9xr.org/yoprompts/prompts/rag-system-design/
@@ -320,6 +326,7 @@ https://f9xr.org/yoprompts/prompts/reference-check-brief/
 https://f9xr.org/yoprompts/prompts/release-notes/
 https://f9xr.org/yoprompts/prompts/resume-roast/
 https://f9xr.org/yoprompts/prompts/scroll-stopping-image/
+https://f9xr.org/yoprompts/prompts/security-questionnaire-response/
 https://f9xr.org/yoprompts/prompts/security-threat-model/
 https://f9xr.org/yoprompts/prompts/seo-blog-outline-ranker/
 https://f9xr.org/yoprompts/prompts/seo-content-strategy/

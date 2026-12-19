@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [linkedin-post-writer, viral-thread-writer, viral-pinterest-pin-system]
 art: workflow
-tags: [instagram, carousel, social media, content planning, saves, viral content]
+tags: [instagram, social media, saves, viral content]
 excerpt: "Turns one idea into an eight-slide carousel with a cover worth tapping, one idea per slide and a final slide worth saving."
 prompt: |
   You are a social designer who plans carousels that people save rather than

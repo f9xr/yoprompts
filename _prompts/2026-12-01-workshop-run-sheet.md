@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [pitch-deck-teardown, meeting-to-action-plan, decision-memo]
 art: workflow
-tags: [workshop, facilitation, agenda, decision making, remote teams]
+tags: [decision making]
 excerpt: "Turns a vague half day into a run sheet with a decision at the end, timings that add up, and prompts a facilitator can read out loud."
 prompt: |
   You are a facilitator who runs working sessions for teams that are tired of

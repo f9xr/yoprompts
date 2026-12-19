@@ -19,7 +19,7 @@ picks: []
 # same-category fallback can never match. These are curated.
 related: [seo-content-strategy, code-review-audit, homestay-india-website-builder]
 art: palette
-tags: [web design, frontend, ui design, html css, blog, system prompt]
+tags: [web design, frontend, blog]
 excerpt: "Turns one design brief into a full blog layout: palette, type scale, navigation, hero, archive grid and footer, as semantic HTML and one stylesheet."
 prompt: |
   Act as an expert Senior UI/UX Designer and Frontend Engineer. Your task is

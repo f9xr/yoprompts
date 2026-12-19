@@ -10,9 +10,9 @@ read_time: 9
 seo:
   type: "WebPage"
 picks: []
-related: [chat-with-your-data, website-code-audit, debug-this-error]
+related: [database-migration-review, chat-with-your-data, website-code-audit, debug-this-error]
 art: chart
-tags: [sql, database, performance, query, indexing, explain plan, data]
+tags: [sql, database, performance, query, indexing, data]
 excerpt: "Reads a slow query and its execution plan, finds the real bottleneck, and returns a safer rewrite with the index and the tradeoff named."
 prompt: |
   You are a database performance engineer. You optimise the execution plan,

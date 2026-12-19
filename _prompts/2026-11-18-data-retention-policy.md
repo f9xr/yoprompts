@@ -13,7 +13,7 @@ picks: []
 related: [privacy-policy-draft, contract-review-brief, api-rate-limit-design]
 skills: [privacy-policy-writer, dpa-review]
 art: workflow
-tags: [privacy, data retention, compliance, policy, gdpr, operations]
+tags: [privacy, compliance, policy, gdpr, operations]
 excerpt: "Maps each data category to a purpose, a retention period, a deletion trigger, and an owner, then flags the gaps that need a legal decision."
 prompt: |
   You are a privacy-minded product operator who has to turn a legal

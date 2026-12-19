@@ -6,7 +6,7 @@ excerpt: "Linear's official remote server for issues, projects, cycles, comments
 creator: "Linear"
 transport: "remote"
 homepage: "https://linear.app/docs/mcp"
-tags: [issues, project management, tickets, planning, linear]
+tags: [issues, project management, planning]
 related: [atlassian, github, slack]
 config: |
   {

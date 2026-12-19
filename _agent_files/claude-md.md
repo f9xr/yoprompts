@@ -10,7 +10,7 @@ creator_url: "https://github.com/anthropics"
 license: "Source-available"
 repo_url: "https://github.com/anthropics/claude-code"
 source_file: "CLAUDE.md"
-tags: [agent instructions, claude code, security, github actions, repository]
+tags: [agent instructions, security, repository]
 related_files: [agents-md, gemini-md, cursor-rules]
 ---
 

@@ -13,7 +13,7 @@ picks: []
 related: [document-to-deck, viral-conference-talk-pitch, demo-video-replica, speaker-notes-builder]
 skills: [writing-guidelines, research-synthesis]
 art: workflow
-tags: [conference talk, presentation, speaker notes, storytelling, outline, public speaking]
+tags: [presentation, speaker notes, storytelling, outline, public speaking]
 excerpt: "Turns a topic and an audience into a talk outline with one argument, a concrete opening, a demo that earns its slot, and speaker notes that fit the time."
 prompt: |
   You are a conference program reviewer who has watched hundreds of talks

@@ -6,7 +6,7 @@ excerpt: "Ahrefs' official remote server for keyword research, backlink profiles
 creator: "Ahrefs"
 transport: "remote"
 homepage: "https://docs.ahrefs.com/docs/mcp/reference/introduction"
-tags: [seo, backlinks, keywords, rank tracking]
+tags: [seo, backlinks]
 related: [google-search-console, firecrawl, exa]
 ---
 

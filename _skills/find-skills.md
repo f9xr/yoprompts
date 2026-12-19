@@ -8,7 +8,7 @@ excerpt: "A meta-skill that teaches an agent to search and install other skills 
 creator: "Vercel Labs"
 license: "MIT"
 repo_url: "https://github.com/vercel-labs/skills/tree/main/skills/find-skills"
-tags: [discovery, installation, meta, productivity]
+tags: [discovery, meta, productivity]
 usage: |
   npx skills add vercel-labs/skills@find-skills
 ---

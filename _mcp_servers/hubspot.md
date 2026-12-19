@@ -6,7 +6,7 @@ excerpt: "HubSpot's remote MCP server for reading and updating CRM records, acti
 creator: "HubSpot"
 transport: "remote"
 homepage: "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server"
-tags: [crm, hubspot, sales, marketing, contacts, deals]
+tags: [sales, marketing, deals]
 related: [stripe, shopify, slack]
 config: |
   {

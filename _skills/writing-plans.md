@@ -8,7 +8,7 @@ excerpt: "Turns a spec into an ordered implementation plan with small, verifiabl
 creator: "obra"
 license: "MIT"
 repo_url: "https://github.com/obra/superpowers/tree/main/skills/writing-plans"
-tags: [planning, implementation, specs, project management]
+tags: [planning, project management]
 usage: |
   Use the writing-plans skill on this feature spec. Produce a plan I can hand
   to another session, with a checkpoint after every step.

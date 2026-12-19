@@ -10,7 +10,7 @@ license: "MIT"
 version: "1.0.0"
 spotlight: false
 featured: false
-tags: [writing, editing, ai-slop, audit, quality]
+tags: [writing, editing, audit, quality]
 usage: |
   Scan this draft for AI slop. Do not rewrite yet.
 

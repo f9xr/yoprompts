@@ -8,7 +8,7 @@ excerpt: "Writes help-centre articles and reply macros that solve the problem in
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [support, help-centre, macro, customer, writing]
+tags: [support, help centre, macros, customers, writing]
 usage: |
   Write a help-centre article and a reply macro for this issue.
 

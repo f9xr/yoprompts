@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-x-post-generator, viral-comment-reply-writer, one-idea-post-week]
 art: workflow
-tags: [reddit, community, storytelling, upvotes, social media]
+tags: [community, storytelling, social media]
 excerpt: "Turns one real experience into Reddit posts that fit the subreddit, survive its rules, and invite discussion instead of a removal."
 prompt: |
   You are a longtime Reddit moderator and writer. You know that the fastest

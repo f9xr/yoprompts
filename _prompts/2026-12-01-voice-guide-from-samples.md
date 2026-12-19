@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [line-edit-pass, humanize-ai-text, customer-support-macro-writer]
 art: workflow
-tags: [voice, tone, style guide, brand writing, editing]
+tags: [voice, tone, style guide, editing]
 excerpt: "Reads a handful of writing samples, finds the moves that actually repeat, and turns them into a one screen voice guide a teammate can follow."
 prompt: |
   You are an editor who builds house style guides for teams that write a lot

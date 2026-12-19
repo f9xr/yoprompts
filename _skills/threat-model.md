@@ -4,11 +4,11 @@ title_tag: "Threat Model — AI agent skill for Security"
 slug: threat-model
 category: security
 date: 2026-11-12
-excerpt: "Builds a short, usable threat model for a feature or system: assets, actors, trust boundaries, the handful of threats that matter, the cheapest control for each, and the owner of every risk you accept."
+excerpt: "Build a short, usable threat model: assets, actors, trust boundaries, the threats that matter, the cheapest control for each, and who owns every accepted risk."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [security, threat modelling, architecture, trust boundaries, risk, design]
+tags: [security, architecture, risk, design]
 usage: |
   Threat model this feature. Name the assets, the actors, and where
   trust changes. List the threats that are actually reachable, rank
@@ -17,7 +17,7 @@ usage: |
 
   Feature or architecture:
   [paste the design, data flow, or diagram description]
-related_skills: [security-review, agent-permissions-audit, privacy-policy-writer]
+related_skills: [security-questionnaire-review, security-review, agent-permissions-audit, privacy-policy-writer]
 skill_file: |
   ---
   name: threat-model

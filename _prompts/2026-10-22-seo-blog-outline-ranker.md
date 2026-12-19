@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [seo-content-strategy, programmatic-seo-pages, viral-faq-page-builder]
 art: workflow
-tags: [seo, blog, outline, content, ranking]
+tags: [seo, blog, outline, content]
 excerpt: "Builds blog outlines designed to rank in search results."
 description: "Build a search-intent-led blog outline with title tag, meta description, H2/H3 structure, key points, and internal link ideas designed to rank."
 prompt: |

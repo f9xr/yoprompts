@@ -9,7 +9,7 @@ excerpt: "Evidence-driven audit of a static repository across 24 SEO pillars, pr
 creator: "F9XR Team"
 license: "MIT"
 repo_url: "https://github.com/f9xr/seo-audit-report-skill"
-tags: [seo, audit, codebase, schema, content]
+tags: [seo, audit, schema, content]
 usage: |
   Audit this repository and write seo_audit_report.md.
   Prioritize fixes by ranking impact per unit of engineering effort.

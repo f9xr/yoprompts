@@ -9,7 +9,7 @@ excerpt: "An interactive guide for writing, testing, and improving SKILL.md file
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
-tags: [meta, skill authoring, evals, productivity]
+tags: [meta, productivity]
 usage: |
   npx skills add anthropics/skills@skill-creator
 ---

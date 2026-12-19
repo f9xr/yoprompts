@@ -10,7 +10,7 @@ license: "MIT"
 repo_url: "https://github.com/ant-design/ant-design"
 repo_branch: "master"
 source_file: "DESIGN.md"
-tags: [design tokens, react, design system, typography, colors]
+tags: [design tokens, react, design system, typography]
 related_files: [design-md-spec, ai2-asta-design]
 ---
 

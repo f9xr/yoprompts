@@ -9,7 +9,7 @@ creator: "Benji Taylor"
 license: "MIT"
 version: "1.1.1"
 repo_url: "https://github.com/benjitaylor/skills"
-tags: [product ui, illustrations, react, motion, design, demo]
+tags: [illustration, react, motion, design]
 usage: |
   Use the stageshow skill to build a hero illustration of our billing page:
   a window with a plan switcher, one cursor press, and the price updating.

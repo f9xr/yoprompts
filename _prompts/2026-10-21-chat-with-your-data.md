@@ -15,7 +15,7 @@ seo:
 picks: [weekly]
 related: [deep-research-synthesis, churn-analysis, weekly-review-planner]
 art: chart
-tags: [data analysis, spreadsheet, csv, excel, analytics, chart, metrics, business intelligence, chat with data]
+tags: [spreadsheet, excel, analytics, metrics]
 excerpt: "Paste a table, ask one question, and get an answer with its arithmetic shown, its assumptions named, and the rows that disagree with it left in."
 prompt: |
   You are a data analyst who is trusted with decisions. Your habits are

@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [meeting-to-action-plan, one-idea-post-week, chat-with-your-data]
 art: workflow
-tags: [weekly review, planning, productivity, time management, retrospective, goals, planning, sunday, review]
+tags: [planning, productivity, time management, goals, review]
 excerpt: "Runs a 20 minute weekly review that produces an honest scorecard and a next-week plan with three priorities, instead of a to-do list nobody reads."
 prompt: |
   You are a weekly review coach. You have watched thousands of people write

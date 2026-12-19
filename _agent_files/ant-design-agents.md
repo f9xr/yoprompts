@@ -10,7 +10,7 @@ license: "MIT"
 repo_url: "https://github.com/ant-design/ant-design"
 repo_branch: "master"
 source_file: "AGENTS.md"
-tags: [react, component library, conventions, pull requests, chinese]
+tags: [react, conventions, pull requests]
 related_files: [airflow-agents, agents-md]
 ---
 

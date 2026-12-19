@@ -375,6 +375,7 @@ layout: default
           <a class="body-sm skill-repo-link" href="https://github.com/{{ repo }}" target="_blank" rel="noopener noreferrer">{{ repo }}</a>
           <div class="skill-repo-stats" data-repo="{{ repo }}">
             <span class="meta-mono">Stars</span>
+            {%- assign star_count = site.data.github_stars.stars[repo] | default: 0 -%}
             <span class="meta-mono skill-stars" data-stars data-repo="{{ repo }}" data-stars-count="{{ star_count }}">
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
               <span data-stars-value>{% include star-count.html repo=repo %}</span>
@@ -487,30 +488,33 @@ layout: default
     return { owner: owner, repo: repo, branch: branch, subpath: subpath };
   }
 
-  function decodeBase64(value) {
-    var binary = atob(value.replace(/\s/g, ''));
-    var bytes = new Uint8Array(binary.length);
-    for (var i = 0; i < binary.length; i += 1) { bytes[i] = binary.charCodeAt(i); }
-    return new TextDecoder('utf-8').decode(bytes);
+  function rawUrl(location, branch, filePath) {
+    return 'https://raw.githubusercontent.com/' + location.owner + '/' + location.repo +
+      '/' + branch + '/' + filePath.split('/').map(encodeURIComponent).join('/');
   }
 
   function fetchSkill(location) {
     var filePath = location.subpath ? location.subpath + '/' + sourceFile : sourceFile;
-    var api = 'https://api.github.com/repos/' + location.owner + '/' + location.repo +
-      '/contents/' + filePath.split('/').map(encodeURIComponent).join('/');
-
-    return fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } })
-      .then(function (response) { return response.ok ? response.json() : null; })
-      .then(function (data) {
-        if (data && data.content) {
-          if (fileLink && data.html_url) { fileLink.href = data.html_url; }
-          return decodeBase64(data.content);
-        }
-        var raw = 'https://raw.githubusercontent.com/' + location.owner + '/' + location.repo + '/' + location.branch + '/' + filePath;
-        return fetch(raw).then(function (response) {
-          return response.ok ? response.text() : null;
-        });
+    if (fileLink) {
+      fileLink.href = 'https://github.com/' + location.owner + '/' + location.repo +
+        '/blob/' + location.branch + '/' + filePath.split('/').map(encodeURIComponent).join('/');
+    }
+    /* raw.githubusercontent.com has no per-IP API quota, so read from there
+       first instead of the rate-limited contents endpoint. Fall back to the
+       repository's default branch (HEAD) when the guessed branch is wrong. */
+    function tryBranch(branch) {
+      return fetch(rawUrl(location, branch, filePath)).then(function (response) {
+        if (response.ok) { return response.text(); }
+        if (branch !== 'main' && branch !== 'master') { return tryBranch('main'); }
+        return null;
       });
+    }
+    return tryBranch(location.branch).then(function (text) {
+      if (text) { return text; }
+      return fetch(rawUrl(location, 'HEAD', filePath)).then(function (response) {
+        return response.ok ? response.text() : null;
+      });
+    });
   }
 
   if (content && content.hasAttribute('data-repo-url')) {

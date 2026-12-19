@@ -8,7 +8,7 @@ excerpt: "Converts notes or a transcript into decisions, owned actions, dates, a
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [meetings, notes, actions, productivity, decisions]
+tags: [meetings, notes, productivity, decisions]
 usage: |
   Use the meeting-to-action skill on this transcript. Give me decisions,
   actions with owners and dates, and the questions we left unresolved.

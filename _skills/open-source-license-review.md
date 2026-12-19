@@ -4,11 +4,11 @@ title_tag: "Open Source License Review — AI agent skill for Legal"
 slug: open-source-license-review
 category: legal
 date: 2026-11-12
-excerpt: "Checks dependency licenses against how the product is distributed, separates copyleft obligations from attribution chores, and names the packages that need a decision."
+excerpt: "Checks dependency licences against how the product ships, separates copyleft obligations from attribution chores, and flags packages that need a decision."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [licensing, open source, compliance, legal, dependencies, copyleft]
+tags: [compliance, legal, dependencies]
 usage: |
   Review these dependencies for license risk.
 

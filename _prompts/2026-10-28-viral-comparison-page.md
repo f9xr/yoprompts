@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [seo-content-strategy, programmatic-seo-pages, landing-page-copy]
 art: workflow
-tags: [comparison page, competitors, seo, positioning, decision page]
+tags: [competitors, seo, positioning]
 excerpt: "Builds an honest comparison page from verified criteria, including who should not buy, so the page earns trust and citations."
 prompt: |
   You are a product marketer who writes comparison pages that sales teams

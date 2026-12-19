@@ -10,10 +10,10 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [promotion-case, okr-draft, weekly-review-planner]
+related: [interview-scorecard-builder, promotion-case, okr-draft, weekly-review-planner]
 skills: []
 art: workflow
-tags: [performance review, self-assessment, career, feedback, goals, writing, manager]
+tags: [career, feedback, goals, writing, manager]
 excerpt: "Turns a year of half-remembered work into a self-assessment that states what you did, what changed, and what you need, without bragging or apologising."
 prompt: |
   You are a manager who has written and read hundreds of performance reviews,

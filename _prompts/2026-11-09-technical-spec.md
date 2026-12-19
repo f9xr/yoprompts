@@ -10,10 +10,10 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [website-code-audit, code-review-audit, rag-system-design]
+related: [dependency-upgrade-plan, website-code-audit, code-review-audit, rag-system-design]
 skills: [prd-writer, api-docs-writer]
 art: workflow
-tags: [technical spec, architecture, engineering, planning, design doc, api]
+tags: [architecture, engineering, planning, api]
 excerpt: "Turns a feature request into a technical spec with goals, non-goals, constraints, alternatives, interfaces, migration, and the risks that decide the design."
 prompt: |
   You are a staff engineer who writes design docs that get read. You know a

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [landing-page-copy, ugc-product-ad, cold-email-writer]
 art: workflow
-tags: [ads, angles, positioning, creative strategy, marketing]
+tags: [positioning, marketing]
 excerpt: "Maps audiences against real buying motives, then produces ad concepts with proof, objections, and a kill list instead of a pile of hooks."
 prompt: |
   You are a direct-response strategist. You do not start with hooks. You

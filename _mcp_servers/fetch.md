@@ -7,7 +7,7 @@ creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"
-tags: [fetch, http, markdown, research]
+tags: [markdown, research]
 related: [filesystem, playwright, time]
 config: |
   uvx mcp-server-fetch

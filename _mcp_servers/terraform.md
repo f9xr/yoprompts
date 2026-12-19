@@ -7,7 +7,7 @@ creator: "HashiCorp"
 license: "MPL-2.0"
 transport: "local"
 repo_url: "https://github.com/hashicorp/terraform-mcp-server"
-tags: [terraform, infrastructure as code, iac, hcp terraform, registry, devops]
+tags: [terraform, iac, devops]
 related: [aws, kubernetes, cloudflare]
 config: |
   {

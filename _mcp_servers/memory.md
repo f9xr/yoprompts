@@ -7,7 +7,7 @@ creator: "Anthropic"
 license: "Other"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
-tags: [memory, knowledge graph, persistence, context]
+tags: [memory, knowledge graph, context]
 related: [qdrant, chroma, sequential-thinking]
 config: |
   {

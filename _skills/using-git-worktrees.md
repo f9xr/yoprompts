@@ -8,7 +8,7 @@ excerpt: "Gives feature work its own checkout so an agent can build and test wit
 creator: "obra"
 license: "MIT"
 repo_url: "https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees"
-tags: [git, worktrees, branches, workflow]
+tags: [git, workflow]
 usage: |
   Use the using-git-worktrees skill to start this feature in an isolated
   checkout, then run the test suite there.

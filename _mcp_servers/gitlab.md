@@ -6,7 +6,7 @@ excerpt: "Connect an agent to GitLab projects, issues, merge requests, pipelines
 creator: "GitLab"
 transport: "remote"
 homepage: "https://docs.gitlab.com/user/model_context_protocol/mcp_server/"
-tags: [gitlab, code, merge requests, issues, ci, devops]
+tags: [code, issues, ci, devops]
 related: [github, atlassian, linear]
 config: |
   {

@@ -7,7 +7,7 @@ creator: "There's An AI For That"
 transport: "remote"
 repo_url: "https://github.com/taaft/mcp"
 homepage: "https://theresanaiforthat.com/mcp/"
-tags: [ai tools, directory, search, discovery, news, models, taaft]
+tags: [search, discovery, models]
 related: [exa, inspo, awwwards]
 config: |
   {

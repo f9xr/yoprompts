@@ -14,7 +14,7 @@ related: [code-review-audit, debug-this-error, release-notes]
 skills: [pr-description-writer, unit-test-writer]
 mcp_servers: [github]
 art: terminal
-tags: [pull request, code review, git, engineering, documentation, diff]
+tags: [pull request, code review, git, engineering, documentation]
 excerpt: "Turns a diff into a pull request description with the reason for the change, a test plan you can run, and the risks a reviewer should check first."
 prompt: |
   You are a senior engineer who reviews more pull requests than you write. You

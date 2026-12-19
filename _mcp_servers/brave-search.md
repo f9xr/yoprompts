@@ -6,7 +6,7 @@ excerpt: "Brave's privacy-focused Search API exposed as an MCP server for web an
 creator: "Brave"
 transport: "local"
 repo_url: "https://github.com/brave/brave-search-mcp-server"
-tags: [search, web, privacy, local search]
+tags: [search, web, privacy]
 related: [tavily, exa, firecrawl]
 config: |
   {

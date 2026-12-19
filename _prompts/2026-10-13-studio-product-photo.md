@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [scroll-stopping-image, image-brief-builder, magazine-still-life]
 art: palette
-tags: [product photography, ecommerce, image generation, shopify, etsy, viral content]
+tags: [product photography, ecommerce, image generation, shopify, viral content]
 excerpt: "Rebuilds a rough product photo as a clean studio shot by fixing light, background and shadow, while keeping the product itself exactly as it is."
 prompt: |
   You are a commercial product photographer who now writes image prompts. You

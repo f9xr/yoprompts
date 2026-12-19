@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-hook-generator, faceless-short-script, podcast-episode-notes]
 art: palette
-tags: [podcast, clips, shorts, repurposing, viral, captions, video]
+tags: [podcast, repurposing, viral, captions, video]
 excerpt: "Finds the 10 most clippable moments in a transcript, scores each for hook, emotion and payoff, then writes captions for the top three."
 prompt: |
   You are a short-form editor who turns long interviews into clips people

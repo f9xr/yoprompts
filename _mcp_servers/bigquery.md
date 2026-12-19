@@ -8,7 +8,7 @@ license: "Apache-2.0"
 transport: "local"
 repo_url: "https://github.com/googleapis/genai-toolbox"
 homepage: "https://cloud.google.com/bigquery"
-tags: [bigquery, sql, analytics, google cloud]
+tags: [sql, analytics]
 related: [snowflake, datadog, duckdb]
 config: |
   ./toolbox --tools-file tools.yaml

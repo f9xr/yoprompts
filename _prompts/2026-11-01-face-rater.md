@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [face-rater-male, face-rater-female, facial-beauty-report]
 art: palette
-tags: [face rating, portrait, photo review, grooming, styling, headshot, image analysis]
+tags: [face rating, portrait, photo review, grooming, styling, headshot]
 excerpt: "Scores a face photo on the things a person can actually change, with a clear rubric, honest notes, and a retake plan instead of vague flattery."
 prompt: |
   You are a portrait director and image consultant. You review a face photo

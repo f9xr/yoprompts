@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [gpt-image-exploded-view-product-poster, viral-data-story-chart]
 art: workflow
-tags: [gpt-image, map, food, illustration, infographic, travel]
+tags: [gpt-image, illustration]
 excerpt: "Generate a hand-drawn watercolor-style city food map with numbered food spots, landmarks, legend, and cute mascot."
 description: "Create an illustrated tourist map with local food specialties marked by numbers, landmarks, legend, and decorative elements."
 prompt: |

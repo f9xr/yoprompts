@@ -1,6 +1,7 @@
 """Validate the built site: front matter integrity, internal links, headings,
 duplicate ids, meta descriptions, JSON-LD, prompt required fields, the
-related-link graph for both the MCP and prompt collections, and that every
+related-link graph for both the MCP and prompt collections, that every
+repository a page links to has a star count in the snapshot, and that every
 desktop-bar entry also exists in the drawer at the same URL.
 
 Run after `jekyll build`:
@@ -20,6 +21,11 @@ default to `main` when the URL names no branch.
 Default-branch lookups use ungh.cc unless GITHUB_TOKEN is set, the same
 no-quota path as scripts/fetch_stars.py. File existence is checked against
 raw.githubusercontent.com, which is not rate limited.
+
+The star snapshot is checked without the network, so it runs on every build:
+a repo_url with no entry in _data/github_stars.json would render a card with
+no count. scripts/fetch_stars.py fails the same way when the repository itself
+returns 404.
 """
 
 import json
@@ -51,6 +57,10 @@ NETWORK_WORKERS = 8
 NETWORK_TIMEOUT = 25
 NETWORK_USER_AGENT = 'yoprompts-check-site (+https://f9xr.org/yoprompts/)'
 GITHUB_URL = re.compile(r'^https?://(?:www\.)?github\.com/([^/]+)/([^/#?]+)(.*)$')
+
+# Written by scripts/fetch_stars.py before the build, so every repository a
+# page links to must be a key here. A missing key renders no star count.
+STAR_SNAPSHOT = os.path.join('_data', 'github_stars.json')
 
 
 def read(path):
@@ -294,6 +304,40 @@ def default_branch(repo, token):
     return None
 
 
+def audit_star_snapshot():
+    """Return every front matter repo_url that has no star count in the snapshot.
+
+    This is offline on purpose: the snapshot is committed, and CI refreshes it
+    just before the build, so a gap means the lookup failed or a new entry was
+    never refreshed. Both would ship a card with "--" instead of a count.
+    """
+    try:
+        with open(STAR_SNAPSHOT, encoding='utf-8') as handle:
+            snapshot = json.load(handle)
+    except (OSError, json.JSONDecodeError) as error:
+        return ['%s: cannot read the star snapshot (%s)' % (STAR_SNAPSHOT, error)]
+    stars = snapshot.get('stars') if isinstance(snapshot, dict) else None
+    if not isinstance(stars, dict) or not stars:
+        return ['%s: the star snapshot has no repository counts' % STAR_SNAPSHOT]
+
+    problems = []
+    for folder in NETWORK_COLLECTIONS:
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith('.md'):
+                continue
+            path = os.path.join(folder, name)
+            fm = front_matter(path)
+            if fm is None:
+                continue
+            parsed = github_parts(scalar_fields(fm).get('repo_url') or '')
+            if parsed and parsed['repo'] not in stars:
+                problems.append('%s: repo_url %s has no entry in %s, so the page shows no star count'
+                                % (path, parsed['repo'], STAR_SNAPSHOT))
+    return problems
+
+
 def reproduced_file(folder, fields, parsed):
     """The file an entry publishes under its licence, if it publishes one.
 
@@ -511,6 +555,8 @@ def main(root, report=False, network=False):
                       for slug, count in sorted(mcp_inbound.items()) if count == 0)
 
     prompt_orphans = sorted(slug for slug, count in prompt_inbound.items() if count == 0)
+
+    errors.extend(audit_star_snapshot())
 
     if network:
         network_problems = audit_network()

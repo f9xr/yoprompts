@@ -8,7 +8,7 @@ excerpt: "Turns a vague bug report into a reproducible case with a severity, a s
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [bugs, triage, engineering, debugging, issues]
+tags: [bug, triage, engineering, debugging, issues]
 usage: |
   Triage this bug report.
 

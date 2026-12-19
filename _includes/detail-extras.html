@@ -127,11 +127,24 @@
   {%- endif -%}
 {%- endif -%}
 {%- if repo != "" %}
-<section class="detail-section" id="project-meta" aria-labelledby="project-meta-title" data-repo-meta data-repo="{{ repo }}">
+{%- assign repo_meta = site.data.github_stars.meta[repo] -%}
+{%- assign repo_forks = repo_meta.forks -%}
+{%- assign repo_pushed = repo_meta.pushed_at -%}
+{%- assign repo_pushed_ts = repo_pushed | date: "%s" | plus: 0 -%}
+{%- assign repo_now_ts = site.time | date: "%s" | plus: 0 -%}
+{%- assign repo_days = repo_now_ts | minus: repo_pushed_ts | divided_by: 86400 -%}
+<section class="detail-section" id="project-meta" aria-labelledby="project-meta-title">
   <h2 class="display-sm detail-section__title" id="project-meta-title">Project</h2>
   <div class="tool-list">
-    <span class="tag-mono">Contributors <span data-meta-field="contributors">--</span></span>
-    <span class="tag-mono">Last commit <span data-meta-field="lastCommit">--</span></span>
+    <span class="tag-mono">Stars {% include star-count.html repo=repo %}</span>
+    <span class="tag-mono">Forks {{ repo_forks | default: "--" }}</span>
+    <span class="tag-mono">Last commit
+      {%- if repo_pushed -%}
+        {%- if repo_days < 1 %}today{% elsif repo_days == 1 %}yesterday{% elsif repo_days < 30 %}{{ repo_days }} days ago{% elsif repo_days < 365 %}{{ repo_days | divided_by: 30 }} months ago{% else %}{{ repo_days | divided_by: 365 }} years ago{% endif -%}
+      {%- else -%}
+        --
+      {%- endif -%}
+    </span>
     <a class="tag-mono tag-mono--accent" href="https://github.com/{{ repo }}" target="_blank" rel="noopener noreferrer">View repository</a>
   </div>
 </section>

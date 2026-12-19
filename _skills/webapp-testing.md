@@ -8,7 +8,7 @@ excerpt: "Drive a local web app with Playwright to verify flows, capture screens
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
-tags: [testing, playwright, browser, frontend, qa]
+tags: [testing, playwright, browser, frontend]
 usage: |
   Use the webapp-testing skill to open http://localhost:3000, sign in with the
   test account, and verify that checkout completes without console errors.

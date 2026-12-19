@@ -8,7 +8,7 @@ license: "Apache-2.0"
 transport: "local"
 repo_url: "https://github.com/opensearch-project/opensearch-mcp-server-py"
 homepage: "https://opensearch.org"
-tags: [search, opensearch, logs, aws]
+tags: [search, logs, aws]
 related: [elasticsearch, grafana, clickhouse]
 config: |
   uvx opensearch-mcp-server-py

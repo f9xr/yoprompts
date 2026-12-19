@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [image-brief-builder, studio-product-photo, ai-image-prompt-generator]
 art: workflow
-tags: [gpt-image, exploded-view, product-diagram, poster, 3d-render]
+tags: [gpt-image, poster]
 excerpt: "Generate a high-tech exploded view diagram poster with labeled components, callouts, and promotional text for VR/headsets or electronics."
 description: "Create a clean, high-tech 3D exploded view product diagram with precise component separation, callouts, and branded header/footer elements."
 prompt: |

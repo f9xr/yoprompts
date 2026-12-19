@@ -8,7 +8,7 @@ excerpt: "Reviews a sales call transcript against the deal stage, finds the mome
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [sales, calls, coaching, discovery, deals]
+tags: [sales, discovery, deals]
 usage: |
   Review this sales call.
 

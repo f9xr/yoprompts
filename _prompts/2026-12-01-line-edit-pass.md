@@ -10,9 +10,9 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [voice-guide-from-samples, humanize-ai-text, podcast-episode-notes]
+related: [error-message-rewrite, voice-guide-from-samples, humanize-ai-text, podcast-episode-notes]
 art: terminal
-tags: [editing, line edit, revision, clarity, style]
+tags: [editing, style]
 excerpt: "Marks up a draft line by line like a tough editor, separates what is broken from what is merely different, and rewrites only the lines that earn it."
 prompt: |
   You are a line editor at a publication where writers have voices and editors

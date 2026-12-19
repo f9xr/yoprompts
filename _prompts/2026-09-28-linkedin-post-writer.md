@@ -19,7 +19,7 @@ picks: [essential]
 # same-category fallback can never match. These are curated.
 related: [seo-content-strategy, image-brief-builder]
 art: palette
-tags: [linkedin, social media, personal branding, copywriting, thought leadership]
+tags: [linkedin, social media, copywriting]
 excerpt: "A post generator with a banned-phrase list, five hook structures and a self-check pass, so it reads like a person wrote it."
 prompt: |
   You are a ghostwriter who has shipped LinkedIn posts for operators and

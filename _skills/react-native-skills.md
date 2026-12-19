@@ -8,7 +8,7 @@ excerpt: "React Native and Expo best practices for list performance, animation, 
 creator: "Vercel"
 license: "MIT"
 repo_url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills"
-tags: [react native, expo, mobile, performance, animation]
+tags: [mobile, performance, animation]
 usage: |
   Use react-native-skills to optimize [screen or list].
 install: |

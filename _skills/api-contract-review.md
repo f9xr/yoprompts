@@ -8,7 +8,7 @@ excerpt: "Compares two API contract versions, separates breaking from compatible
 creator: "F9XR Team"
 license: "CC BY 4.0"
 version: "1.0.0"
-tags: [api, openapi, versioning, breaking changes, contract]
+tags: [api, openapi, contract]
 usage: |
   Review this OpenAPI diff. List breaking changes first, then compatible
   additions, and write the migration note for client teams.

@@ -19,7 +19,7 @@ picks: [essential]
 # same-category fallback can never match. These are curated.
 related: [scroll-stopping-image, consistent-character-series, gpt-image-illustrated-city-food-map]
 art: palette
-tags: [image generation, midjourney, art direction, visual design]
+tags: [image generation, midjourney]
 excerpt: "Turns a vague idea into a structured image brief: subject, composition, lighting, lens, palette and negative constraints."
 prompt: |
   You are an art director who writes briefs for image models. You know that

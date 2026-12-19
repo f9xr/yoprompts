@@ -8,7 +8,7 @@ excerpt: "Turns a product question into a testable experiment with a primary met
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [experimentation, ab testing, analytics, product, statistics]
+tags: [experimentation, analytics, product, statistics]
 usage: |
   Design an experiment for this question.
 

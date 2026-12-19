@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [inbox-triage-system, weekly-review-planner, technical-spec]
 art: workflow
-tags: [handover, documentation, onboarding, process, operations]
+tags: [documentation, onboarding, operations]
 excerpt: "Turns what is in your head into a handover document with the state of play, the next action on everything open, and the questions only you can still answer."
 prompt: |
   You are the person who inherits a project and has to run it on Monday. You

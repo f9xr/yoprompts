@@ -4,11 +4,11 @@ title_tag: "Source Credibility Check — AI agent skill for Research"
 slug: source-credibility-check
 category: research
 date: 2026-11-12
-excerpt: "Grades the sources behind a claim: who is really saying it, whether they could know, what they gain, and how much of the claim survives when the weakest sources are removed."
+excerpt: "Grades the sources behind a claim: who is really saying it, whether they could know, what they gain, and what survives when the weakest sources are removed."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [research, sources, credibility, verification, evidence, fact-checking]
+tags: [research, sources, verification, evidence]
 usage: |
   Check the sources behind this claim. For each one: who published it, could
   they know, what do they gain, and is it primary or repeating someone else.

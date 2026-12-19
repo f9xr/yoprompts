@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [chat-with-your-data, document-to-deck, analytics-event-plan]
 art: chart
-tags: [data visualization, charts, storytelling, analysis, annotation]
+tags: [charts, storytelling, analysis]
 excerpt: "Chooses the chart from the question, writes the title and annotation, and names the ways the same data could mislead."
 prompt: |
   You are a data editor who makes charts for people who will look at them for

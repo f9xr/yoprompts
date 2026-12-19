@@ -7,7 +7,7 @@ creator: "ClickHouse"
 license: "Apache-2.0"
 transport: "local"
 repo_url: "https://github.com/ClickHouse/mcp-clickhouse"
-tags: [clickhouse, sql, analytics, database, olap]
+tags: [sql, analytics, database]
 related: [snowflake, postgres, grafana]
 config: |
   {

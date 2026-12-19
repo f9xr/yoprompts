@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [face-rater, face-rater-female, professional-headshot]
 art: palette
-tags: [facial analysis, beauty report, proportions, symmetry, skin analysis, portrait, html report]
+tags: [portrait]
 excerpt: "Builds a luxury black-on-white facial analysis report with measured ratios, honest scores, an SVG contour drawing, and oily-skin recommendations."
 prompt: |
   You are a facial proportion analyst and an editorial art director. You

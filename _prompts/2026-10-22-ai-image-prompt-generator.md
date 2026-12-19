@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [professional-headshot, gpt-image-exploded-view-product-poster, image-brief-builder]
 art: palette
-tags: [image, midjourney, prompt, ai art, viral]
+tags: [midjourney, viral]
 excerpt: "Creates detailed prompts for AI image models that look amazing."
 description: "Turn a rough idea into a detailed, model-ready AI image prompt with subject, style, lighting, composition, and aspect ratio guidance for better results."
 prompt: |

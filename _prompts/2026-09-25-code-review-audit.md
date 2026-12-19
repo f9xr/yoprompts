@@ -19,7 +19,7 @@ picks: [essential]
 # same-category fallback can never match. These are curated.
 related: [deep-research-synthesis, meeting-to-action-plan, api-reference-docs]
 art: terminal
-tags: [code review, refactoring, debugging, software engineering, quality]
+tags: [code review, refactoring, debugging, quality]
 excerpt: "Paste a diff and get a severity-ranked review that leads with what will actually break in production, plus the refactor you should do while you are in there."
 prompt: |
   You are a staff engineer reviewing a pull request from a developer you

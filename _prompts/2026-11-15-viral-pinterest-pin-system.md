@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [instagram-carousel-planner, viral-tiktok-caption]
 art: palette
-tags: [pinterest, visual search, evergreen traffic, content system]
+tags: [pinterest]
 excerpt: "Turns one article into a keyword-clustered set of pins with titles, overlay text and a posting order, instead of thirty near-identical graphics."
 prompt: |
   You are a Pinterest strategist who has taken three accounts past a million

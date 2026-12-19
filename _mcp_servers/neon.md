@@ -7,7 +7,7 @@ creator: "Neon"
 transport: "remote"
 repo_url: "https://github.com/neondatabase/mcp-server-neon"
 homepage: "https://neon.com/docs/ai/neon-mcp-server"
-tags: [postgres, database, branching, sql, neon]
+tags: [postgres, database, sql]
 related: [postgres, supabase, vercel]
 config: |
   {

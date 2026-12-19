@@ -9,7 +9,7 @@ excerpt: "Strips the tells out of AI-generated prose, from tricolons and hedges 
 creator: "blader"
 license: "MIT"
 repo_url: "https://github.com/blader/humanizer"
-tags: [writing, editing, prose, ai-isms]
+tags: [writing, editing, prose]
 usage: |
   /humanizer [paste your text here]
 

@@ -8,7 +8,7 @@ excerpt: "Builds small animated GIFs sized and paced for Slack emoji and message
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator"
-tags: [slack, gif, animation, emoji, design]
+tags: [slack, animation, design]
 usage: |
   Use the slack-gif-creator skill to turn this simple loop into a 128x128
   animated emoji with a transparent background.

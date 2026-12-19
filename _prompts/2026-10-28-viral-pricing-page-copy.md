@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [pricing-and-positioning, landing-page-copy, viral-objection-handler]
 art: chart
-tags: [pricing, pricing page, conversion, positioning, saas]
+tags: [pricing, conversion, positioning, saas]
 excerpt: "Turns plans and prices into a page that explains who each plan is for, answers the real objections, and makes the next step obvious."
 prompt: |
   You are a pricing page editor. You do not believe a pricing page is a table

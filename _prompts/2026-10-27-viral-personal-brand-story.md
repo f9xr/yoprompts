@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [resume-roast, mock-interview-loop, viral-podcast-guest-pitch]
 art: workflow
-tags: [personal brand, career, storytelling, bio, positioning]
+tags: [personal brand, career, storytelling, positioning]
 excerpt: "Finds the real narrative in a career timeline, then writes a bio, intro, and LinkedIn story without inventing a transformation."
 prompt: |
   You are a career editor who has written bios for engineers, founders,

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-personal-brand-story, mock-interview-loop, document-to-deck]
 art: workflow
-tags: [conference, speaking, cfp, talk pitch, career]
+tags: [career]
 excerpt: "Turns a real lesson into a conference proposal with a clear promise, a 150-word abstract, a timed outline, and an opening that earns the room."
 prompt: |
   You are a conference program reviewer. You read hundreds of proposals and

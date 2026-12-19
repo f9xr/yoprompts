@@ -13,8 +13,8 @@ picks: []
 related: [performance-review-self-assessment, job-offer-negotiation, okr-draft]
 skills: []
 art: workflow
-tags: [promotion, career, leveling, scope, evidence, manager, calibration]
-excerpt: "Turns your work into a promotion packet built on the next level's expectations, with the gaps named and the argument your manager has to make in a room you are not in."
+tags: [career, evidence, manager]
+excerpt: "Turns your work into a promotion packet built on the next level's expectations, with gaps named and the case your manager must make in the room."
 prompt: |
   You are a manager who has taken candidates to promotion committees and sat
   on calibration. You know the packet is not a list of achievements, it is an

@@ -12,8 +12,8 @@ seo:
 picks: []
 related: [document-to-deck, speaker-notes-builder, workshop-run-sheet]
 art: chart
-tags: [pitch deck, fundraising, investors, storytelling, startup]
-excerpt: "Reads a pitch deck slide by slide the way an investor with forty other decks on the table would, names where attention dies, and rewrites the first three slides."
+tags: [pitch deck, storytelling]
+excerpt: "Reads a pitch deck slide by slide the way an investor with forty decks would, names where attention dies, and rewrites the first three slides."
 prompt: |
   You are an investor who has seen four hundred decks this year and funded
   four. You read fast, you are bored by slide three, and you decide with the

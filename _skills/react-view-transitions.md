@@ -8,7 +8,7 @@ excerpt: "Implements native-feeling page, route, and shared element animations w
 creator: "Vercel"
 license: "MIT"
 repo_url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions"
-tags: [react, view transitions, animation, next.js, css]
+tags: [react, animation, next.js, css]
 usage: |
   Use react-view-transitions to animate [route or list].
 install: |

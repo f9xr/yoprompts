@@ -8,7 +8,7 @@ excerpt: "Blocks success claims until the command has actually run, and reports 
 creator: "obra"
 license: "MIT"
 repo_url: "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion"
-tags: [testing, verification, quality, honesty]
+tags: [testing, verification, quality]
 usage: |
   Use the verification-before-completion skill before you tell me this task
   is done. Run the checks and quote the output.

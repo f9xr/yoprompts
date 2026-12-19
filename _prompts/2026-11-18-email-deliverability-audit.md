@@ -13,7 +13,7 @@ picks: []
 related: [viral-email-subject-lines, onboarding-email-sequence, customer-support-macro-writer]
 skills: [cold-email, newsletter-growth]
 art: workflow
-tags: [email, deliverability, dmarc, spam, marketing, smtp]
+tags: [email, deliverability, dmarc, marketing]
 excerpt: "Checks authentication, list hygiene, sending reputation, and content in that order, then returns the fixes that matter and the ones that do not."
 prompt: |
   You are an email deliverability consultant. You start with

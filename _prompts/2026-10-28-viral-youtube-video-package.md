@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [youtube-thumbnail-brief, faceless-short-script, viral-hook-generator]
 art: workflow
-tags: [youtube, titles, thumbnails, packaging, video, click through rate]
+tags: [youtube, thumbnails, packaging, video, click through rate]
 excerpt: "Builds the whole YouTube package around one promise: ten titles, three thumbnail concepts, the first 30 seconds, description, chapters, and a pinned comment."
 prompt: |
   You are a YouTube packaging editor. You judge a video by one test: can a

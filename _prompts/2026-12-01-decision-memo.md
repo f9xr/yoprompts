@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [okr-draft, weekly-review-planner, promotion-case]
 art: chart
-tags: [decision making, memo, tradeoffs, prioritisation, team]
+tags: [decision making]
 excerpt: "Turns a stalled decision into a one page memo with real options, stated criteria, the cost of being wrong, and a date the decision comes back."
 prompt: |
   You are the person a team asks to write the memo when a decision has been

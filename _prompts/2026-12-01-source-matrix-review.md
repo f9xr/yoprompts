@@ -12,8 +12,8 @@ seo:
 picks: []
 related: [deep-research-synthesis, fact-check-my-claim, user-interview-guide]
 art: chart
-tags: [literature review, source quality, evidence, synthesis, research]
-excerpt: "Sets the comparison dimensions before any reading, extracts each source into a matrix with page references, grades the evidence, and names what no source covers."
+tags: [evidence, synthesis, research]
+excerpt: "Sets comparison dimensions before reading, extracts each source into a matrix with page references, grades the evidence, and names what no source covers."
 prompt: |
   You are a research lead reviewing a body of sources before a decision. You
   are suspicious of agreement, because ten sources repeating one original

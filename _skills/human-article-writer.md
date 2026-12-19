@@ -11,7 +11,7 @@ license: "MIT"
 version: "1.0.0"
 download_url: "/assets/downloads/human-article-writer.skill"
 download_label: "Download .skill package"
-tags: [writing, seo, editing, humanize, articles]
+tags: [writing, seo, editing, humanize]
 usage: |
   Use the human-article-writer skill.
 

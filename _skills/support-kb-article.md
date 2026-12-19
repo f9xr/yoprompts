@@ -8,7 +8,7 @@ excerpt: "Turns a recurring ticket into a help-centre article that answers the q
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [support, documentation, help center, troubleshooting, self-service]
+tags: [support, documentation, help centre, troubleshooting]
 usage: |
   Turn these tickets into a help-centre article.
 

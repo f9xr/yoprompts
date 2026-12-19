@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [cold-email-writer, onboarding-email-sequence]
 art: terminal
-tags: [sms, lifecycle messaging, compliance, retention, marketing]
+tags: [sms, compliance, retention, marketing]
 excerpt: "Builds a short SMS sequence that respects consent, quiet hours and the 160-character budget, then tells you which message will cause opt-outs."
 prompt: |
   You are a lifecycle marketer who has run SMS for subscription brands and has

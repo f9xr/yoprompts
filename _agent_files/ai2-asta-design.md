@@ -9,7 +9,7 @@ creator: "Allen Institute for AI"
 license: "Apache-2.0"
 repo_url: "https://github.com/allenai/design/tree/main/asta"
 source_file: "DESIGN.md"
-tags: [design tokens, dark mode, research, typography, color]
+tags: [design tokens, research, typography, color]
 related_files: [design-md-spec, ant-design-design]
 ---
 

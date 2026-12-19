@@ -8,7 +8,7 @@ excerpt: "Extract text and tables from PDFs, fill forms, merge and split files, 
 creator: "Anthropic"
 license: "Source-available"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/pdf"
-tags: [pdf, documents, forms, extraction, tables]
+tags: [pdf, documents, forms, extraction]
 usage: |
   Use the pdf skill to extract every table from report.pdf and return them as
   CSV, then fill the signature fields in form.pdf.

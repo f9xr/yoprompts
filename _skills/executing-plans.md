@@ -8,7 +8,7 @@ excerpt: "Works through an existing implementation plan step by step, verifying 
 creator: "obra"
 license: "MIT"
 repo_url: "https://github.com/obra/superpowers/tree/main/skills/executing-plans"
-tags: [planning, execution, checkpoints, workflow]
+tags: [planning, workflow]
 usage: |
   Use the executing-plans skill on plan.md. Work one step at a time and stop
   if a verification command fails.

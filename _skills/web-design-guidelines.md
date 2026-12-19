@@ -8,7 +8,7 @@ excerpt: "Reviews UI code against more than 100 web interface rules for accessib
 creator: "Vercel"
 license: "MIT"
 repo_url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
-tags: [design, accessibility, ux, audit, frontend]
+tags: [design, accessibility, audit, frontend]
 usage: |
   Use web-design-guidelines to review [file or route].
 install: |

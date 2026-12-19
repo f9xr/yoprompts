@@ -6,7 +6,7 @@ excerpt: "Official hosted Notion server for creating pages, querying databases, 
 creator: "Notion"
 transport: "remote"
 homepage: "https://developers.notion.com/docs/get-started-with-mcp"
-tags: [notes, databases, workspace, collaboration]
+tags: [notes, database, collaboration]
 related: [obsidian, google-drive, airtable]
 ---
 

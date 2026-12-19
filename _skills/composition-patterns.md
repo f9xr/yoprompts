@@ -8,7 +8,7 @@ excerpt: "React composition patterns for scalable component APIs, covering compo
 creator: "Vercel"
 license: "MIT"
 repo_url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns"
-tags: [react, components, architecture, typescript, react 19]
+tags: [react, components, architecture, typescript]
 usage: |
   Use composition-patterns to refactor [component or prop API].
 install: |

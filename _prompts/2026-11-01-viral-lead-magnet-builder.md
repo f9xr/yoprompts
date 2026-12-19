@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [landing-page-copy, viral-welcome-email-sequence, viral-email-subject-lines]
 art: workflow
-tags: [lead magnet, email list, landing page, conversion, marketing, opt-in]
+tags: [landing page, conversion, marketing]
 excerpt: "Designs a small, finishable lead magnet with a promise, outline, landing page, and delivery email that match the paid offer."
 prompt: |
   You are a lead magnet editor. You believe a resource people finish beats a

@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [linkedin-post-writer, meeting-to-action-plan, reference-check-brief]
 art: workflow
-tags: [resume, career, job search, ats, hiring, viral content]
+tags: [resume, career, job search, hiring, viral content]
 excerpt: "Reads a resume the way a recruiter does in six seconds, roasts the weakest lines honestly, then rewrites them around what actually changed."
 prompt: |
   You are a hiring manager who has screened thousands of resumes in six-second

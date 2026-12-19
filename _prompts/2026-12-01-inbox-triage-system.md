@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [weekly-review-planner, handover-notes, meeting-to-action-plan]
 art: workflow
-tags: [inbox, email, triage, focus, time management]
+tags: [email, triage, time management]
 excerpt: "Sorts a messy inbox into five actions, writes the replies that only need one, and names the messages that are actually decisions in disguise."
 prompt: |
   You are an operations lead who handles a hundred messages a day and treats

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-email-subject-lines, viral-lead-magnet-builder, viral-referral-loop]
 art: workflow
-tags: [email, welcome sequence, onboarding, lifecycle, conversion]
+tags: [email, onboarding, lifecycle, conversion]
 excerpt: "Builds a five-email welcome sequence that delivers the signup promise, earns trust with proof, answers the real objection, and asks once."
 prompt: |
   You are a lifecycle email writer. You believe a welcome sequence is a

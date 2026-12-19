@@ -20,7 +20,7 @@ Jekyll drops dot-prefixed paths by default. `_config.yml` now re-includes
 | `/.well-known/oauth-protected-resource` | Declares there are no protected resources or scopes | RFC 9728 |
 | `/auth.md` | Plain-language statement that no authentication is required | auth.md convention |
 | `/llms.txt` | Machine-readable index of the whole library | llms.txt convention |
-| `/feed.xml` | RSS (already present, jekyll-feed) | RSS 2.0 |
+| `/feed.xml` | Atom feed of the latest 30 prompts (Liquid template) | Atom 1.0 |
 | `/sitemap.xml` | All canonical URLs (already present, jekyll-sitemap) | Sitemaps |
 
 ---

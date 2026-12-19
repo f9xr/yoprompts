@@ -8,7 +8,7 @@ license: "MIT"
 transport: "local"
 repo_url: "https://github.com/apify/actors-mcp-server"
 homepage: "https://apify.com"
-tags: [scraping, automation, actors, data]
+tags: [scraping, automation, data]
 related: [firecrawl, exa, twilio]
 config: |
   npx -y @apify/actors-mcp-server

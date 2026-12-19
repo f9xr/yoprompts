@@ -7,7 +7,7 @@ creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
-tags: [files, filesystem, local]
+tags: [files, local]
 related: [obsidian, google-drive, sqlite]
 config: |
   {

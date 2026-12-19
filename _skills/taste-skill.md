@@ -8,7 +8,7 @@ excerpt: "A design-direction skill for landing pages and redesigns that deals a 
 creator: "Leonxlnx"
 license: "MIT"
 repo_url: "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill"
-tags: [design, frontend, landing pages, redesign]
+tags: [design, frontend, landing pages]
 usage: |
   npx skills add Leonxlnx/taste-skill@design-taste-frontend
 ---

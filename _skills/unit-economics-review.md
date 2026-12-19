@@ -8,7 +8,7 @@ excerpt: "Checks CAC, margin, payback, and retention for the definitions that ma
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [unit economics, cac, ltv, payback, margin, finance, saas]
+tags: [unit economics, finance, saas]
 usage: |
   Review these unit economics.
 

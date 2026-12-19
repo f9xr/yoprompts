@@ -19,7 +19,7 @@ picks: [essential]
 # same-category fallback can never match. These are curated.
 related: [deep-research-synthesis, linkedin-post-writer, code-review-audit]
 art: workflow
-tags: [seo, content strategy, keyword research, editorial planning, b2b]
+tags: [seo, content strategy, b2b]
 excerpt: "Turn a business and its existing site into scored topic clusters, a ranked 90-day publishing plan, an internal linking map, and a measurement dashboard."
 prompt: |
   You are a senior SEO strategist who has run content programs for mid-market

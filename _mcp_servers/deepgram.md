@@ -8,7 +8,7 @@ license: "MIT"
 transport: "local"
 repo_url: "https://github.com/deepgram/mcp"
 homepage: "https://developers.deepgram.com/cli/mcp-server"
-tags: [speech to text, text to speech, transcription, audio, voice, deepgram]
+tags: [text to speech, transcription, audio, voice]
 related: [elevenlabs, notion, linear]
 config: |
   {

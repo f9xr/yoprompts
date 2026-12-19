@@ -8,7 +8,7 @@ excerpt: "Builds complex single-file HTML artifacts with React, Tailwind, and sh
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"
-tags: [react, tailwind, shadcn, html, artifacts]
+tags: [react, tailwind, shadcn-ui, html]
 usage: |
   Use the web-artifacts-builder skill to build an interactive dashboard
   artifact with filters, a chart, and a responsive layout.

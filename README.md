@@ -20,6 +20,7 @@ request from scratch.
 - [Adding a guide](#adding-a-guide)
 - [How the front page is assembled](#how-the-front-page-is-assembled)
 - [Validating changes](#validating-changes)
+- [Security headers](#security-headers)
 - [Deploying](#deploying)
 - [Known gaps](#known-gaps)
 
@@ -50,16 +51,18 @@ attributes already in the HTML, so they work instantly and work offline.
 | Generator | Jekyll 3.10.0 (GitHub Pages native) |
 | Layouts / templates | Liquid, custom - **no theme gem** |
 | Styling | One hand-written stylesheet, `assets/css/main.css` |
-| Behaviour | One dependency-free script, `assets/js/main.js` |
-| Content | `_prompts` collection (library) + `_posts` (guides) + `_skills` (AI Agent Skills directory) |
-| Search & filter | Client-side, over `data-*` attributes (Fuse.js for skills) |
-| Fonts | Inter + JetBrains Mono via Google Fonts |
+| Behaviour | Four dependency-free scripts: `clipboard.js`, `main.js`, `enhancements.js`, and `lab.js` on the Lab page |
+| Content | `_prompts`, `_skills`, `_mcp_servers` and `_agent_files` collections |
+| Search & filter | Client-side, over `data-*` attributes plus a build-time `search.json` index |
+| Fonts | Inter + IBM Plex Mono via Google Fonts |
 
-Plugins, all supported on GitHub Pages without a `Gemfile`:
+Plugins, pinned in `Gemfile` so local and CI builds resolve the same versions:
 
 - `jekyll-seo-tag` - canonical URLs, Open Graph, Twitter cards, `WebSite` JSON-LD
-- `jekyll-feed` - `/feed.xml`
 - `jekyll-sitemap` - `/sitemap.xml`
+
+`feed.xml` is a small Liquid template listing the latest 30 prompts, so the
+feed carries entries without needing a posts collection or `jekyll-feed`.
 
 `DESIGN.md` in the repository root is the authoritative design document. Read it before changing
 anything visual.
@@ -76,7 +79,7 @@ matches CI. On a fresh machine:
 winget install RubyInstallerTeam.Ruby.3.2
 # restart the shell, then:
 gem install jekyll -v 3.10.0 --no-document
-gem install jekyll-seo-tag -v 2.8.0 jekyll-feed -v 0.17.0 jekyll-sitemap -v 1.4
+gem install jekyll-seo-tag -v 2.8.0 jekyll-sitemap -v 1.4.0
 jekyll serve
 ```
 
@@ -87,10 +90,10 @@ needs a compiler on Windows. If that fails, install the MSYS2 devkit
 The site then runs at <http://127.0.0.1:4000/yoprompts/> - note the `/yoprompts`
 base path, which comes from `baseurl` in `_config.yml`.
 
-There is no `Gemfile` in this repo, because every plugin used is already on
-GitHub Pages and the site deploys without one. If you want pinned versions for
-local work, add a `Gemfile` and switch to `bundle exec jekyll serve`; Pages
-ignores both.
+`Gemfile` and `Gemfile.lock` pin the same versions CI uses, so
+`bundle exec jekyll serve` and `bundle exec jekyll build` match the workflow.
+GitHub Pages' own build ignores the Gemfile and runs in safe mode, which is why
+`_plugins/` only runs in CI and in local builds (see Deploying).
 
 If you only need the design system and do not want to install Ruby, open the
 generated specimen page instead (see [Validating changes](#validating-changes)).
@@ -117,59 +120,40 @@ has no quotes - `delay="{{ reveal_class }}"` reintroduces the bug.
 comparison only; `and` or `or` fails with
 `Expected end_of_string but found id`. Use a plain Liquid `if` loop instead.
 
-### Before the first deploy
+### Domain and base URL
 
-`_config.yml` currently guesses at the deployment URL:
+The site is live at `https://f9xr.org/yoprompts/`:
 
 ```yaml
-url: "https://f9xr.github.io"
+url: "https://f9xr.org"
 baseurl: "/yoprompts"
 ```
 
-That is the GitHub Pages default for a **project site** at
-`github.com/f9xr/yoprompts`. Correct both values if you are using a custom
-domain, a user/org site, or a different host. Getting this wrong breaks every
-canonical URL, the sitemap, and all Open Graph images.
+`CNAME` at the repository root must contain the same hostname. Change both
+values together, because they drive every canonical URL, the sitemap and all
+Open Graph images.
 
 ---
 
 ## Project structure
 
 ```
-_config.yml              site config, collections, plugin list
-_data/
-  ai_tools.yml           model slugs, labels, and product URLs
-  categories.yml         category slugs, labels, one-line blurbs
-  nav.yml                primary navigation entries
-_includes/
-  archive.html           search + filter axes + prompt grid (shared)
-  brand.html             wordmark and mark
-  copy-button.html       copy control, with the clipboard-failure fallback
-  footer.html            CTA bleed and the floating footer card
-  head.html              meta, fonts, stylesheet
-  header.html            sticky nav + mobile drawer
-  nav-links.html         one nav entry per item, shared by both navs
-  prompt-art.html        inline SVG card artwork, four variants
-  prompt-card.html       the core prompt card unit
-  skill-card.html       the shared skill card for the directory
-  _layouts/
-  default.html           page shell
-  prompt.html            prompt detail layout, incl. JSON-LD
-  skill.html             skill detail layout, install guides, SKILL.md viewer
-  skill-category.html    skill category index layout
+_config.yml              site config, collections, defaults, plugin list
+_data/                   ai_tools, categories, nav, skill_categories, faqs, github_stars
+_includes/               head, header, footer, nav, cards, search, consent, FAQ
+_layouts/                default, prompt, skill, skill-category, mcp-server,
+                         agent-file, tag, prompt-hub, redirect
+_plugins/                tag_pages.rb, skill_risk.rb (local and CI only)
 _prompts/                the prompt library (collection)
 _skills/                 AI Agent Skills collection
-_data/
-  skill_categories.yml   skill taxonomy
-ai-agent-skills/         skills directory, category pages, and per-skill output
-assets/
-  css/main.css           the entire design system
-  img/favicon.svg
-  js/main.js             copy, filter, carousel, drawer, reveals, header auto-hide, skills search/filter/bookmarks
-categories/index.html    category index
-prompts/index.html       full searchable library
+_mcp_servers/            MCP server collection
+_agent_files/            AGENTS.md and DESIGN.md collection
+ai-agent-skills/         skills directory and category pages
+prompts/                 full searchable library
+assets/                  css, js, img, downloads
+scripts/                 check_site.py, refresh_inventories.py, fetch_stars.py,
+                         normalize_tags.py
 index.html               homepage
-404.html
 ```
 
 ### Data files
@@ -190,26 +174,23 @@ an "Open {label}" button on every prompt page that lists it.
 `DESIGN.md` (repository root) defines the whole system. The rules that actually
 constrain day-to-day work:
 
-- **`#fafafa` is the page, `#ffffff` is every card.** Ink `#171717` carries
-  headings, body, primary CTA fills and borders.
-- **Display type is weight 600 with tight negative tracking** (`-2.4px` at the
-  48px hero, `-1.28px` at 32px). Body sits at 400 on neutral tracking.
-- **Two button shapes by context:** marketing CTAs are pills (`100px`), nav and
-  in-app controls are tight 6px squares.
-- **Colour lives in the hero mesh gradient** (cyan, blue, violet, magenta,
-  amber) and small illustration accents. Never as chrome.
-- **Depth is a 1px hairline** (`#ebebeb`) plus, at most, a whisper shadow.
-- **Cards are 12px radius**, 32px interior padding.
-- **Eyebrows are uppercase Geist Mono** at 12px, weight 500.
+- **`#0a0a0a` is the page, `#111111` is every panel.** Ink `#e8e8e8` carries
+  headings and body; ink-muted `#7a7a7a` is metadata.
+- **Display type is weight 400 at monumental scale with negative tracking.**
+  Body sits at 400 on neutral tracking.
+- **Panels are square; every action is a pill.** Surfaces use `0` radius, inline
+  tokens `2px`, buttons `100px`.
+- **Decoration is two things:** wireframe arcs and a dotted grid. The single
+  warm accent, `#f5a623`, marks interaction and nothing else.
+- **Depth is a value step** (canvas, surface, surface-elevated), never a shadow.
 
 `assets/css/main.css` maps these to CSS custom properties in section `01`. Every
 other section references those tokens, so changing a token in `:root` propagates
 everywhere.
 
-The sanctioned fonts are **Geist** and **Geist Mono**; **Inter** and
-**JetBrains Mono** are the documented fallbacks. The dark theme in
-`assets/css/enhancements.css` is an accessibility escape hatch, not a second
-identity: it swaps the ink/canvas pair and keeps every other rule.
+The two families are **Inter** for interface and display text and **IBM Plex
+Mono** for code, both loaded from Google Fonts. There is one dark identity, with
+no light theme and no toggle.
 
 ---
 
@@ -287,26 +268,15 @@ unrequested metadata. That constraint is what makes the output usable.
 
 **No long dashes.** Use plain hyphens. Do not type an em dash (U+2014), an en
 dash (U+2013), a horizontal bar (U+2015), or the matching HTML entities in any
-prompt document, guide, page, or data file. The site is checked for them
-before every push.
+prompt document, guide, page, or data file. Keep them out of anything you add.
 
 ---
 
-## Adding a guide
+## Editing guides
 
-Guides are `_posts/`, dated filenames, and render through `_layouts/post.html`.
-Reading time is derived from the rendered word count, so it cannot drift.
-
-```yaml
----
-title: "How to write better AI prompts"
-description: "One sentence used as the page lede and the meta description."
-tags: [prompting]
-art: workflow
----
-```
-
-`art` is optional and picks the card illustration on the prompt cards.
+Guides are sections of `resources/index.html`, a single page with anchored
+headings (`#prompting-basics`, `#context-files`). Add a section there rather
+than a new file, and link it from `_data/nav.yml` if it deserves a nav entry.
 
 ---
 
@@ -322,7 +292,7 @@ collection, never hardcoded:
 | Essential prompts (4-up) | `picks` contains `essential` |
 | Categories | `_data/categories.yml` |
 | Prompt picks (3-up) | `picks` contains `weekly` |
-| Stories | static - **placeholder quotes, see Known gaps** |
+| Stories | static - checkable claims about what the prompts refuse to do |
 | Brand statement | static |
 | Latest prompts (12) | `_includes/archive.html` with `limit=12` |
 
@@ -385,13 +355,34 @@ None of these scripts are committed, deliberately.
 
 ---
 
+## Security headers
+
+`_headers` carries HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`,
+`Permissions-Policy` and `X-Frame-Options` for hosts that read that file
+(Netlify, Cloudflare Pages). GitHub Pages ignores it and this site is proxied
+through Cloudflare, so copy the same values into a Cloudflare **Transform Rule
+→ Modify Response Header** on the `f9xr.org` zone (or a Worker) for the
+`/yoprompts/*` path. The meta referrer tag in `_includes/head.html` is already
+active on GitHub Pages; the rest only takes effect once the edge rule is set.
+The CSP permits inline scripts because pages ship inline JSON-LD and
+bootstraps, so treat it as a guard against third-party injection, not as a
+nonce-based policy.
+
 ## Deploying
 
-Push to `main`. GitHub Pages builds with Jekyll natively - no CI config, no
-build step, no `Gemfile`.
+Push to `main`. In the repository settings, **Pages → Source** is
+*Deploy from a branch*, branch `main`, directory `/ (root)`, so GitHub Pages
+builds the site itself with Jekyll.
 
-In the repository settings, set **Pages → Source** to *Deploy from a branch*,
-branch `main`, directory `/ (root)`.
+That build runs in safe mode and skips `_plugins/`. Tag hubs
+(`_plugins/tag_pages.rb`) and skill risk grades (`_plugins/skill_risk.rb`)
+therefore exist in local builds and in CI, but not on the deployed site.
+`.github/workflows/site.yml` builds and validates the site yet ships no deploy
+job by default. A guarded deploy job (`upload-pages-artifact` plus
+`deploy-pages`) is now in the workflow behind the repository variable
+`PAGES_DEPLOY=true`; set **Settings → Pages → Source → GitHub Actions** and
+that variable together to switch production to the CI artifact. Until both are
+changed, treat anything produced by `_plugins/` as preview-only.
 
 The custom 404 page works because `404.html` has an explicit
 `permalink: /404.html`.
@@ -404,15 +395,17 @@ Honest list of what is not finished.
 
 **Blocking launch:**
 
-- **`url` and `baseurl` are guesses.** See [Before the first deploy](#before-the-first-deploy).
+- **Production does not run `_plugins/`.** GitHub Pages builds in safe mode, so
+  tag hubs and skill risk grades are missing from the deployed site while CI
+  validates them. See [Deploying](#deploying).
 
 **Not yet built:**
 
 - Guides now live in the resources section; the standalone blog was removed.
 
-`robots.txt` is **not** hand-written: `jekyll-sitemap` generates it from `url`
-and `baseurl`, and it already points at the right sitemap. Changing the domain in
-`_config.yml` is enough.
+`robots.txt` is committed at the repository root and served as a static file.
+It allows everything and points at `sitemap.xml`; `jekyll-sitemap` generates the
+sitemap itself from `url` and `baseurl`.
 
 **Known limitations:**
 
@@ -429,5 +422,3 @@ and `baseurl`, and it already points at the right sitemap. Changing the domain i
   beyond `?q=`.
 - **No auth, no saved prompts, no user accounts.** Static hosting cannot do
   these without a backend.
-- `.kilo/worktrees/sugared-composer/` holds a stale copy of the site from an
-  earlier checkout and has diverged. It is not used and can be deleted.

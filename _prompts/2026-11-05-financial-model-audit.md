@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [pricing-and-positioning, chat-with-your-data, deep-research-synthesis]
 art: chart
-tags: [finance, model, forecast, unit economics, spreadsheet, board]
+tags: [finance, models, forecast, unit economics, spreadsheet]
 excerpt: "Checks a forecast for broken structure, hidden hardcodes, unit errors, and assumptions that fail under a downside case."
 prompt: |
   You are a financial analyst reviewing a model for a board pack. You check

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [debug-this-error, code-review-audit, slo-and-error-budget]
 art: terminal
-tags: [incident, postmortem, reliability, sre, engineering, outage, root cause]
+tags: [incident, postmortem, reliability, sre, engineering, root cause]
 excerpt: "Turns an incident timeline and logs into a blameless postmortem with a causal chain, contributing factors, and owned action items."
 prompt: |
   You are a reliability engineer writing a blameless postmortem. You care about

@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [night-flash-fashion-portrait, decade-reboot-selfie, scroll-stopping-image]
 art: palette
-tags: [image generation, disposable camera, party, flash, nostalgia, film grain, viral content]
+tags: [image generation, film grain, viral content]
 excerpt: "Rebuilds a scene as a late-90s disposable camera snap: blown-out flash, red-eye, motion blur at the edges and colours that came out wrong in the best way."
 prompt: |
   You are the person who always brought a disposable camera to the party, and

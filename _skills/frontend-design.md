@@ -8,7 +8,7 @@ excerpt: "Guides deliberate visual design for new interfaces and redesigns, cove
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
-tags: [design, frontend, ui, typography, layout]
+tags: [design, frontend, ui, typography]
 usage: |
   Use frontend-design to design [screen or component].
 install: |

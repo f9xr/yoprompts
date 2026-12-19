@@ -17,7 +17,7 @@ If an agent can fetch a URL over HTTPS, it can use everything here.
 - `https://f9xr.org/yoprompts/` and every page under it.
 - `https://f9xr.org/yoprompts/sitemap.xml` (all canonical URLs).
 - `https://f9xr.org/yoprompts/llms.txt` (machine-readable index).
-- `https://f9xr.org/yoprompts/feed.xml` (RSS).
+- `https://f9xr.org/yoprompts/feed.xml` (Atom, newest prompts).
 - `https://f9xr.org/yoprompts/.well-known/api-catalog` (RFC 9727 linkset).
 
 ## What is not available

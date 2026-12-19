@@ -4,11 +4,11 @@ title_tag: "PRD Writer — AI agent skill for Business"
 slug: prd-writer
 category: business
 date: 2026-11-04
-excerpt: "Writes a product requirements document that states the problem, the evidence, the non-goals, and the decisions, without pretending the open questions are settled."
+excerpt: "Writes a product requirements document that states the problem, evidence, non-goals, and decisions, without pretending open questions are settled."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [product, prd, requirements, planning, business]
+tags: [product, planning, business]
 usage: |
   Turn this idea into a one-page PRD.
 
@@ -17,7 +17,7 @@ usage: |
 
   Idea and context:
   [paste notes]
-related_skills: [customer-interview-synthesis, meeting-to-action, pricing]
+related_skills: [interview-scorecard-builder, customer-interview-synthesis, meeting-to-action, pricing]
 skill_file: |
   ---
   name: prd-writer

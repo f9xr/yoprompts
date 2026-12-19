@@ -27,7 +27,7 @@ primary:
       - label: Prompting basics
         url: /resources/#prompting-basics
       - label: Guides
-        url: https://f9xr.org/dev9b/tags/ai-tools
+        url: /resources/
       - label: AI Tools Directory
         url: https://f9xr.org/directories/ai-tools.html
       - label: AI Tools

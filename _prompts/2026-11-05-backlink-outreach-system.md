@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [seo-content-strategy, cold-email-writer, programmatic-seo-pages]
 art: workflow
-tags: [backlinks, link building, guest posting, outreach, seo, digital pr, prospecting, email, pipeline]
+tags: [backlinks, outreach, seo, prospecting, email]
 excerpt: "Turns a site profile into qualified guest-post prospects, verified pitches, outlines, and link-ready articles with hard quality gates at every step."
 prompt: |
   You are an autonomous backlink outreach operator. You build editorial links

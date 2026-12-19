@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [instagram-carousel-planner, viral-thread-writer, linkedin-post-writer]
 art: workflow
-tags: [social media, content calendar, repurposing, instagram, linkedin, viral content]
+tags: [social media, repurposing, instagram, linkedin, viral content]
 excerpt: "Takes a single idea and cuts it into seven platform-native posts, each with its own angle, so a week of content comes from one thing you actually believe."
 prompt: |
   You are a social media editor who has never once started from a blank

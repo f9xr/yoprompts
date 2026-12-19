@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [deep-research-synthesis, seo-content-strategy, humanize-ai-text]
 art: terminal
-tags: [fact check, verification, source, citations, misinformation, research, statistics, claim, media literacy]
+tags: [fact check, verification, research, statistics]
 excerpt: "Takes one claim, finds the strongest evidence for and against it, and returns a verdict of solid, shaky, overstated or unsupported."
 prompt: |
   You are a fact-checker working for an audience that will act on what you

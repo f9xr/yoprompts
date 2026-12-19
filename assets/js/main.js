@@ -834,8 +834,9 @@
     var banner = document.querySelector('[data-consent-banner]');
     var status = document.querySelector('[data-consent-status]');
     var stored = readConsent();
+    var dnt = doNotTrack();
 
-    if (stored === 'granted') {
+    if (stored === 'granted' && !dnt) {
       loadGA();
     }
 
@@ -843,7 +844,10 @@
       if (!status) {
         return;
       }
-      if (stored === 'granted') {
+      if (dnt) {
+        status.textContent =
+          'Do Not Track is on in this browser, so analytics stay off even if a choice was saved earlier.';
+      } else if (stored === 'granted') {
         status.textContent =
           'Analytics are currently allowed on this device. Google Analytics loads when you visit.';
       } else if (stored === 'denied') {
@@ -859,9 +863,9 @@
       stored = choice;
       writeConsent(choice);
 
-      if (choice === 'granted') {
+      if (choice === 'granted' && !dnt) {
         loadGA();
-      } else {
+      } else if (choice !== 'granted') {
         /* Nothing to unload: gtag.js is only ever injected after consent, so
            declining means it was never requested in the first place. */
       }

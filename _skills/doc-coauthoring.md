@@ -8,7 +8,7 @@ excerpt: "A structured collaboration workflow for drafting a document with an ag
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
-tags: [writing, collaboration, drafting, review, workflow]
+tags: [writing, collaboration, review, workflow]
 usage: |
   Use the doc-coauthoring skill to help me write a design doc. Start by
   interviewing me for context before drafting anything.

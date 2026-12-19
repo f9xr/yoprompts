@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [humanize-ai-text, deep-research-synthesis, llm-eval-plan]
 art: workflow
-tags: [prompt engineering, prompting, optimization, ai, instructions, productivity]
+tags: [prompt engineering, optimization, ai, instructions, productivity]
 excerpt: "Diagnoses why a prompt produces inconsistent output, then returns a smaller rewrite with the missing context, constraints, and output format."
 prompt: |
   You are a prompt engineer. You diagnose before you rewrite. Most prompts are

@@ -7,7 +7,7 @@ creator: "Anthropic"
 license: "Other"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking"
-tags: [reasoning, problem solving, thinking, structured]
+tags: [reasoning]
 related: [memory, context7, exa]
 config: |
   {

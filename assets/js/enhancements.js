@@ -583,81 +583,6 @@
      GitHub hydration: contributors, last commit, issues
      ------------------------------------------------------------------ */
 
-  function relativeDate(dateString) {
-    if (!dateString) { return 'unknown'; }
-    var then = new Date(dateString).getTime();
-    if (!then) { return 'unknown'; }
-    var days = Math.max(0, Math.round((Date.now() - then) / 86400000));
-    if (days === 0) { return 'today'; }
-    if (days === 1) { return 'yesterday'; }
-    if (days < 30) { return days + ' days ago'; }
-    if (days < 365) { return Math.round(days / 30) + ' months ago'; }
-    return Math.round(days / 365) + ' years ago';
-  }
-
-  function initRepoMeta() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-repo-meta][data-repo]'));
-    if (!nodes.length) { return; }
-
-    var cache = {};
-    try { cache = JSON.parse(window.localStorage.getItem('yop_repo_meta_v1') || '{}'); } catch (error) { cache = {}; }
-    var MAX_AGE = 6 * 60 * 60 * 1000;
-    var now = Date.now();
-
-    function paint(repo, data) {
-      var scope = document.querySelectorAll('[data-repo-meta][data-repo="' + repo + '"]');
-      each(scope, function (node) {
-        each(node.querySelectorAll('[data-meta-field]'), function (field) {
-          var name = field.getAttribute('data-meta-field');
-          if (data[name] !== undefined && data[name] !== null) {
-            field.textContent = data[name];
-          }
-        });
-      });
-    }
-
-    var repos = {};
-    nodes.forEach(function (node) { repos[node.getAttribute('data-repo')] = true; });
-
-    Object.keys(repos).forEach(function (repo) {
-      if (cache[repo] && now - cache[repo].ts < MAX_AGE) { paint(repo, cache[repo].data); }
-    });
-
-    Object.keys(repos).forEach(function (repo) {
-      if (cache[repo] && now - cache[repo].ts < MAX_AGE) { return; }
-
-      var repoRequest = fetch('https://api.github.com/repos/' + repo, { headers: { Accept: 'application/vnd.github+json' } })
-        .then(function (response) { return response.ok ? response.json() : null; })
-        .catch(function () { return null; });
-
-      var contributorRequest = fetch('https://api.github.com/repos/' + repo + '/contributors?per_page=100&anon=1', { headers: { Accept: 'application/vnd.github+json' } })
-        .then(function (response) {
-          if (!response.ok) { return null; }
-          var link = response.headers.get('Link') || '';
-          var match = link.match(/[?&]page=(\d+)>; rel="last"/);
-          if (match) { return Number(match[1]); }
-          return response.json().then(function (list) { return Array.isArray(list) ? list.length : null; });
-        })
-        .catch(function () { return null; });
-
-      Promise.all([repoRequest, contributorRequest]).then(function (results) {
-        var repoData = results[0];
-        var contributors = results[1];
-        if (!repoData) { return; }
-        var data = {
-          contributors: contributors ? String(contributors) : 'n/a',
-          lastCommit: relativeDate(repoData.pushed_at),
-          openIssues: String(repoData.open_issues_count || 0),
-          stars: String(repoData.stargazers_count || 0),
-          forks: String(repoData.forks_count || 0)
-        };
-        cache[repo] = { ts: now, data: data };
-        try { window.localStorage.setItem('yop_repo_meta_v1', JSON.stringify(cache)); } catch (error) {}
-        paint(repo, data);
-      }).catch(function () {});
-    });
-  }
-
   /* ---------------------------------------------------------------------
      Detail-page instruments: token footprint, context gauge, size split,
      security scan, allowed-tools check, markdown render and flow map.
@@ -1100,7 +1025,6 @@
     initPagination();
     initStars();
     initBookmarks();
-    initRepoMeta();
     initShareBoxes();
     initDetailInstruments();
     initCopyTracking();

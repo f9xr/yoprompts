@@ -15,7 +15,7 @@ seo:
 picks: [essential]
 related: [image-brief-builder, scroll-stopping-image]
 art: palette
-tags: [image generation, character design, series, consistency, chatgpt]
+tags: [image generation, consistency, chatgpt]
 excerpt: "Builds a reusable character sheet with fixed facts, then generates scene prompts that repeat those facts verbatim, so a series never drifts."
 prompt: |
   You are a character designer who has to ship the same person twenty times

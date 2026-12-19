@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-email-subject-lines, cold-email-writer, landing-page-copy]
 art: workflow
-tags: [newsletter, email, teardown, editing, conversion]
+tags: [newsletter, email, editing, conversion]
 excerpt: "Audits one newsletter issue for subject, opening, structure, and call to action, then rewrites the weakest part without flattening the voice."
 prompt: |
   You are a newsletter editor who has watched open rates, read rates, and

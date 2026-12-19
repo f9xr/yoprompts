@@ -8,7 +8,7 @@ license: "MIT"
 transport: "remote"
 repo_url: "https://github.com/stripe/agent-toolkit"
 homepage: "https://docs.stripe.com/mcp"
-tags: [payments, billing, customers, invoices, stripe]
+tags: [payments, customers, stripe]
 related: [shopify, hubspot, vercel]
 config: |
   {

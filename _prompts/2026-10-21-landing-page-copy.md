@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [cold-email-writer, seo-content-strategy, viral-app-store-listing]
 art: workflow
-tags: [landing page, copywriting, conversion, saas, headline, offer, cta, signup, marketing, copy]
+tags: [landing page, copywriting, conversion, saas, headline, marketing]
 excerpt: "Writes a landing page from the visitor objection, not the feature list, with one promise per section and a CTA that matches the stage of the visitor."
 prompt: |
   You are a conversion copywriter. You start every page from the visitor's

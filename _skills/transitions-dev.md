@@ -8,7 +8,7 @@ excerpt: "Packages eighteen copy-ready CSS transitions, plus a UI generation rev
 creator: "Jakub Antalik"
 license: "Custom (free use)"
 repo_url: "https://github.com/Jakubantalik/transitions.dev/tree/main/skills/transitions-dev"
-tags: [css, transitions, motion, micro-interactions, animation]
+tags: [css, motion, animation]
 usage: |
   Use the transitions-dev skill to make this card resize smoothly when it
   expands, with the same motion tokens as transitions.dev.

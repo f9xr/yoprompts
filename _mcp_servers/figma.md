@@ -6,7 +6,7 @@ excerpt: "Figma's official server for translating designs to code and extracting
 creator: "Figma"
 transport: "local + remote"
 homepage: "https://help.figma.com/hc/en-us/articles/32132100833559"
-tags: [design, figma, design-to-code, components]
+tags: [design, figma, components]
 related: [inspo, awwwards, playwright]
 ---
 

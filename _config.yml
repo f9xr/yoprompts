@@ -43,7 +43,6 @@ kramdown:
 
 plugins:
   - jekyll-seo-tag
-  - jekyll-feed
   - jekyll-sitemap
 
 collections:
@@ -99,6 +98,14 @@ defaults:
       layout: agent-file
       seo:
         type: WebPage
+  # auth.md is an agent-facing document served as text/markdown. GitHub Pages
+  # enables jekyll-optional-front-matter, which also renders it to auth.html
+  # inside the site chrome; keep that copy out of search and the sitemap.
+  - scope:
+      path: "auth.md"
+    values:
+      sitemap: false
+      noindex: true
 # Jekyll drops dotfiles and anything under them by default, which would remove
 # /.well-known from the build. Agent and crawler discovery documents
 # (security.txt, api-catalog, oauth metadata) live there, so the directory is
@@ -115,6 +122,10 @@ include:
   - "search.json"
 
 exclude:
+  # The design reference is documentation for contributors, not a page. Left in
+  # the build it is rendered to DESIGN.html by jekyll-optional-front-matter on
+  # GitHub Pages and indexed, because that build differs from the local one.
+  - DESIGN.md
   - Gemfile
   - Gemfile.lock
   - vendor

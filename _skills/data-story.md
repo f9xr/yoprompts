@@ -8,7 +8,7 @@ excerpt: "Turns a table or metric into a short narrative with the right chart, a
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [data, analysis, charts, reporting, insights]
+tags: [data, analysis, charts]
 usage: |
   Use the data-story skill on this table. Tell me the one finding that matters,
   the chart that shows it, and the caveat I must mention.
@@ -75,7 +75,7 @@ skill_file: |
 
   A reader should be able to repeat the finding to a colleague, name the
   caveat, and know what to do next without opening the spreadsheet.
-related_skills: [xlsx, research-synthesis, pricing]
+related_skills: [data-dictionary-writer, xlsx, research-synthesis, pricing]
 ---
 
 This skill is built for the moment after the analysis, when the numbers are correct but the explanation is not. It forces one finding, one comparison, and one caveat instead of a dashboard tour.

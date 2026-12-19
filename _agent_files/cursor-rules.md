@@ -10,7 +10,7 @@ creator_url: "https://github.com/PatrickJS"
 license: "CC0-1.0"
 repo_url: "https://github.com/PatrickJS/awesome-cursorrules"
 source_file: "README.md"
-tags: [cursor rules, agent instructions, mdc, framework, collection]
+tags: [agent instructions, framework]
 related_files: [agents-md, claude-md, ant-design-agents]
 ---
 

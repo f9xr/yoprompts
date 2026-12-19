@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [landing-page-copy, seo-content-strategy, backlink-outreach-system]
 art: workflow
-tags: [cold email, outreach, sales, b2b, lead generation, email, copywriting, reply rate, prospecting]
+tags: [cold email, outreach, sales, b2b, email, copywriting, prospecting]
 excerpt: "Writes a short outreach email around one specific observation about the recipient, with a reply path that does not ask for a meeting on line one."
 prompt: |
   You are a founder who sends cold email and reads the replies. You write

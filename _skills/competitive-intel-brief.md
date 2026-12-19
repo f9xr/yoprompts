@@ -8,7 +8,7 @@ excerpt: "Turns public competitor signals into a dated brief that separates what
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [research, competitive analysis, market, intelligence, product, strategy]
+tags: [research, product, strategy]
 usage: |
   Build a competitive intel brief on these companies from public sources. Mark
   every claim as documented, inferred, or unknown, date each fact, and tell me

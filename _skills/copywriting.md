@@ -8,7 +8,7 @@ excerpt: "Writes and rewrites marketing copy for homepages, landing pages, prici
 creator: "Corey Haines"
 license: "MIT"
 repo_url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting"
-tags: [copywriting, marketing, landing pages, headlines, value proposition]
+tags: [copywriting, marketing, landing pages, headline]
 usage: |
   /copywriting [paste the page brief or current copy]
 install: |

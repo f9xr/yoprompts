@@ -8,7 +8,7 @@ excerpt: "Turns a messy discussion into a decision record with the context, the 
 creator: "F9XR Team"
 license: "CC BY 4.0"
 version: "1.0.0"
-tags: [decisions, meetings, documentation, adr, alignment]
+tags: [decisions, meetings, documentation]
 usage: |
   Turn these meeting notes into a decision log entry. Separate what was
   decided from what is still open, and name the owner of each action.

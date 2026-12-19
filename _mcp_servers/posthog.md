@@ -8,7 +8,7 @@ license: "MIT"
 transport: "remote"
 repo_url: "https://github.com/PostHog/mcp"
 homepage: "https://posthog.com/docs/model-context-protocol"
-tags: [analytics, product, feature flags, errors, experiments, posthog]
+tags: [analytics, product, errors]
 related: [sentry, datadog, vercel]
 config: |
   {

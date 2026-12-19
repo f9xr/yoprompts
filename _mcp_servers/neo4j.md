@@ -7,7 +7,7 @@ creator: "Neo4j Labs"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/neo4j-contrib/mcp-neo4j"
-tags: [neo4j, graph database, cypher, knowledge graph, retrieval]
+tags: [knowledge graph, retrieval]
 related: [qdrant, chroma, memory]
 config: |
   {

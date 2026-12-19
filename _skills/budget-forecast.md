@@ -8,7 +8,7 @@ excerpt: "Builds a rolling budget from real drivers, separates committed from di
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [budget, forecast, finance, variance, planning, headcount]
+tags: [budget, forecast, finance, planning]
 usage: |
   Build a 12-month budget forecast from these numbers.
 

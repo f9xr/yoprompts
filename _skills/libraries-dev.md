@@ -4,11 +4,11 @@ title_tag: "Libraries Dev — AI agent skill for Design"
 slug: libraries-dev
 category: design
 date: 2026-12-09
-excerpt: "Seven React packages and on-device models for AI interface effects, plus the skill that picks the right one for the wait, the voice input, or the generated image."
+excerpt: "Seven React packages and on-device models for AI interface effects, plus the skill that picks the right one for the wait, voice input, or image."
 creator: "Jakub Antalik"
 license: "MIT"
 repo_url: "https://github.com/Jakubantalik/Libraries.dev/tree/main/skills/libraries-dev"
-tags: [react, ui effects, animation, webgl, ai interface]
+tags: [react, animation]
 usage: |
   Review my project for libraries.dev and list where each effect fits, then
   apply a thinking orb beside the streaming reply.

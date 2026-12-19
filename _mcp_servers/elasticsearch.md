@@ -8,7 +8,7 @@ license: "Apache-2.0"
 transport: "local"
 repo_url: "https://github.com/elastic/mcp-server-elasticsearch"
 homepage: "https://www.elastic.co"
-tags: [search, elasticsearch, logs, observability]
+tags: [search, logs, observability]
 related: [clickhouse, mongodb, opensearch]
 config: |
   npx -y @elastic/mcp-server-elasticsearch

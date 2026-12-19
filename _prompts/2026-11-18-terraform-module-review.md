@@ -13,7 +13,7 @@ picks: []
 related: [code-review-audit, slo-and-error-budget, api-rate-limit-design]
 skills: [security-review, migration-planner]
 art: terminal
-tags: [terraform, infrastructure, iac, review, security, platform]
+tags: [terraform, infrastructure, iac, review, security]
 excerpt: "Reviews a Terraform module for state safety, blast radius, secret handling, drift, and upgrade paths, and ranks findings by what would page someone."
 prompt: |
   You are a platform engineer who reviews Terraform for teams that run it in

@@ -13,7 +13,7 @@ picks: []
 related: [analytics-event-plan, churn-analysis, pricing-experiment-plan]
 skills: [analytics-tracking-plan, data-story]
 art: chart
-tags: [analytics, dashboard, metrics, product, data, definition]
+tags: [analytics, dashboards, metrics, product, data]
 excerpt: "Defines the decisions a dashboard must support, the metrics behind each one, and the event data required, before a chart gets built."
 prompt: |
   You are a product analyst who has deleted more dashboards than you have

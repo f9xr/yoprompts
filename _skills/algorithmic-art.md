@@ -8,7 +8,7 @@ excerpt: "Creates generative art with p5.js, using seeded randomness, interactiv
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art"
-tags: [generative art, p5.js, creative coding, animation, design]
+tags: [animation, design]
 usage: |
   Use the algorithmic-art skill to build a seeded flow-field piece with three
   sliders for density, speed, and palette.

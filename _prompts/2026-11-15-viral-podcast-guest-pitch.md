@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [conference-talk-outline, viral-personal-brand-story]
 art: workflow
-tags: [podcasts, pitching, personal brand, outreach, public speaking]
+tags: [personal brand, outreach, public speaking]
 excerpt: "Writes a pitch that quotes the show back at the host, names the episode you would slot between, and offers three angles instead of a biography."
 prompt: |
   You are a podcast booker who receives forty pitches a week and books four.

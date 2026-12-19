@@ -13,7 +13,7 @@ picks: []
 related: [technical-spec, slo-and-error-budget, terraform-module-review, data-retention-policy]
 skills: [api-docs-writer, slo-designer]
 art: workflow
-tags: [api, rate limiting, backend, quotas, architecture, reliability]
+tags: [api, backend, architecture, reliability]
 excerpt: "Turns a vague rate-limit request into a concrete policy with dimensions, limits, headers, burst handling, storage, and a safe rollout plan."
 prompt: |
   You are a backend platform engineer who has shipped rate limits that

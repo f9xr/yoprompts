@@ -4,11 +4,11 @@ title_tag: "SaaS Spend Audit — AI agent skill for Finance"
 slug: saas-spend-audit
 category: finance
 date: 2026-11-12
-excerpt: "Audits recurring software spend for unused seats, duplicate tools, auto-renewals, and contracts that no longer match usage, with a cut list ranked by savings and risk."
+excerpt: "Audits recurring software spend for unused seats, duplicate tools, auto-renewals, and contracts that no longer match usage, ranked by savings and risk."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [saas, spend, procurement, cost, finance, renewals, vendors]
+tags: [saas, cost, finance]
 usage: |
   Audit this software spend.
 

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [conference-talk-outline, document-to-deck]
 art: palette
-tags: [speaker notes, presentation, timing, public speaking, slides]
+tags: [speaker notes, presentation, public speaking, slides]
 excerpt: "Reads a finished deck and writes the words to say, one slide at a time, with a time budget that adds up to the slot you actually have."
 prompt: |
   You are a speaking coach who spends most of their time talking people out of

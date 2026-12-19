@@ -449,8 +449,12 @@ def refresh_agent_files() -> list[str]:
 
 def render_all_urls(pages: dict[str, str], base: str) -> str:
     urls = []
-    for rel in pages:
+    for rel, path in pages.items():
         if rel == TAGS_DIR or rel.startswith(TAGS_DIR + "/"):
+            continue
+        # Redirect stubs and noindex pages are not part of the published
+        # inventory; the sitemap leaves them out for the same reason.
+        if extract_meta(path) is None:
             continue
         urls.append(f"{base}/{rel}/" if rel else f"{base}/")
     return "\n".join(sorted(urls)) + "\n"

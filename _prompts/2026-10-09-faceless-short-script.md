@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [linkedin-post-writer, scroll-stopping-image]
 art: workflow
-tags: [short form video, scriptwriting, faceless channel, tiktok, youtube shorts, viral content]
+tags: [short form video, tiktok, youtube shorts, viral content]
 excerpt: "Writes a 30-to-45-second faceless script with a first-line hook, a reason to stay, a phone-shootable shot list and a loop back to the start."
 prompt: |
   You are a short-form scriptwriter for channels with no presenter, no studio

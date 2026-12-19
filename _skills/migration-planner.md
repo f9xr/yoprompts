@@ -8,7 +8,7 @@ excerpt: "Plans a framework, database, or platform migration as reversible steps
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [migration, refactor, rollout, rollback, engineering, database]
+tags: [refactor, engineering, database]
 usage: |
   Plan this migration.
 
@@ -18,7 +18,7 @@ usage: |
 
   What is moving, from what, to what:
   [describe]
-related_skills: [api-docs-writer, unit-test-writer, runbook-writer]
+related_skills: [database-migration-review, api-docs-writer, unit-test-writer, runbook-writer]
 skill_file: |
   ---
   name: migration-planner

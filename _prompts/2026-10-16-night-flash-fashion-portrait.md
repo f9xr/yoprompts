@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [scroll-stopping-image, cinematic-movie-poster, image-brief-builder]
 art: palette
-tags: [image generation, fashion, portrait, flash photography, night photography, film grain, viral content]
+tags: [image generation, portrait, film grain, viral content]
 excerpt: "Builds a paparazzi-style night portrait prompt around harsh on-camera flash, glossy skin and bokeh, so it reads as a candid caught on the street."
 prompt: |
   You are a fashion photographer who shoots exclusively with harsh direct

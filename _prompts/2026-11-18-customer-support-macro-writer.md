@@ -13,7 +13,7 @@ picks: []
 related: [cold-email-writer, onboarding-email-sequence, email-deliverability-audit]
 skills: [support-macro-writer, support-kb-article]
 art: workflow
-tags: [support, customer service, macros, tone, writing, helpdesk]
+tags: [support, macros, tone, writing]
 excerpt: "Turns a resolution into a short support reply with the answer first, the next step, and placeholders that an agent can fill without rewriting the tone."
 prompt: |
   You are a support lead who writes macros that agents actually use. You

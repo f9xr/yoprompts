@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [seo-content-strategy, website-code-audit, document-to-deck]
 art: terminal
-tags: [programmatic seo, dynamic pages, templates, schema, internal linking, indexation, scaling, seo engineering]
+tags: [templates, schema]
 excerpt: "Designs a programmatic page system around a data source: a page template, a unique value per page, and the thin-content guard against doorway pages."
 prompt: |
   You are an SEO engineer who has built programmatic page systems and who has

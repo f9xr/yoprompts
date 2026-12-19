@@ -8,7 +8,7 @@ license: "MIT"
 transport: "remote"
 repo_url: "https://github.com/elevenlabs/elevenlabs-mcp"
 homepage: "https://elevenlabs.io/docs/agents-platform/operate/hosted-mcp"
-tags: [text to speech, voice, audio, transcription, elevenlabs]
+tags: [text to speech, voice, audio, transcription]
 related: [deepgram, slack, notion]
 config: |
   {

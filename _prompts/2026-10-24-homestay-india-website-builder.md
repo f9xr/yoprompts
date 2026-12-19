@@ -15,9 +15,9 @@ seo:
 picks: [essential]
 related: [website-code-audit, technical-spec, seo-content-strategy]
 art: terminal
-tags: [nextjs, typescript, tailwind, shadcn-ui, zod, supabase, razorpay, stripe, resend, payments, webhooks, india, inr, ecommerce, security, accessibility]
-excerpt: "Generate a secure, working Next.js App Router site for an India-based Homestay with INR pricing, dual payment gateways (Razorpay + Stripe), verified webhooks, idempotent order handling, and email flows."
-description: "Build a complete, testable Homestay website with server-authoritative pricing in paise, Razorpay (UPI/cards/netbanking) and Stripe Checkout (international), Resend emails, Supabase orders, Zod validation, honeypot + rate limiting, and hardened webhook verification."
+tags: [next.js, typescript, tailwind, shadcn-ui, supabase, stripe, payments, webhooks, ecommerce, security, accessibility]
+excerpt: "Build a working Next.js Homestay site with INR pricing, Razorpay and Stripe checkout, verified webhooks, idempotent orders, and email flows."
+description: "Build a complete Homestay website with INR pricing, Razorpay and Stripe checkout, email, orders, validation, rate limiting, and verified webhooks."
 prompt: |
   # Role
   You are a principal full-stack engineer specializing in secure e-commerce, Indian payment flows, webhook reliability, and accessibility-first Next.js App Router applications.

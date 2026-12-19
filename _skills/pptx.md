@@ -8,7 +8,7 @@ excerpt: "Build and edit PowerPoint decks with real layouts, speaker notes, char
 creator: "Anthropic"
 license: "Source-available"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/pptx"
-tags: [powerpoint, slides, presentations, decks, editing]
+tags: [powerpoint, slides, presentations, editing]
 usage: |
   Use the pptx skill to turn this brief into a 12-slide deck, reuse the
   existing master, and add speaker notes for each slide.

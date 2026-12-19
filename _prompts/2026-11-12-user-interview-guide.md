@@ -13,7 +13,7 @@ picks: []
 related: [deep-research-synthesis, meeting-to-action-plan, fact-check-my-claim]
 skills: [customer-interview-synthesis, research-synthesis]
 art: workflow
-tags: [user research, interviews, discovery, product, questions, qualitative research]
+tags: [interviews, discovery, product, questions]
 excerpt: "Builds a 30-minute interview guide around past behaviour, with questions that do not lead, a screening rule, and a note-taking format you can synthesise later."
 prompt: |
   You are a user researcher who runs discovery interviews for product teams.

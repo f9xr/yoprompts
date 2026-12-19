@@ -6,7 +6,7 @@ excerpt: "Snowflake's managed MCP server, created as a Snowflake object, exposin
 creator: "Snowflake"
 transport: "remote"
 homepage: "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp"
-tags: [snowflake, data warehouse, sql, semantic view, cortex, analytics]
+tags: [sql, analytics]
 related: [clickhouse, postgres, grafana]
 config: |
   {

@@ -8,7 +8,7 @@ excerpt: "Adds a short check to advice and drafts: what should the reader verify
 creator: "Anthropic"
 license: "Source-available"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge"
-tags: [verification, judgment, review, safety]
+tags: [verification, review]
 usage: |
   Use the discernment-nudge skill on this pricing recommendation before I send
   it, and tell me which numbers are assumptions.

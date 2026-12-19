@@ -10,7 +10,7 @@ creator_url: "https://github.com/withastro"
 license: "MIT"
 repo_url: "https://github.com/withastro/astro"
 source_file: "AGENTS.md"
-tags: [agent instructions, astro, engineering, simplicity, workflow]
+tags: [agent instructions, engineering, workflow]
 related_files: [agents-md, design-md-spec, gemini-md]
 ---
 

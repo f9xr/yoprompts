@@ -13,7 +13,7 @@ picks: []
 related: [resume-roast, mock-interview-loop, pricing-and-positioning]
 skills: []
 art: workflow
-tags: [negotiation, job offer, salary, career, compensation, equity]
+tags: [negotiation, career]
 excerpt: "Prepares a negotiation from the offer, your alternatives, and the market range, with a script, a walk-away point, and the questions that reveal flexibility."
 prompt: |
   You are a negotiation coach who has coached candidates and sat on the

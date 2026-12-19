@@ -8,7 +8,7 @@ excerpt: "Builds production-quality MCP servers in Python or TypeScript, from to
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
-tags: [mcp, model context protocol, api, typescript, python]
+tags: [mcp, api, typescript, python]
 usage: |
   Use mcp-builder to build an MCP server for [API].
 install: |

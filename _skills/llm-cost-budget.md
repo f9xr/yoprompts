@@ -8,7 +8,7 @@ excerpt: "Estimates token cost per feature, models the effect of caching and rou
 creator: "F9XR Team"
 license: "CC BY 4.0"
 version: "1.0.0"
-tags: [llm, cost, tokens, budget, inference]
+tags: [llm, cost, tokens, budget]
 usage: |
   Estimate the monthly cost of this support assistant at 20,000 conversations.
   Show input, output, retries and caching separately, and list the cheapest

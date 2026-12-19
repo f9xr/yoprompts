@@ -8,12 +8,12 @@ excerpt: "Edits existing marketing copy in focused sweeps, removing AI tells, we
 creator: "Corey Haines"
 license: "MIT"
 repo_url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/copy-editing"
-tags: [editing, copywriting, marketing, proofreading, ai tells]
+tags: [editing, copywriting, marketing]
 usage: |
   /copy-editing [paste the copy]
 install: |
   npx skills add coreyhaines31/marketingskills@copy-editing
-related_skills: [human-article-writer, humanizer, writing-guidelines]
+related_skills: [ux-writing-review, human-article-writer, humanizer, writing-guidelines]
 ---
 
 Copy Editing works on copy that already exists. It runs structured sweeps for clarity, voice, proof, risk, and conversion instead of rewriting the whole page from scratch.

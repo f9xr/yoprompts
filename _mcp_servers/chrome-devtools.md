@@ -7,7 +7,7 @@ creator: "Chrome DevTools"
 license: "Apache-2.0"
 transport: "local"
 repo_url: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
-tags: [chrome, browser, debugging, performance, devtools]
+tags: [browser, debugging, performance]
 related: [playwright, firecrawl, sentry]
 config: |
   {

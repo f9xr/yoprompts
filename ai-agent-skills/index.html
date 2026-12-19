@@ -121,7 +121,7 @@ seo:
 </section>
 {%- endif %}
 
-<section class="band band--tight" id="trending-skills" aria-labelledby="trending-skills-title" data-trending>
+<section class="band band--tight" id="trending-skills" aria-labelledby="trending-skills-title" data-trending hidden>
   <div class="container">
     <div class="section-head">
       <div class="section-head__text">
@@ -135,12 +135,7 @@ seo:
       </div>
       <span class="eyebrow-mono eyebrow-mono--muted" data-trending-status>Updated {{ site.data.github_stars.updated | date: "%b %-d, %Y" }}</span>
     </div>
-    <div class="grid grid-3" id="trending-grid">
-      {%- for skill in skills -%}
-        {%- assign delay_class = "reveal--" | append: forloop.index -%}
-        {% include skill-card.html item=skill heading_tag="h3" delay=delay_class %}
-      {%- endfor -%}
-    </div>
+    <div class="grid grid-3" id="trending-grid"></div>
   </div>
 </section>
 
@@ -266,6 +261,25 @@ seo:
   if (!grid) { return; }
 
   var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-skill-card]'));
+  var trendingGrid = document.getElementById('trending-grid');
+  if (trendingGrid && !trendingGrid.querySelector('[data-skill-card]')) {
+    /* Render the trending grid from the cards already in the directory
+       instead of repeating every card in the HTML. Six clones are enough for
+       the "start here" row; the section stays hidden without JavaScript. */
+    function starCount(card) {
+      var node = card.querySelector('[data-stars-count]');
+      var value = node ? parseInt(node.getAttribute('data-stars-count'), 10) : 0;
+      return isNaN(value) ? 0 : value;
+    }
+    cards.slice().sort(function (a, b) { return starCount(b) - starCount(a); }).slice(0, 6).forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.removeAttribute('data-page-item');
+      clone.classList.remove('reveal', 'reveal--1', 'reveal--2', 'reveal--3');
+      trendingGrid.appendChild(clone);
+    });
+    var trendingSection = trendingGrid.closest ? trendingGrid.closest('[data-trending]') : null;
+    if (trendingSection) { trendingSection.hidden = false; }
+  }
   var search = document.getElementById('skill-search');
   var categoryFilter = document.getElementById('skill-category-filter');
   var tagFilter = document.getElementById('skill-tag-filter');

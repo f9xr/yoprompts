@@ -7,7 +7,7 @@ creator: "Amin Forou"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/AminForou/mcp-gsc"
-tags: [seo, search console, google, indexing]
+tags: [seo, google, indexing]
 related: [ahrefs, firecrawl, exa]
 config: |
   {

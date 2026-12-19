@@ -19,7 +19,7 @@ picks: []
 # same-category fallback can never match. These are curated.
 related: [deep-research-synthesis, seo-content-strategy]
 art: workflow
-tags: [meetings, notes, project management, follow-up, summaries]
+tags: [meetings, notes, project management, summaries]
 excerpt: "Converts raw notes into decisions, actions with owners and dates, and open questions, and refuses to invent an owner or a deadline that nobody agreed to."
 prompt: |
   You are a project manager writing the follow-up note nobody wanted to write.

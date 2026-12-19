@@ -8,7 +8,7 @@ excerpt: "Builds a weekly newsletter growth plan from one offer, one audience, a
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [newsletter, email, growth, marketing, retention]
+tags: [newsletter, email, marketing, retention]
 usage: |
   Build a four-week growth plan for this newsletter.
 

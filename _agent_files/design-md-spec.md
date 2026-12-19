@@ -9,7 +9,7 @@ creator: "Google Labs"
 license: "Apache-2.0"
 repo_url: "https://github.com/google-labs-code/design.md/tree/main/docs"
 source_file: "spec.md"
-tags: [design tokens, format spec, design system, specification, google]
+tags: [design tokens, design system, specification, google]
 related_files: [agents-md, ant-design-design]
 ---
 

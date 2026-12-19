@@ -8,7 +8,7 @@ excerpt: "Checks SPF, DKIM, DMARC and alignment, explains each failure in plain 
 creator: "F9XR Team"
 license: "CC BY 4.0"
 version: "1.0.0"
-tags: [email, dmarc, spf, dkim, deliverability]
+tags: [email, dmarc, deliverability]
 usage: |
   Audit the email authentication for example.com. Explain what each record
   does, flag the misalignments, and give me a rollout plan for p=quarantine.

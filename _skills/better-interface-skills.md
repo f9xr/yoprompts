@@ -8,7 +8,7 @@ excerpt: "Sixteen review and build skills for interface craft, covering accessib
 creator: "Jakub Krehel"
 license: "MIT"
 repo_url: "https://github.com/jakubkrehel/skills"
-tags: [interface design, accessibility, typography, color, motion, ui]
+tags: [accessibility, typography, color, motion, ui]
 usage: |
   Use better-interface to review this checkout flow across layout,
   typography, colour, and motion, and return one ranked report.

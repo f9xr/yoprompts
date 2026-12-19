@@ -10,7 +10,7 @@ creator_url: "https://agents.md"
 license: "MIT"
 repo_url: "https://github.com/agentsmd/agents.md"
 source_file: "README.md"
-tags: [agent instructions, convention, open format, repository, workflow]
+tags: [agent instructions, repository, workflow]
 related_files: [design-md-spec, ant-design-agents]
 ---
 

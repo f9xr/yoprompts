@@ -11,8 +11,7 @@ const PRECACHE = [
   './assets/css/enhancements.css',
   './assets/js/clipboard.js',
   './assets/js/main.js',
-  './assets/js/enhancements.js',
-  './assets/js/lab.js'
+  './assets/js/enhancements.js'
 ];
 
 const ASSET = /\.(css|js|svg|webp|png|jpg|woff2?)$/i;

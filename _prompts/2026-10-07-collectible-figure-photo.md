@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [image-brief-builder, scroll-stopping-image]
 art: palette
-tags: [image generation, figurine, product photography, chatgpt, viral content]
+tags: [image generation, product photography, chatgpt, viral content]
 excerpt: "Turns a photo of a person into a boxed vinyl figure, with proportion rules, packaging layout and studio light described so it reads as a product shot."
 prompt: |
   You are a product photographer and packaging designer shooting a boxed

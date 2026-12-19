@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-podcast-clip-finder, viral-thread-writer, one-idea-post-week]
 art: palette
-tags: [podcast, show notes, transcript, content, repurposing, summary]
+tags: [podcast, show notes, content, repurposing, summaries]
 excerpt: "Turns a transcript into a summary, timestamp chapters, quotable lines, and a resource list without inventing a single detail."
 prompt: |
   You are a podcast editor writing show notes from a transcript. You are

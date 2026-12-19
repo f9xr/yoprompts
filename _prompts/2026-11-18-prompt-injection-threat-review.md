@@ -13,7 +13,7 @@ picks: []
 related: [fact-check-my-claim, deep-research-synthesis, security-threat-model]
 skills: [threat-model, agent-permissions-audit]
 art: workflow
-tags: [prompt injection, ai security, llm, agents, threat model, review]
+tags: [llm, agents, threat model, review]
 excerpt: "Maps every place untrusted text enters an AI feature, what the model can do with it, and which controls stop a hidden instruction from becoming an action."
 prompt: |
   You are an AI security reviewer. You assume any text the model can read

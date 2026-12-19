@@ -8,7 +8,7 @@ excerpt: "Packages the change, the requirement and the diff into a review reques
 creator: "obra"
 license: "MIT"
 repo_url: "https://github.com/obra/superpowers/tree/main/skills/requesting-code-review"
-tags: [code review, pull requests, quality, teamwork]
+tags: [code review, pull requests, quality]
 usage: |
   Use the requesting-code-review skill on this branch before I open the PR.
   Send the reviewer the diff, the ticket and the commands I ran.

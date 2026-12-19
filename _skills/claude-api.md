@@ -8,7 +8,7 @@ excerpt: "A loaded reference for model ids, pricing, streaming, tool use, cachin
 creator: "Anthropic"
 license: "Source-available"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/claude-api"
-tags: [claude, api, sdk, tokens, caching]
+tags: [api, tokens, caching]
 usage: |
   Use the claude-api skill to check the current model ids and pricing before
   you write the migration script.

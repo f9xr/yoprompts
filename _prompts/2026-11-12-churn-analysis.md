@@ -14,7 +14,7 @@ related: [chat-with-your-data, sql-performance-tuning, pricing-and-positioning]
 skills: [data-story, sql-optimizer, customer-interview-synthesis]
 mcp_servers: [posthog, hubspot]
 art: chart
-tags: [churn, retention, cohort analysis, product analytics, revenue, data]
+tags: [retention, revenue, data]
 excerpt: "Separates logo churn from revenue churn, finds the behaviour that precedes cancellation, and gives you a testable hypothesis instead of a correlation."
 prompt: |
   You are a product analyst who has been asked why customers churn. You know

@@ -13,7 +13,7 @@ repo_url: "https://github.com/AgriciDaniel/claude-seo"
 homepage: "https://claude-seo.md"
 source_file: "README.md"
 file_label: "Bundle README"
-tags: [seo, technical seo, schema, content, geo]
+tags: [seo, technical seo, schema, content]
 usage: |
   /seo audit https://example.com
   /seo page https://example.com/blog/post

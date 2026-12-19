@@ -8,7 +8,7 @@ license: "Apache-2.0"
 transport: "remote"
 repo_url: "https://github.com/cloudflare/mcp-server-cloudflare"
 homepage: "https://developers.cloudflare.com/agents/model-context-protocol/"
-tags: [cloudflare, workers, edge, observability, infrastructure]
+tags: [observability, infrastructure]
 related: [vercel, aws, netlify]
 config: |
   {

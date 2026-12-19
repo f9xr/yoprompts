@@ -8,7 +8,7 @@ excerpt: "Maps personal data from collection to deletion across systems and proc
 creator: "F9XR Team"
 license: "CC BY 4.0"
 version: "1.0.0"
-tags: [privacy, gdpr, data map, retention, compliance]
+tags: [privacy, gdpr, retention, compliance]
 usage: |
   Build a data map for the onboarding flow. Cover collection, purpose,
   storage, processors, retention and deletion, and mark every gap.

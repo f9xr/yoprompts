@@ -9,7 +9,7 @@ excerpt: "Turns a stack of sources into a decision brief with claims, evidence, 
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [research, synthesis, sources, analysis, brief]
+tags: [research, synthesis, sources, analysis]
 usage: |
   Use the research-synthesis skill to turn these sources into a one-page
   decision brief. Mark every claim as sourced, inferred, or unknown.

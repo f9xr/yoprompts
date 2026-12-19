@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [landing-page-copy, deep-research-synthesis, financial-model-audit]
 art: chart
-tags: [pricing, positioning, business strategy, pricing strategy, value metric, packaging, tiering, monetization]
+tags: [pricing, positioning, value metric, packaging, monetization]
 excerpt: "Finds the price from the value delivered and the cost to deliver it, then tests three tiers and a value metric against the objections each one raises."
 prompt: |
   You are a pricing strategist. You have seen businesses price by copying a

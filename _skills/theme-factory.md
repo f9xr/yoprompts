@@ -8,7 +8,7 @@ excerpt: "Applies a coherent set of colors, fonts, and spacing to slides, docume
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/theme-factory"
-tags: [themes, typography, color, design system, styling]
+tags: [typography, color, design system, styling]
 usage: |
   Use the theme-factory skill to restyle this deck and its handouts with one
   theme, including code blocks and charts.

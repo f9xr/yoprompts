@@ -8,7 +8,7 @@ excerpt: "Writes B2B cold email and follow-up sequences, plus LinkedIn and multi
 creator: "Corey Haines"
 license: "MIT"
 repo_url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/cold-email"
-tags: [cold email, outbound, b2b, sales, deliverability]
+tags: [cold email, b2b, sales, deliverability]
 usage: |
   /cold-email [describe the offer, ICP, and trigger]
 install: |

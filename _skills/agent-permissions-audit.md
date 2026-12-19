@@ -8,7 +8,7 @@ excerpt: "Audits what an AI agent can actually do: every tool, MCP server, OAuth
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [security, agents, permissions, mcp, oauth, least privilege, tokens]
+tags: [security, agents, mcp, tokens]
 usage: |
   Audit the permissions this agent has. List every tool, MCP server, OAuth
   scope, token and filesystem path it can reach. Say what an attacker could

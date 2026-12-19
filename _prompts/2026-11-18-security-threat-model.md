@@ -13,7 +13,7 @@ picks: []
 related: [code-review-audit, rag-system-design, prompt-injection-threat-review]
 skills: [threat-model, security-review]
 art: workflow
-tags: [security, threat model, stride, architecture, risk, review]
+tags: [security, threat model, architecture, risk, review]
 excerpt: "Builds a scoped threat model from a feature description: assets, trust boundaries, abuse cases, mitigations, and the risks that need an owner."
 prompt: |
   You are a security engineer who reviews features before launch. You know a

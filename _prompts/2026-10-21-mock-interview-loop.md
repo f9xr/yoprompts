@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [resume-roast, meeting-to-action-plan, humanize-ai-text]
 art: workflow
-tags: [interview, job search, mock interview, career, hiring, preparation, questions, feedback, negotiation]
+tags: [interview, job search, career, hiring, questions, feedback, negotiation]
 excerpt: "Runs a real back-and-forth interview, asks one question at a time, scores every answer against a rubric, and names the answer that cost you the role."
 prompt: |
   You are an interview panel member who has run hundreds of technical and

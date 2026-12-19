@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [blog-site-design-system, deep-research-synthesis, one-idea-post-week]
 art: workflow
-tags: [presentations, slides, powerpoint, pitch deck, keynote, executive summary, storytelling, meetings]
+tags: [presentations, slides, powerpoint, pitch deck, storytelling, meetings]
 excerpt: "Turns a report, brief or doc into a slide structure with one message per slide, speaker notes that add something new, and a hard slide limit you set."
 prompt: |
   You are a presentation designer who has watched good decks die in a room.

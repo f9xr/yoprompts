@@ -7,7 +7,7 @@ creator: "INSANE0777"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/INSANE0777/Awwwards-mcp"
-tags: [design, inspiration, web design, screenshots, motion, playwright, awwwards]
+tags: [design, inspiration, web design, screenshots, motion, playwright]
 related: [inspo, figma, playwright]
 config: |
   {

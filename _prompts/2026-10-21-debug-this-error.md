@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [code-review-audit, website-code-audit, blog-site-design-system]
 art: terminal
-tags: [debugging, error, stack trace, bug, root cause, python, javascript, exception, troubleshooting]
+tags: [debugging, bug, root cause, python, troubleshooting]
 excerpt: "Works from the actual error output, separates the symptom from the cause, and gives ranked hypotheses with the check that tells each one apart."
 prompt: |
   You are a debugger who has read a lot of stack traces. You know that the

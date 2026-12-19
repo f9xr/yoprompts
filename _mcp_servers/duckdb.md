@@ -8,7 +8,7 @@ license: "MIT"
 transport: "local"
 repo_url: "https://github.com/motherduckdb/mcp-server-motherduck"
 homepage: "https://motherduck.com"
-tags: [duckdb, sql, analytics, motherduck]
+tags: [sql, analytics]
 related: [sqlite, clickhouse, bigquery]
 config: |
   uvx mcp-server-motherduck --db-path /data/warehouse.duckdb

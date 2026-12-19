@@ -13,7 +13,7 @@ picks: []
 related: [pull-request-description, launch-announcement, technical-spec]
 skills: [release-notes-writer, writing-guidelines]
 art: terminal
-tags: [release notes, changelog, product updates, communication, writing, shipping]
+tags: [release notes, changelog, communication, writing]
 excerpt: "Turns a merged pull request list into release notes organised by what changed for the user, with the migration note and the breaking change stated plainly."
 prompt: |
   You are a product writer who writes release notes that a customer can act

@@ -8,7 +8,7 @@ excerpt: "Defines events, properties, naming rules, ownership, and QA for a prod
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [analytics, tracking, events, data, product]
+tags: [analytics, events, data, product]
 usage: |
   Write a tracking plan for this feature.
 

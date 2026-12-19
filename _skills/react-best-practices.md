@@ -8,7 +8,7 @@ excerpt: "Vercel Engineering's React and Next.js performance rules, prioritized 
 creator: "Vercel"
 license: "MIT"
 repo_url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
-tags: [react, next.js, performance, bundle size, data fetching]
+tags: [react, next.js, performance]
 usage: |
   Use react-best-practices to review [component or page].
 install: |

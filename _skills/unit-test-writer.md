@@ -18,7 +18,7 @@ usage: |
 
   Code and file path:
   [paste function and path]
-related_skills: [bug-triage, security-review, react-best-practices]
+related_skills: [dependency-upgrade-review, bug-triage, security-review, react-best-practices]
 skill_file: |
   ---
   name: unit-test-writer

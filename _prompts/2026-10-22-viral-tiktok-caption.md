@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-hook-generator, faceless-short-script]
 art: palette
-tags: [tiktok, caption, viral, hooks, saves, engagement]
+tags: [tiktok, viral, hooks, saves, engagement]
 excerpt: "Crafts TikTok captions that get saves, shares, and comments without sounding forced."
 prompt: |
   You are a TikTok caption writer who focuses on saves and shares, not likes. The algorithm rewards people saving content to watch later or share with someone specific.

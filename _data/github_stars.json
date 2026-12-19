@@ -1,69 +1,369 @@
 {
-  "updated": "2026-12-02T18:09:31Z",
-  "source": "api.github.com",
-  "count": 62,
+  "updated": "2026-12-17T02:32:04Z",
+  "source": "ungh.cc",
+  "count": 72,
   "stars": {
-    "AgriciDaniel/claude-seo": 34187,
-    "AminForou/mcp-gsc": 2324,
-    "ChromeDevTools/chrome-devtools-mcp": 60186,
-    "ClickHouse/mcp-clickhouse": 919,
-    "Flux159/mcp-server-kubernetes": 1617,
-    "INSANE0777/Awwwards-mcp": 1060,
-    "Leonxlnx/taste-skill": 124596,
-    "MarkusPfundstein/mcp-obsidian": 4560,
-    "Nutlope/inspo": 1127,
-    "PatrickJS/awesome-cursorrules": 41208,
+    "AgriciDaniel/claude-seo": 35992,
+    "AminForou/mcp-gsc": 2424,
+    "ChromeDevTools/chrome-devtools-mcp": 63736,
+    "ClickHouse/mcp-clickhouse": 932,
+    "Flux159/mcp-server-kubernetes": 1621,
+    "INSANE0777/Awwwards-mcp": 1221,
+    "Jakubantalik/Libraries.dev": 5468,
+    "Jakubantalik/transitions.dev": 6911,
+    "Leonxlnx/taste-skill": 129843,
+    "MarkusPfundstein/mcp-obsidian": 4584,
+    "Nutlope/inspo": 1170,
+    "PatrickJS/awesome-cursorrules": 41241,
     "PostHog/mcp": 152,
-    "agentsmd/agents.md": 25817,
+    "agentsmd/agents.md": 26067,
     "allenai/design": 7,
-    "ant-design/ant-design": 100462,
-    "anthropics/claude-code": 157883,
-    "anthropics/skills": 203580,
-    "apache/airflow": 47808,
-    "apify/actors-mcp-server": 18951,
-    "benjitaylor/skills": 4390,
-    "blader/humanizer": 76231,
-    "brave/brave-search-mcp-server": 1605,
-    "charlie947/social-media-skills": 4849,
-    "chroma-core/chroma-mcp": 604,
-    "ckreiling/mcp-server-docker": 762,
-    "cloudflare/mcp-server-cloudflare": 4508,
-    "coreyhaines31/marketingskills": 63986,
-    "datadog-labs/mcp-server": 49,
+    "ant-design/ant-design": 100615,
+    "anthropics/claude-code": 159431,
+    "anthropics/skills": 208568,
+    "apache/airflow": 47948,
+    "apify/actors-mcp-server": 20887,
+    "benjitaylor/skills": 4725,
+    "blader/humanizer": 81266,
+    "brave/brave-search-mcp-server": 1636,
+    "charlie947/social-media-skills": 4946,
+    "chroma-core/chroma-mcp": 605,
+    "ckreiling/mcp-server-docker": 763,
+    "cloudflare/mcp-server-cloudflare": 4544,
+    "cloudinary/mcp-servers": 10,
+    "coreyhaines31/marketingskills": 66684,
+    "datadog-labs/mcp-server": 50,
     "deepgram/mcp": 3,
-    "domdomegg/airtable-mcp-server": 455,
-    "elastic/mcp-server-elasticsearch": 740,
-    "elayadesign/ai-design-skills": 17102,
-    "elevenlabs/elevenlabs-mcp": 1561,
-    "exa-labs/exa-mcp-server": 5291,
+    "domdomegg/airtable-mcp-server": 456,
+    "elastic/mcp-server-elasticsearch": 748,
+    "elayadesign/ai-design-skills": 17699,
+    "elevenlabs/elevenlabs-mcp": 1565,
+    "emilkowalski/skills": 65610,
+    "exa-labs/exa-mcp-server": 5339,
     "f9xr/seo-audit-report-skill": 2,
-    "firecrawl/firecrawl-mcp-server": 7976,
-    "getsentry/sentry-mcp": 984,
-    "github/github-mcp-server": 34917,
-    "google-gemini/gemini-cli": 109521,
-    "google-labs-code/design.md": 29298,
-    "googleapis/genai-toolbox": 17035,
-    "grafana/mcp-grafana": 3726,
-    "hashicorp/terraform-mcp-server": 1564,
-    "microsoft/playwright-mcp": 40434,
-    "modelcontextprotocol/servers": 92453,
-    "mongodb-js/mongodb-mcp-server": 1168,
-    "motherduckdb/mcp-server-motherduck": 547,
-    "neo4j-contrib/mcp-neo4j": 994,
-    "neondatabase/mcp-server-neon": 667,
-    "netlify/netlify-mcp": 75,
-    "obra/superpowers": 331244,
-    "opensearch-project/opensearch-mcp-server-py": 160,
-    "qdrant/mcp-server-qdrant": 1582,
-    "redis/mcp-redis": 647,
-    "snyk/cli": 5722,
-    "stripe/agent-toolkit": 2108,
-    "supabase-community/supabase-mcp": 3032,
-    "tavily-ai/tavily-mcp": 2509,
-    "twilio-labs/mcp": 115,
-    "upstash/context7": 65791,
-    "vercel-labs/agent-skills": 35347,
-    "vercel-labs/skills": 41957,
-    "withastro/astro": 64425
+    "firecrawl/firecrawl-mcp-server": 8068,
+    "getsentry/sentry-mcp": 999,
+    "github/github-mcp-server": 35322,
+    "google-gemini/gemini-cli": 110036,
+    "google-labs-code/design.md": 30024,
+    "googleapis/genai-toolbox": 17274,
+    "grafana/mcp-grafana": 3785,
+    "hashicorp/terraform-mcp-server": 1566,
+    "huggingface/hf-mcp-server": 332,
+    "jakubkrehel/skills": 14231,
+    "microsoft/playwright-mcp": 41109,
+    "modelcontextprotocol/servers": 92925,
+    "mongodb-js/mongodb-mcp-server": 1171,
+    "motherduckdb/mcp-server-motherduck": 548,
+    "neo4j-contrib/mcp-neo4j": 999,
+    "neondatabase/mcp-server-neon": 674,
+    "netlify/netlify-mcp": 76,
+    "obra/superpowers": 339081,
+    "opensearch-project/opensearch-mcp-server-py": 162,
+    "postmanlabs/postman-mcp-server": 339,
+    "qdrant/mcp-server-qdrant": 1588,
+    "redis/mcp-redis": 648,
+    "render-oss/render-mcp-server": 207,
+    "resend/resend-mcp": 592,
+    "snyk/cli": 5724,
+    "stripe/agent-toolkit": 2138,
+    "supabase-community/supabase-mcp": 3058,
+    "taaft/mcp": 1,
+    "tavily-ai/tavily-mcp": 2528,
+    "twilio-labs/mcp": 114,
+    "upstash/context7": 66510,
+    "vercel-labs/agent-skills": 35983,
+    "vercel-labs/skills": 43927,
+    "withastro/astro": 64636
+  },
+  "meta": {
+    "AgriciDaniel/claude-seo": {
+      "forks": 4656,
+      "pushed_at": "2026-12-16T00:40:46Z"
+    },
+    "AminForou/mcp-gsc": {
+      "forks": 314,
+      "pushed_at": "2026-12-09T17:04:21Z"
+    },
+    "ChromeDevTools/chrome-devtools-mcp": {
+      "forks": 5031,
+      "pushed_at": "2026-12-15T17:58:09Z"
+    },
+    "ClickHouse/mcp-clickhouse": {
+      "forks": 217,
+      "pushed_at": "2026-12-11T16:28:50Z"
+    },
+    "Flux159/mcp-server-kubernetes": {
+      "forks": 294,
+      "pushed_at": "2026-12-07T05:14:25Z"
+    },
+    "INSANE0777/Awwwards-mcp": {
+      "forks": 84,
+      "pushed_at": "2026-12-07T17:08:55Z"
+    },
+    "Jakubantalik/Libraries.dev": {
+      "forks": 327,
+      "pushed_at": "2026-12-11T09:33:14Z"
+    },
+    "Jakubantalik/transitions.dev": {
+      "forks": 339,
+      "pushed_at": "2026-12-16T10:02:19Z"
+    },
+    "Leonxlnx/taste-skill": {
+      "forks": 8807,
+      "pushed_at": "2026-12-16T12:32:12Z"
+    },
+    "MarkusPfundstein/mcp-obsidian": {
+      "forks": 509,
+      "pushed_at": "2026-08-31T11:49:01Z"
+    },
+    "Nutlope/inspo": {
+      "forks": 77,
+      "pushed_at": "2026-10-28T13:01:32Z"
+    },
+    "PatrickJS/awesome-cursorrules": {
+      "forks": 3599,
+      "pushed_at": "2026-05-30T18:01:29Z"
+    },
+    "PostHog/mcp": {
+      "forks": 28,
+      "pushed_at": "2026-01-19T16:47:34Z"
+    },
+    "agentsmd/agents.md": {
+      "forks": 2037,
+      "pushed_at": "2026-09-10T18:46:16Z"
+    },
+    "allenai/design": {
+      "forks": 1,
+      "pushed_at": "2026-12-15T23:01:44Z"
+    },
+    "ant-design/ant-design": {
+      "forks": 54599,
+      "pushed_at": "2026-12-16T16:33:00Z"
+    },
+    "anthropics/claude-code": {
+      "forks": 25166,
+      "pushed_at": "2026-12-15T23:55:44Z"
+    },
+    "anthropics/skills": {
+      "forks": 24424,
+      "pushed_at": "2026-12-04T17:29:03Z"
+    },
+    "apache/airflow": {
+      "forks": 18608,
+      "pushed_at": "2026-12-16T08:21:34Z"
+    },
+    "apify/actors-mcp-server": {
+      "forks": 550,
+      "pushed_at": "2026-12-14T13:29:11Z"
+    },
+    "benjitaylor/skills": {
+      "forks": 308,
+      "pushed_at": "2026-11-05T03:34:26Z"
+    },
+    "blader/humanizer": {
+      "forks": 6460,
+      "pushed_at": "2026-12-13T07:49:04Z"
+    },
+    "brave/brave-search-mcp-server": {
+      "forks": 247,
+      "pushed_at": "2026-12-15T02:29:05Z"
+    },
+    "charlie947/social-media-skills": {
+      "forks": 1052,
+      "pushed_at": "2026-10-18T20:20:39Z"
+    },
+    "chroma-core/chroma-mcp": {
+      "forks": 124,
+      "pushed_at": "2025-09-17T20:20:13Z"
+    },
+    "ckreiling/mcp-server-docker": {
+      "forks": 100,
+      "pushed_at": "2026-08-07T06:46:09Z"
+    },
+    "cloudflare/mcp-server-cloudflare": {
+      "forks": 598,
+      "pushed_at": "2026-10-22T15:21:16Z"
+    },
+    "cloudinary/mcp-servers": {
+      "forks": 2,
+      "pushed_at": "2026-11-19T12:00:55Z"
+    },
+    "coreyhaines31/marketingskills": {
+      "forks": 9967,
+      "pushed_at": "2026-12-16T00:16:16Z"
+    },
+    "datadog-labs/mcp-server": {
+      "forks": 4,
+      "pushed_at": "2026-11-16T15:14:34Z"
+    },
+    "deepgram/mcp": {
+      "forks": 3,
+      "pushed_at": "2026-12-03T20:05:34Z"
+    },
+    "domdomegg/airtable-mcp-server": {
+      "forks": 132,
+      "pushed_at": "2026-12-06T14:40:27Z"
+    },
+    "elastic/mcp-server-elasticsearch": {
+      "forks": 166,
+      "pushed_at": "2026-12-14T19:48:26Z"
+    },
+    "elayadesign/ai-design-skills": {
+      "forks": 1447,
+      "pushed_at": "2026-11-01T23:24:10Z"
+    },
+    "elevenlabs/elevenlabs-mcp": {
+      "forks": 273,
+      "pushed_at": "2026-08-20T17:12:11Z"
+    },
+    "emilkowalski/skills": {
+      "forks": 3968,
+      "pushed_at": "2026-12-13T12:40:03Z"
+    },
+    "exa-labs/exa-mcp-server": {
+      "forks": 424,
+      "pushed_at": "2026-12-13T04:53:52Z"
+    },
+    "f9xr/seo-audit-report-skill": {
+      "forks": 0,
+      "pushed_at": "2026-10-08T09:20:33Z"
+    },
+    "firecrawl/firecrawl-mcp-server": {
+      "forks": 975,
+      "pushed_at": "2026-12-15T23:48:01Z"
+    },
+    "getsentry/sentry-mcp": {
+      "forks": 200,
+      "pushed_at": "2026-12-16T21:07:24Z"
+    },
+    "github/github-mcp-server": {
+      "forks": 5564,
+      "pushed_at": "2026-12-16T16:49:23Z"
+    },
+    "google-gemini/gemini-cli": {
+      "forks": 15172,
+      "pushed_at": "2026-12-16T05:10:32Z"
+    },
+    "google-labs-code/design.md": {
+      "forks": 2382,
+      "pushed_at": "2026-12-10T15:10:39Z"
+    },
+    "googleapis/genai-toolbox": {
+      "forks": 1862,
+      "pushed_at": "2026-12-17T01:16:20Z"
+    },
+    "grafana/mcp-grafana": {
+      "forks": 531,
+      "pushed_at": "2026-12-16T02:21:28Z"
+    },
+    "hashicorp/terraform-mcp-server": {
+      "forks": 205,
+      "pushed_at": "2026-12-15T19:27:22Z"
+    },
+    "huggingface/hf-mcp-server": {
+      "forks": 113,
+      "pushed_at": "2026-12-15T20:23:17Z"
+    },
+    "jakubkrehel/skills": {
+      "forks": 570,
+      "pushed_at": "2026-12-12T16:30:24Z"
+    },
+    "microsoft/playwright-mcp": {
+      "forks": 3618,
+      "pushed_at": "2026-12-15T20:27:04Z"
+    },
+    "modelcontextprotocol/servers": {
+      "forks": 12080,
+      "pushed_at": "2026-12-13T09:08:17Z"
+    },
+    "mongodb-js/mongodb-mcp-server": {
+      "forks": 303,
+      "pushed_at": "2026-12-15T20:11:42Z"
+    },
+    "motherduckdb/mcp-server-motherduck": {
+      "forks": 93,
+      "pushed_at": "2026-11-14T04:51:26Z"
+    },
+    "neo4j-contrib/mcp-neo4j": {
+      "forks": 265,
+      "pushed_at": "2026-09-09T16:31:34Z"
+    },
+    "neondatabase/mcp-server-neon": {
+      "forks": 138,
+      "pushed_at": "2026-12-16T20:35:16Z"
+    },
+    "netlify/netlify-mcp": {
+      "forks": 45,
+      "pushed_at": "2026-12-15T20:59:29Z"
+    },
+    "obra/superpowers": {
+      "forks": 30252,
+      "pushed_at": "2026-12-15T23:21:03Z"
+    },
+    "opensearch-project/opensearch-mcp-server-py": {
+      "forks": 120,
+      "pushed_at": "2026-12-10T21:46:17Z"
+    },
+    "postmanlabs/postman-mcp-server": {
+      "forks": 86,
+      "pushed_at": "2026-12-03T15:50:33Z"
+    },
+    "qdrant/mcp-server-qdrant": {
+      "forks": 314,
+      "pushed_at": "2026-12-04T00:13:00Z"
+    },
+    "redis/mcp-redis": {
+      "forks": 132,
+      "pushed_at": "2026-12-15T14:49:33Z"
+    },
+    "render-oss/render-mcp-server": {
+      "forks": 112,
+      "pushed_at": "2026-12-05T00:25:17Z"
+    },
+    "resend/resend-mcp": {
+      "forks": 97,
+      "pushed_at": "2026-12-15T22:27:14Z"
+    },
+    "snyk/cli": {
+      "forks": 701,
+      "pushed_at": "2026-12-17T00:22:22Z"
+    },
+    "stripe/agent-toolkit": {
+      "forks": 409,
+      "pushed_at": "2026-12-16T21:11:23Z"
+    },
+    "supabase-community/supabase-mcp": {
+      "forks": 471,
+      "pushed_at": "2026-12-16T06:13:11Z"
+    },
+    "taaft/mcp": {
+      "forks": 1,
+      "pushed_at": "2026-09-29T13:52:47Z"
+    },
+    "tavily-ai/tavily-mcp": {
+      "forks": 314,
+      "pushed_at": "2026-12-12T17:42:03Z"
+    },
+    "twilio-labs/mcp": {
+      "forks": 42,
+      "pushed_at": "2026-02-14T10:40:21Z"
+    },
+    "upstash/context7": {
+      "forks": 3383,
+      "pushed_at": "2026-12-16T17:46:52Z"
+    },
+    "vercel-labs/agent-skills": {
+      "forks": 3160,
+      "pushed_at": "2026-12-11T12:34:38Z"
+    },
+    "vercel-labs/skills": {
+      "forks": 3950,
+      "pushed_at": "2026-12-16T04:44:06Z"
+    },
+    "withastro/astro": {
+      "forks": 3995,
+      "pushed_at": "2026-12-16T14:07:54Z"
+    }
   }
 }

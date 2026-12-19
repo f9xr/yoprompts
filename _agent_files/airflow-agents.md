@@ -9,7 +9,7 @@ creator: "Apache Airflow"
 license: "Apache-2.0"
 repo_url: "https://github.com/apache/airflow"
 source_file: "AGENTS.md"
-tags: [python, workflow orchestration, testing, conventions, apache]
+tags: [python, testing, conventions]
 related_files: [ant-design-agents, agents-md]
 ---
 

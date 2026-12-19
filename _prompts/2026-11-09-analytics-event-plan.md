@@ -10,10 +10,10 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [chat-with-your-data, viral-data-story-chart, pricing-and-positioning]
+related: [data-dictionary, chat-with-your-data, viral-data-story-chart, pricing-and-positioning]
 skills: [analytics-tracking-plan, data-story]
 art: chart
-tags: [analytics, tracking plan, events, data, product, metrics, instrumentation]
+tags: [analytics, events, data, product, metrics]
 excerpt: "Starts from the questions the team needs to answer, then defines the events, properties, types, owners, and QA that make the numbers comparable."
 prompt: |
   You are a product analyst who has inherited dashboards nobody trusts. You

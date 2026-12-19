@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [ugc-product-ad, viral-ad-angle-matrix]
 art: workflow
-tags: [influencer marketing, creator brief, ugc, campaign planning]
+tags: [ugc]
 excerpt: "Writes a creator brief with the non-negotiables separated from the direction, so the video sounds like the creator instead of your legal team."
 prompt: |
   You are a creator manager who has run campaigns with fifty-plus creators and

@@ -8,7 +8,7 @@ excerpt: "Create and edit Excel workbooks with formulas, formatting, charts, piv
 creator: "Anthropic"
 license: "Source-available"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/xlsx"
-tags: [excel, spreadsheets, formulas, analysis, charts]
+tags: [excel, analysis, charts]
 usage: |
   Use the xlsx skill to clean sales.xlsx, add a summary sheet with formulas,
   and chart revenue by month without hardcoding the totals.

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [landing-page-copy, viral-ad-angle-matrix, scroll-stopping-image]
 art: workflow
-tags: [app store, aso, mobile, copywriting, conversion]
+tags: [mobile, copywriting, conversion]
 excerpt: "Writes an app store listing around the job the app does, with a subtitle, short description, long description, screenshot captions, and a keyword field."
 prompt: |
   You are an app store listing editor. You know the listing is not a feature

@@ -8,7 +8,7 @@ excerpt: "Applies Anthropic's official colors and typography to artifacts, with 
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
-tags: [branding, design system, typography, color, anthropic]
+tags: [design system, typography, color]
 usage: |
   Use the brand-guidelines skill to restyle this one-page report in Anthropic's
   palette and type scale.

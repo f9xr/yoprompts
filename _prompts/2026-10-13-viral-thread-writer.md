@@ -15,7 +15,7 @@ seo:
 picks: []
 related: [linkedin-post-writer, faceless-short-script]
 art: workflow
-tags: [thread, x, twitter, linkedin, writing, viral content]
+tags: [x, twitter, linkedin, writing, viral content]
 excerpt: "Turns one idea into a short thread where every post earns the next, with a hook that stands on its own and a payoff that does not repeat it."
 prompt: |
   You are a writer who has watched threads live and die in a feed. You know a

@@ -8,7 +8,7 @@ excerpt: "Writes internal updates, leadership notes, FAQs, and status reports in
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/internal-comms"
-tags: [internal communications, writing, leadership, status reports, faq]
+tags: [writing, faq]
 usage: |
   Use the internal-comms skill to write a launch update for the whole company,
   matching the tone of the last three announcements.

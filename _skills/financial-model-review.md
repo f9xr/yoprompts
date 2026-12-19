@@ -8,7 +8,7 @@ excerpt: "Audits a spreadsheet model for broken formulas, hidden hardcodes, unit
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [finance, modeling, spreadsheet, forecasting, analysis]
+tags: [finance, spreadsheet, analysis]
 usage: |
   Review this financial model.
 

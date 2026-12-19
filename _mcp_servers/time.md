@@ -7,7 +7,7 @@ creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/time"
-tags: [time, timezone, scheduling, dates]
+tags: [time]
 related: [sequential-thinking, memory, fetch]
 config: |
   uvx mcp-server-time --local-timezone=Europe/London

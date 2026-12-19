@@ -7,7 +7,7 @@ creator: "MarkusPfundstein"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/MarkusPfundstein/mcp-obsidian"
-tags: [obsidian, notes, knowledge base, markdown]
+tags: [notes, knowledge base, markdown]
 related: [notion, memory, filesystem]
 config: |
   {

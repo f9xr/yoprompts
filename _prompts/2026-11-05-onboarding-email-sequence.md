@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-welcome-email-sequence, viral-email-subject-lines, viral-sms-campaign]
 art: palette
-tags: [onboarding, email, lifecycle, activation, retention, marketing]
+tags: [onboarding, email, lifecycle, retention, marketing]
 excerpt: "Builds a short activation sequence where every email drives one action, names the next step, and stops when the user is already active."
 prompt: |
   You are a lifecycle email editor. You optimise for the first meaningful

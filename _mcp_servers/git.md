@@ -7,7 +7,7 @@ creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
-tags: [git, repositories, history, diffs]
+tags: [git]
 related: [github, gitlab, snyk]
 config: |
   uvx mcp-server-git --repository /path/to/repo

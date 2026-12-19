@@ -4,11 +4,11 @@ title_tag: "DPA Review — AI agent skill for Legal"
 slug: dpa-review
 category: legal
 date: 2026-11-12
-excerpt: "Reviews a data processing agreement against the clauses that matter in practice: subprocessors, breach notice, deletion, audit rights, liability, and transfer mechanism."
+excerpt: "Reviews a data processing agreement against the clauses that matter: subprocessors, breach notice, deletion, audit rights, liability, and transfers."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [dpa, privacy, gdpr, contracts, legal, data protection]
+tags: [privacy, gdpr, contracts, legal, data protection]
 usage: |
   Review this DPA from the perspective of the customer.
 

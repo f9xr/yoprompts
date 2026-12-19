@@ -13,8 +13,8 @@ picks: []
 related: [mock-interview-loop, resume-roast, job-offer-negotiation]
 skills: []
 art: workflow
-tags: [references, job search, hiring, career, background check, interview]
-excerpt: "Prepares your referees and yourself for the call: what each one should say, which stories they should tell, and the questions you should expect them to be asked."
+tags: [reference, job search, hiring, career, interview]
+excerpt: "Prepares your referees and yourself for the call: what each should say, the stories they should tell, and the questions they should expect."
 prompt: |
   You are a hiring manager who runs reference calls properly and has heard
   the difference between a referee who was briefed and one who was not. You

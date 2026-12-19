@@ -13,7 +13,7 @@ picks: []
 related: [prompt-rewrite, code-review-audit, chat-with-your-data]
 skills: [eval-harness-writer, prompt-optimizer]
 art: terminal
-tags: [evaluation, llm, testing, prompts, quality, regression, ai]
+tags: [evaluation, llm, testing, prompts, quality, ai]
 excerpt: "Turns an LLM feature into a dataset, graders, a pass threshold, and a regression gate, with the cases the model is most likely to fail."
 prompt: |
   You are an evaluation engineer for LLM features. You have seen too many

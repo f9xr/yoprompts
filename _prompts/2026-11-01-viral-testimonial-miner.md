@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-case-study, viral-ad-angle-matrix, landing-page-copy]
 art: palette
-tags: [testimonials, social proof, marketing, copywriting, proof, conversion]
+tags: [social proof, marketing, copywriting, proof, conversion]
 excerpt: "Turns customer calls and messages into exact quotes, proof blocks, and ad angles without inventing a single result."
 prompt: |
   You are a proof editor. You mine what customers actually said, keep their

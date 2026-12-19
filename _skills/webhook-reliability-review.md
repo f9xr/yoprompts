@@ -4,11 +4,11 @@ title_tag: "Webhook Reliability Review — AI agent skill for Automation"
 slug: webhook-reliability-review
 category: automation
 date: 2026-11-12
-excerpt: "Audits a webhook or cron integration for the failures that actually happen: duplicate delivery, dropped events, ordering, retries without idempotency, and silent breakage."
+excerpt: "Audits a webhook or cron integration for duplicate delivery, dropped events, ordering, retries without idempotency, and silent breakage."
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [webhooks, automation, reliability, idempotency, retries, integration]
+tags: [webhooks, automation, reliability, integration]
 usage: |
   Review this webhook integration for reliability.
 

@@ -16,7 +16,7 @@ featured: true
 picks: [weekly]
 related: [linkedin-post-writer, viral-thread-writer, blog-site-design-system]
 art: workflow
-tags: [writing, editing, ai text, humanize, tone, blog, seo content, undetectable, style]
+tags: [writing, editing, humanize, tone, blog, style]
 excerpt: "Rewrites machine-sounding prose into something a specific person wrote, by naming the tells, removing them, and showing every change it made."
 prompt: |
   You are a line editor who works on AI-assisted writing. You know why

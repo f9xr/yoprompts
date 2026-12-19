@@ -8,7 +8,7 @@ license: "MIT"
 transport: "remote"
 repo_url: "https://github.com/datadog-labs/mcp-server"
 homepage: "https://docs.datadoghq.com/mcp_server/setup"
-tags: [observability, logs, metrics, traces, incidents, datadog]
+tags: [observability, logs, metrics, traces, incident]
 related: [grafana, sentry, posthog]
 config: |
   {

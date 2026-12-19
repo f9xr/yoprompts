@@ -8,7 +8,7 @@ excerpt: "Creates original posters, art, and static visuals as PNG or PDF by def
 creator: "Anthropic"
 license: "Apache-2.0"
 repo_url: "https://github.com/anthropics/skills/tree/main/skills/canvas-design"
-tags: [design, art, posters, pdf, visual identity]
+tags: [design, poster, pdf]
 usage: |
   Use canvas-design to create a poster for [brief].
 install: |

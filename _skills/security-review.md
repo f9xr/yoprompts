@@ -8,7 +8,7 @@ excerpt: "Reviews a change for the security bugs that actually ship: auth gaps, 
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [security, code-review, auth, injection, engineering]
+tags: [security, code review, engineering]
 usage: |
   Review this change for security issues.
 

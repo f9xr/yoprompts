@@ -8,7 +8,7 @@ excerpt: "Reviews translated copy for meaning, tone, and register, then flags ha
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [localization, translation, i18n, content, quality]
+tags: [content, quality]
 usage: |
   Review this localized copy against the source.
 

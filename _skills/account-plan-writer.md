@@ -8,7 +8,7 @@ excerpt: "Turns what you actually know about an account into a plan with a named
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [sales, account planning, enterprise, deals, stakeholders]
+tags: [sales, deals]
 usage: |
   Write an account plan for this opportunity.
 

@@ -8,7 +8,7 @@ excerpt: "Builds a client-ready proposal from discovery notes: problem, scope, s
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [sales, proposals, b2b, negotiation, deals]
+tags: [sales, b2b, negotiation, deals]
 usage: |
   Write a sales proposal from these discovery notes.
 

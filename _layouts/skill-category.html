@@ -1,10 +1,10 @@
----
+﻿---
 layout: default
 ---
-{%- assign category = site.data.skill_categories | where: "slug", page.skill_category | first -%}
+{%- assign category = site.data.skill_categories | where: "slug", page.category | first -%}
 {%- assign category_label = category.label | default: page.title -%}
-{%- assign category_icon = site.data.category_icons[page.skill_category] | default: 'sparkles' -%}
-{%- assign category_skills = site.skills | where: "category", page.skill_category | sort: "title" -%}
+{%- assign category_icon = site.data.category_icons[page.category] | default: 'sparkles' -%}
+{%- assign category_skills = site.skills | where: "category", page.category | sort: "title" -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

@@ -8,7 +8,7 @@ excerpt: "Writes an operational runbook with detection, diagnosis, mitigation, r
 creator: "F9XR Team"
 license: "MIT"
 version: "1.0.0"
-tags: [runbook, incident response, operations, sre, on-call]
+tags: [operations, sre]
 usage: |
   Write a runbook for this failure mode.
 

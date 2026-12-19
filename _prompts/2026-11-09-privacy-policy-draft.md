@@ -10,7 +10,7 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [contract-review-brief, website-code-audit, seo-content-strategy]
+related: [security-questionnaire-response, contract-review-brief, website-code-audit, seo-content-strategy]
 skills: [privacy-policy-writer, contract-review]
 art: workflow
 tags: [privacy, policy, legal, gdpr, data protection, compliance]

@@ -8,7 +8,7 @@ license: "Proprietary"
 transport: "local"
 repo_url: "https://github.com/snyk/cli"
 homepage: "https://snyk.io"
-tags: [security, vulnerabilities, dependencies, scanning]
+tags: [security, dependencies]
 related: [git, github, sentry]
 config: |
   snyk mcp -t stdio --profile=lite

@@ -16,7 +16,10 @@ Sources, in order of preference:
                        so a laptop build never burns the anonymous quota.
 
 A repository that cannot be read keeps whatever value the file already has,
-so a partial run never blanks a count. Run it by hand after adding content:
+so a partial run never blanks a count. A 404 is different: the repository does
+not exist, so the script exits 1 and names every dead repo_url. CI runs it
+before the build, which means a dead link fails the build instead of shipping
+a page with no star count. Run it by hand after adding content:
 
     python3 scripts/fetch_stars.py
 """
@@ -41,6 +44,13 @@ USER_AGENT = "yoprompts-star-snapshot (+https://f9xr.org/yoprompts/)"
 WORKERS = 6
 
 
+class RepositoryMissing(Exception):
+    """HTTP 404: the repository does not exist at this path."""
+
+
+MISSING = object()
+
+
 def front_matter(path: Path) -> dict:
     text = path.read_text(encoding="utf-8", errors="replace")
     if not text.startswith("---"):
@@ -57,7 +67,10 @@ def front_matter(path: Path) -> dict:
 
 
 def normalize(url: str) -> str:
-    path = re.sub(r"^https?://(www\.)?github\.com/", "", url.strip())
+    # Drop a query or fragment first: check_site.py ignores them too, so the
+    # two scripts always agree on the repository a URL names.
+    path = url.strip().split("#")[0].split("?")[0]
+    path = re.sub(r"^https?://(www\.)?github\.com/", "", path)
     path = re.sub(r"\.git$", "", path).strip("/")
     parts = [part for part in path.split("/") if part]
     if len(parts) < 2:
@@ -91,22 +104,51 @@ def get_json(url: str, token: str | None) -> dict | None:
     except urllib.error.HTTPError as error:
         if error.code in (403, 429):
             raise RuntimeError("rate limited") from error
+        if error.code == 404:
+            raise RepositoryMissing(url) from error
         return None
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         return None
 
 
-def lookup(repo: str, token: str | None) -> int | None:
+def lookup(repo: str, token: str | None) -> dict | None:
+    """Return stars, forks and the last push time for one repository.
+
+    Stars are the number every card renders. Forks and the push timestamp feed
+    the Project panel on detail pages, which used to ask api.github.com from
+    the browser for the same three facts. Keeping them in the build snapshot
+    means a detail page renders server-side and costs no API request.
+    """
     if token:
         data = get_json(f"https://api.github.com/repos/{repo}", token)
         if isinstance(data, dict) and isinstance(data.get("stargazers_count"), int):
-            return data["stargazers_count"]
+            return {
+                "stars": data["stargazers_count"],
+                "forks": data.get("forks_count"),
+                "pushed_at": data.get("pushed_at"),
+            }
         return None
-    data = get_json(f"https://ungh.cc/repos/{repo}", None)
+    try:
+        data = get_json(f"https://ungh.cc/repos/{repo}", None)
+    except RepositoryMissing:
+        # The mirror answers 404 for a repo it has not cached yet. Ask GitHub
+        # once before calling the repo dead, or a correct site fails the build.
+        data = get_json(f"https://api.github.com/repos/{repo}", None)
+        if isinstance(data, dict) and isinstance(data.get("stargazers_count"), int):
+            return {
+                "stars": data["stargazers_count"],
+                "forks": data.get("forks_count"),
+                "pushed_at": data.get("pushed_at"),
+            }
+        raise
     if isinstance(data, dict):
         repo_data = data.get("repo")
         if isinstance(repo_data, dict) and isinstance(repo_data.get("stars"), int):
-            return repo_data["stars"]
+            return {
+                "stars": repo_data["stars"],
+                "forks": repo_data.get("forks"),
+                "pushed_at": repo_data.get("pushedAt"),
+            }
     return None
 
 
@@ -117,23 +159,29 @@ def main() -> int:
         print("No repositories found in front matter.", file=sys.stderr)
         return 1
 
-    existing = {}
+    existing_payload = {}
     if DATA_FILE.exists():
         try:
-            existing = json.loads(DATA_FILE.read_text(encoding="utf-8")).get("stars", {})
+            existing_payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
-            existing = {}
+            existing_payload = {}
+    existing = existing_payload.get("stars", {}) if isinstance(existing_payload, dict) else {}
+    existing_meta = existing_payload.get("meta", {}) if isinstance(existing_payload, dict) else {}
 
     stars = {}
+    meta = {}
     failed = []
+    missing = []
     limited = False
 
-    def work(repo: str) -> tuple[str, int | None]:
+    def work(repo: str) -> tuple[str, object]:
         nonlocal limited
         if limited:
             return repo, None
         try:
             value = lookup(repo, token)
+        except RepositoryMissing:
+            return repo, MISSING
         except RuntimeError:
             limited = True
             return repo, None
@@ -141,12 +189,20 @@ def main() -> int:
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for repo, value in pool.map(work, repos):
-            if value is None:
-                failed.append(repo)
+            if value is None or value is MISSING:
+                # Keep the old number either way: a dead repo should not also
+                # blank the count of a card that is still linked.
+                (missing if value is MISSING else failed).append(repo)
                 if repo in existing:
                     stars[repo] = existing[repo]
+                if repo in existing_meta:
+                    meta[repo] = existing_meta[repo]
             else:
-                stars[repo] = value
+                stars[repo] = value["stars"]
+                meta[repo] = {
+                    "forks": value.get("forks"),
+                    "pushed_at": value.get("pushed_at"),
+                }
             time.sleep(0.02)
 
     if not stars:
@@ -158,16 +214,24 @@ def main() -> int:
         "source": "api.github.com" if token else "ungh.cc",
         "count": len(stars),
         "stars": dict(sorted(stars.items())),
+        "meta": dict(sorted(meta.items())),
     }
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     DATA_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     print(f"Wrote {len(stars)} repositories to {DATA_FILE.relative_to(ROOT)}")
+    if missing:
+        print(f"{len(missing)} repo_url target(s) returned 404:", file=sys.stderr)
+        for repo in missing:
+            print(f"  {repo}", file=sys.stderr)
+        print("Check each URL and fix or remove the ones that are wrong.", file=sys.stderr)
     if failed:
         kept = sum(1 for repo in failed if repo in existing)
         print(f"  {len(failed)} lookup(s) failed, {kept} kept their previous value.")
     if limited:
         print("  Rate limited: rerun later, or set GITHUB_TOKEN.", file=sys.stderr)
+        return 1
+    if missing:
         return 1
     return 0
 

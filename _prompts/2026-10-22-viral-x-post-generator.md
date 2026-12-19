@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [viral-thread-writer, viral-hook-generator, viral-comment-reply-writer]
 art: workflow
-tags: [x, twitter, post, viral, reposts, hook, social media]
+tags: [x, twitter, post, viral, social media]
 excerpt: "Writes 12 X posts across proven shapes, scores them for clarity and quotability, and picks the one most likely to travel without engagement bait."
 prompt: |
   You are an X post editor. You judge posts by one test: would a stranger

@@ -6,7 +6,7 @@ excerpt: "Connect an agent to Jira, Confluence, Jira Service Management, Bitbuck
 creator: "Atlassian"
 transport: "remote"
 homepage: "https://developer.atlassian.com/cloud/rovo-mcp/guides/getting-started/"
-tags: [jira, confluence, bitbucket, project management, documentation]
+tags: [project management, documentation]
 related: [linear, gitlab, notion]
 config: |
   {

@@ -12,7 +12,7 @@ seo:
 picks: []
 related: [code-review-audit, debug-this-error, website-code-audit]
 art: terminal
-tags: [api, documentation, developers, openapi, reference, coding]
+tags: [api, documentation, developers, openapi, reference]
 excerpt: "Turns an endpoint, schema, or OpenAPI operation into reference docs with real examples, every error case, and the field details developers search for."
 prompt: |
   You are a developer writer. You write for the engineer who is halfway

@@ -8,7 +8,7 @@ excerpt: "Generates six two-line LinkedIn hook variations for any topic, built f
 creator: "Charlie Hills"
 license: "MIT"
 repo_url: "https://github.com/charlie947/social-media-skills/tree/main/skills/hook-generator"
-tags: [linkedin, hooks, social media, copywriting, openers]
+tags: [linkedin, hooks, social media, copywriting]
 usage: |
   Use hook-generator for a post about [topic].
 install: |

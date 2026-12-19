@@ -10,7 +10,7 @@ creator_url: "https://github.com/google-gemini"
 license: "Apache-2.0"
 repo_url: "https://github.com/google-gemini/gemini-cli"
 source_file: "GEMINI.md"
-tags: [agent instructions, gemini cli, monorepo, typescript, testing]
+tags: [agent instructions, typescript, testing]
 related_files: [agents-md, claude-md, astro-agents]
 ---
 
