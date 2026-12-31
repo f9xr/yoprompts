@@ -1871,6 +1871,30 @@ hr {
 }
 
 
+/* Featured on: directory badge above the footer on every page. */
+.featured-on {
+  border-top: 1px solid var(--hairline);
+}
+
+.featured-on__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-align: center;
+}
+
+.featured-on__title {
+  margin: 0;
+}
+
+.featured-on img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
 /* 17  Footer ============================================================ */
 
 .footer {
