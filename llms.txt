@@ -310,7 +310,9 @@ results, an example of the output shape, and an FAQ.
 - [AWS MCP Server](https://f9xr.org/yoprompts/mcp-server-index/aws/): AWS’s managed remote MCP server for API calls, documentation search, and official guidance, with IAM permissions and CloudTrail audit logging.
 - [Awwwards MCP Server](https://f9xr.org/yoprompts/mcp-server-index/awwwards/): Free MIT MCP server that gives coding agents design inspiration from award-winning sites: screenshots, design DNA, motion capture, and build briefs.
 - [BigQuery MCP](https://f9xr.org/yoprompts/mcp-server-index/bigquery/): Runs BigQuery SQL and lists datasets through Google’s MCP Toolbox, with credentials supplied by the local environment.
+- [Box MCP](https://f9xr.org/yoprompts/mcp-server-index/box/): Box’s hosted server for searching, reading and organising files in Box over OAuth, with Box AI and metadata tools.
 - [Brave Search MCP](https://f9xr.org/yoprompts/mcp-server-index/brave-search/): Brave’s privacy-focused Search API exposed as an MCP server for web and local search results.
+- [Canva MCP](https://f9xr.org/yoprompts/mcp-server-index/canva/): Canva’s remote server for creating, editing, searching and exporting designs, with tools for assets, folders and comments.
 - [Chroma MCP Server](https://f9xr.org/yoprompts/mcp-server-index/chroma/): Gives an agent collection and document operations over Chroma, with semantic search, metadata filters, and full-text search.
 - [Chrome DevTools MCP](https://f9xr.org/yoprompts/mcp-server-index/chrome-devtools/): Let an agent drive a real Chrome instance: inspect the DOM, read console and network activity, and record performance traces.
 - [ClickHouse MCP Server](https://f9xr.org/yoprompts/mcp-server-index/clickhouse/): Runs read-only SQL against ClickHouse, lists databases and tables, and keeps writes behind explicit opt-in flags.
@@ -331,6 +333,8 @@ results, an example of the output shape, and an FAQ.
 - [Git MCP](https://f9xr.org/yoprompts/mcp-server-index/git/): Lets an agent inspect history, diffs, branches and commits in a local repository, and stage changes only when the tool allows it.
 - [GitHub MCP Server](https://f9xr.org/yoprompts/mcp-server-index/github/): Connect an agent to repositories, issues, pull requests, code search, and Actions through GitHub’s official MCP server.
 - [GitLab MCP Server](https://f9xr.org/yoprompts/mcp-server-index/gitlab/): Connect an agent to GitLab projects, issues, merge requests, pipelines, and code search through GitLab’s built-in MCP endpoint.
+- [Gmail MCP](https://f9xr.org/yoprompts/mcp-server-index/gmail/): Google’s official Gmail server for searching, reading and drafting mail, with OAuth scopes that limit what an agent can change.
+- [Google Calendar MCP](https://f9xr.org/yoprompts/mcp-server-index/google-calendar/): Google’s official Calendar server for listing calendars, checking free time and creating or updating events over OAuth.
 - [Google Drive MCP Server](https://f9xr.org/yoprompts/mcp-server-index/google-drive/): Give an agent scoped access to Drive files for search, reading, and summarising documents with a service account or OAuth credentials.
 - [Google Search Console MCP](https://f9xr.org/yoprompts/mcp-server-index/google-search-console/): A community Google Search Console server with search analytics, URL inspection, sitemap management, and period-over-period comparisons.
 - [Google Sheets MCP](https://f9xr.org/yoprompts/mcp-server-index/google-sheets/): Google’s official Sheets server for reading cell values, updating rows and formulas, and adding dimensions over OAuth.
@@ -350,6 +354,7 @@ results, an example of the output shape, and an FAQ.
 - [Obsidian MCP Server](https://f9xr.org/yoprompts/mcp-server-index/obsidian/): Give an agent access to an Obsidian vault for note search, reading, and creation through the local REST API plugin.
 - [OpenSearch MCP](https://f9xr.org/yoprompts/mcp-server-index/opensearch/): Connects an agent to OpenSearch clusters for index inspection, mappings and search queries, including clusters running on AWS.
 - [PayPal MCP](https://f9xr.org/yoprompts/mcp-server-index/paypal/): PayPal’s remote server for payments, invoices, orders and transaction lookups, with a sandbox endpoint for testing.
+- [Perplexity MCP](https://f9xr.org/yoprompts/mcp-server-index/perplexity/): Perplexity’s hosted search server with tools for search, context, ask, research and reason, using OAuth or an API key.
 - [Playwright MCP](https://f9xr.org/yoprompts/mcp-server-index/playwright/): Give an agent a real browser: navigate pages, click, type, and read the accessibility tree through Playwright.
 - [PostgreSQL MCP Server](https://f9xr.org/yoprompts/mcp-server-index/postgres/): Connect an agent to a PostgreSQL database for schema inspection, read queries, and controlled data exploration.
 - [PostHog MCP](https://f9xr.org/yoprompts/mcp-server-index/posthog/): PostHog’s hosted MCP server for product analytics, feature flags, error tracking, session replays, and HogQL queries.
@@ -369,6 +374,7 @@ results, an example of the output shape, and an FAQ.
 - [Supabase MCP](https://f9xr.org/yoprompts/mcp-server-index/supabase/): Connect an agent to a Supabase project for schema inspection, SQL queries, migrations, edge functions, and logs.
 - [TAAFT MCP](https://f9xr.org/yoprompts/mcp-server-index/taaft/): There’s An AI For That’s free remote server: search its AI tools directory, news, models, papers and fundraises with no account or API key.
 - [Tavily MCP](https://f9xr.org/yoprompts/mcp-server-index/tavily/): AI-powered real-time web search and content extraction, available as a hosted MCP endpoint with OAuth or an API key.
+- [Telegram MCP](https://f9xr.org/yoprompts/mcp-server-index/telegram/): Community Telegram server built on Telethon for reading chats, sending messages and media, and managing groups and contacts.
 - [Terraform MCP Server](https://f9xr.org/yoprompts/mcp-server-index/terraform/): Connects an agent to the Terraform Registry and HCP Terraform for provider docs, module discovery, and workspace operations.
 - [Time MCP](https://f9xr.org/yoprompts/mcp-server-index/time/): Gives an agent the current time in a chosen timezone and converts between zones, so schedules and deadlines stop drifting.
 - [Todoist MCP](https://f9xr.org/yoprompts/mcp-server-index/todoist/): Todoist’s hosted server for reading, adding and organising tasks, projects, sections and labels over OAuth.

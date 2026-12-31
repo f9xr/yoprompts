@@ -7,7 +7,7 @@ creator: "Doist"
 transport: "remote"
 homepage: "https://developer.todoist.com/guides"
 tags: [tasks, to-do list, productivity]
-related: [linear, asana, memory]
+related: [linear, asana, google-calendar, memory]
 config: |
   {
     "mcpServers": {

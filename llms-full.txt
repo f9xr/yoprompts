@@ -41110,6 +41110,95 @@ What happens if BigQuery MCP is unreachable?
 
 The agent loses access to the tools BigQuery MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
+### Box MCP
+https://f9xr.org/yoprompts/mcp-server-index/box/
+
+> Box’s hosted server for searching, reading and organising files in Box over OAuth, with Box AI and metadata tools.
+
+#### About this server
+
+Box hosts an MCP server at https://mcp.box.com. An agent can search files, read file content and previews, list folders, ask Box AI about files, and with the write tools on, upload, copy, move and share files and change metadata.
+
+An admin enables MCP in the Box Admin Console and creates Integration Credentials: an OAuth client ID, secret, redirect URI and scopes. The client needs the endpoint, the credentials, the MCP name box-remote-mcp and an authorization token. Box says the old self-hosted community server is deprecated, so start new work with the hosted endpoint.
+
+The server follows Box permissions and does not bypass them. Many write tools are off by default, and the read-only file and folder tools are on. Keep it that way until a task needs more, and test in one folder first.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Box MCP server to this session, then prove it works.
+
+Server: Box MCP
+Transport: remote
+Reference: https://developer.box.com/guides/box-mcp/Configuration to add:
+{
+  "mcpServers": {
+    "box": {
+      "type": "url",
+      "url": "https://mcp.box.com",
+      "name": "box-remote-mcp",
+      "authorization_token": "YOUR_ACCESS_TOKEN"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "box": {
+      "type": "url",
+      "url": "https://mcp.box.com",
+      "name": "box-remote-mcp",
+      "authorization_token": "YOUR_ACCESS_TOKEN"
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Box MCP?
+
+Box's hosted server for searching, reading and organising files in Box over OAuth, with Box AI and metadata tools.
+
+How do I add Box MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Box MCP uses remote transport.
+
+Which transport does Box MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Box MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Box MCP is unreachable?
+
+The agent loses access to the tools Box MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
 ### Brave Search MCP
 https://f9xr.org/yoprompts/mcp-server-index/brave-search/
 
@@ -41200,6 +41289,89 @@ Open the repository to review the source, licence and issue tracker.
 What happens if Brave Search MCP is unreachable?
 
 The agent loses access to the tools Brave Search MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### Canva MCP
+https://f9xr.org/yoprompts/mcp-server-index/canva/
+
+> Canva’s remote server for creating, editing, searching and exporting designs, with tools for assets, folders and comments.
+
+#### About this server
+
+Canva runs a remote MCP server at https://api.canva.com/connect/v1/mcp. An agent can generate designs, search and read the design library, edit designs, upload assets, manage folders, export files in formats such as PDF and PNG, and add comments.
+
+Access is set up in the Canva Developer Portal. Create an app, turn on Canva MCP under Outside Canva, and add your redirect URLs. The app gives you a client ID and client secret, and each user signs in with OAuth. Some features, such as resizing and brand kits, need a paid Canva plan.
+
+Tools such as generate-design and export-design use plan credits, and edits change real designs. Point the server at a test folder first, and review any change to a shared brand design.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Canva MCP server to this session, then prove it works.
+
+Server: Canva MCP
+Transport: remote
+Reference: https://www.canva.dev/docs/mcp/Configuration to add:
+{
+  "mcpServers": {
+    "canva": {
+      "url": "https://api.canva.com/connect/v1/mcp"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "canva": {
+      "url": "https://api.canva.com/connect/v1/mcp"
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Canva MCP?
+
+Canva's remote server for creating, editing, searching and exporting designs, with tools for assets, folders and comments.
+
+How do I add Canva MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Canva MCP uses remote transport.
+
+Which transport does Canva MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Canva MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Canva MCP is unreachable?
+
+The agent loses access to the tools Canva MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
 ### Chroma MCP Server
 https://f9xr.org/yoprompts/mcp-server-index/chroma/
@@ -42878,6 +43050,188 @@ What happens if GitLab MCP Server is unreachable?
 
 The agent loses access to the tools GitLab MCP Server provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
+### Gmail MCP
+https://f9xr.org/yoprompts/mcp-server-index/gmail/
+
+> Google’s official Gmail server for searching, reading and drafting mail, with OAuth scopes that limit what an agent can change.
+
+#### About this server
+
+Google’s Gmail MCP server lets an agent search and read messages and threads, create drafts, send mail, and change labels. It is one of the generally available Google Workspace MCP servers, each with its own endpoint. Gmail is at https://gmailmcp.googleapis.com/mcp/v1.
+
+Setup uses OAuth 2.0. Create an OAuth client in a Google Cloud project, enable the Gmail API and the MCP service, and mark the client for use with an AI agent. The client ID and secret go in the config shown above. The scopes decide what the agent can do, from gmail.readonly up to gmail.modify and settings access.
+
+Mail is sensitive and a sent message cannot be recalled. Start with read-only or compose scope. Ask the agent to save drafts for review, and add send access only when the workflow needs it.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Gmail MCP server to this session, then prove it works.
+
+Server: Gmail MCP
+Transport: remote
+Reference: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-serverConfiguration to add:
+{
+  "mcpServers": {
+    "gmail": {
+      "serverUrl": "https://gmailmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET"
+      }
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "gmail": {
+      "serverUrl": "https://gmailmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET"
+      }
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Gmail MCP?
+
+Google's official Gmail server for searching, reading and drafting mail, with OAuth scopes that limit what an agent can change.
+
+How do I add Gmail MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Gmail MCP uses remote transport.
+
+Which transport does Gmail MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Gmail MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Gmail MCP is unreachable?
+
+The agent loses access to the tools Gmail MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### Google Calendar MCP
+https://f9xr.org/yoprompts/mcp-server-index/google-calendar/
+
+> Google’s official Calendar server for listing calendars, checking free time and creating or updating events over OAuth.
+
+#### About this server
+
+Google’s Calendar MCP server lets an agent list calendars, look up events, check free and busy time, and create or update events. It is one of the generally available Google Workspace MCP servers. Calendar is at https://calendarmcp.googleapis.com/mcp/v1.
+
+Setup uses OAuth 2.0 with a client ID and secret from a Google Cloud project, the same way as the other Workspace servers. Mark the OAuth client for use with an AI agent. Scopes range from calendar.calendarlist.readonly and calendar.events.readonly to calendar.events for write access.
+
+An agent that can write events can move meetings and invite people. Grant read-only scope for scheduling questions. For write access, let the agent propose events and confirm each change before it goes to the calendar.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Google Calendar MCP server to this session, then prove it works.
+
+Server: Google Calendar MCP
+Transport: remote
+Reference: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-serverConfiguration to add:
+{
+  "mcpServers": {
+    "calendar": {
+      "serverUrl": "https://calendarmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET"
+      }
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "calendar": {
+      "serverUrl": "https://calendarmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET"
+      }
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Google Calendar MCP?
+
+Google's official Calendar server for listing calendars, checking free time and creating or updating events over OAuth.
+
+How do I add Google Calendar MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Google Calendar MCP uses remote transport.
+
+Which transport does Google Calendar MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Google Calendar MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Google Calendar MCP is unreachable?
+
+The agent loses access to the tools Google Calendar MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
 ### Google Drive MCP Server
 https://f9xr.org/yoprompts/mcp-server-index/google-drive/
 
@@ -44519,6 +44873,95 @@ Open the project site to review the source and licence.
 What happens if PayPal MCP is unreachable?
 
 The agent loses access to the tools PayPal MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### Perplexity MCP
+https://f9xr.org/yoprompts/mcp-server-index/perplexity/
+
+> Perplexity’s hosted search server with tools for search, context, ask, research and reason, using OAuth or an API key.
+
+#### About this server
+
+Perplexity hosts an MCP server at https://api.perplexity.ai/mcp over Streamable HTTP. It gives an agent five tools: perplexity_search, perplexity_context, perplexity_ask, perplexity_research and perplexity_reason. Each one returns an answer with sources.
+
+Clients that support OAuth 2.1 with dynamic client registration can sign in with a Perplexity account. Other clients send an API key as a bearer token, as the config above does. An open-source local server is also available from perplexityai/modelcontextprotocol with PERPLEXITY_API_KEY. Tool calls are billed to the key or the signed-in organization at standard API rates.
+
+Keep the key out of shared files. Most clients can turn off tools you do not need, so enable only the ones the task uses and watch usage against your rate limits.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Perplexity MCP server to this session, then prove it works.
+
+Server: Perplexity MCP
+Transport: local + remote
+Reference: https://docs.perplexity.ai/guides/mcp-serverConfiguration to add:
+{
+  "mcpServers": {
+    "perplexity": {
+      "url": "https://api.perplexity.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PERPLEXITY_API_KEY}"
+      }
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "perplexity": {
+      "url": "https://api.perplexity.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PERPLEXITY_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Perplexity MCP?
+
+Perplexity's hosted search server with tools for search, context, ask, research and reason, using OAuth or an API key.
+
+How do I add Perplexity MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Perplexity MCP uses local + remote transport.
+
+Which transport does Perplexity MCP use?
+
+Local + remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Perplexity MCP?
+
+Open the repository to review the source, licence and issue tracker.
+
+What happens if Perplexity MCP is unreachable?
+
+The agent loses access to the tools Perplexity MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
 ### Playwright MCP
 https://f9xr.org/yoprompts/mcp-server-index/playwright/
@@ -46162,6 +46605,91 @@ Open the repository to review the source, licence and issue tracker.
 What happens if Tavily MCP is unreachable?
 
 The agent loses access to the tools Tavily MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### Telegram MCP
+https://f9xr.org/yoprompts/mcp-server-index/telegram/
+
+> Community Telegram server built on Telethon for reading chats, sending messages and media, and managing groups and contacts.
+
+#### About this server
+
+Telegram MCP connects an MCP client to a Telegram account through Telethon. An agent can search chats, read and send messages, handle media, and manage groups, contacts, folders and account settings.
+
+Install it from the repository with uv, copy .env.example to .env, and set TELEGRAM_API_ID and TELEGRAM_API_HASH from Telegram’s developer portal. Then run uv run telegram-mcp-generate-session to log in and save TELEGRAM_SESSION_STRING. The default transport is stdio. A Streamable HTTP mode can serve the same account on loopback for several clients.
+
+The session string gives full access to the Telegram account, so keep it private and out of version control. Tools can send messages and delete chat history, so check each action before it reaches a real person.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Telegram MCP server to this session, then prove it works.
+
+Server: Telegram MCP
+Transport: local
+Reference: https://github.com/chigwell/telegram-mcpConfiguration to add:
+{
+  "mcpServers": {
+    "telegram": {
+      "command": "uv",
+      "args": ["--directory", "/absolute/path/to/telegram-mcp", "run", "telegram-mcp"]
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "telegram": {
+      "command": "uv",
+      "args": ["--directory", "/absolute/path/to/telegram-mcp", "run", "telegram-mcp"]
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Telegram MCP?
+
+Community Telegram server built on Telethon for reading chats, sending messages and media, and managing groups and contacts.
+
+How do I add Telegram MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Telegram MCP uses local transport.
+
+Which transport does Telegram MCP use?
+
+Local transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Telegram MCP?
+
+Open the repository to review the source, licence and issue tracker.
+
+What happens if Telegram MCP is unreachable?
+
+The agent loses access to the tools Telegram MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
 ### Terraform MCP Server
 https://f9xr.org/yoprompts/mcp-server-index/terraform/

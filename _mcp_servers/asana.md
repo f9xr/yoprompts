@@ -7,7 +7,7 @@ creator: "Asana"
 transport: "remote"
 homepage: "https://developers.asana.com/docs/using-asanas-mcp-server"
 tags: [project management, tasks, planning]
-related: [atlassian, linear, todoist]
+related: [atlassian, linear, todoist, google-calendar]
 config: |
   claude mcp add --transport http \
     --client-id YOUR_CLIENT_ID \

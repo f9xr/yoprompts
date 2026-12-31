@@ -178,7 +178,9 @@ https://f9xr.org/yoprompts/mcp-server-index/atlassian/
 https://f9xr.org/yoprompts/mcp-server-index/aws/
 https://f9xr.org/yoprompts/mcp-server-index/awwwards/
 https://f9xr.org/yoprompts/mcp-server-index/bigquery/
+https://f9xr.org/yoprompts/mcp-server-index/box/
 https://f9xr.org/yoprompts/mcp-server-index/brave-search/
+https://f9xr.org/yoprompts/mcp-server-index/canva/
 https://f9xr.org/yoprompts/mcp-server-index/chroma/
 https://f9xr.org/yoprompts/mcp-server-index/chrome-devtools/
 https://f9xr.org/yoprompts/mcp-server-index/clickhouse/
@@ -199,6 +201,8 @@ https://f9xr.org/yoprompts/mcp-server-index/firecrawl/
 https://f9xr.org/yoprompts/mcp-server-index/git/
 https://f9xr.org/yoprompts/mcp-server-index/github/
 https://f9xr.org/yoprompts/mcp-server-index/gitlab/
+https://f9xr.org/yoprompts/mcp-server-index/gmail/
+https://f9xr.org/yoprompts/mcp-server-index/google-calendar/
 https://f9xr.org/yoprompts/mcp-server-index/google-drive/
 https://f9xr.org/yoprompts/mcp-server-index/google-search-console/
 https://f9xr.org/yoprompts/mcp-server-index/google-sheets/
@@ -218,6 +222,7 @@ https://f9xr.org/yoprompts/mcp-server-index/notion/
 https://f9xr.org/yoprompts/mcp-server-index/obsidian/
 https://f9xr.org/yoprompts/mcp-server-index/opensearch/
 https://f9xr.org/yoprompts/mcp-server-index/paypal/
+https://f9xr.org/yoprompts/mcp-server-index/perplexity/
 https://f9xr.org/yoprompts/mcp-server-index/playwright/
 https://f9xr.org/yoprompts/mcp-server-index/postgres/
 https://f9xr.org/yoprompts/mcp-server-index/posthog/
@@ -237,6 +242,7 @@ https://f9xr.org/yoprompts/mcp-server-index/stripe/
 https://f9xr.org/yoprompts/mcp-server-index/supabase/
 https://f9xr.org/yoprompts/mcp-server-index/taaft/
 https://f9xr.org/yoprompts/mcp-server-index/tavily/
+https://f9xr.org/yoprompts/mcp-server-index/telegram/
 https://f9xr.org/yoprompts/mcp-server-index/terraform/
 https://f9xr.org/yoprompts/mcp-server-index/time/
 https://f9xr.org/yoprompts/mcp-server-index/todoist/

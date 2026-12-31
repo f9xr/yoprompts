@@ -9,7 +9,7 @@ transport: "remote"
 repo_url: "https://github.com/exa-labs/exa-mcp-server"
 homepage: "https://docs.exa.ai/reference/exa-mcp"
 tags: [search, research, web, semantic search]
-related: [tavily, brave-search, firecrawl]
+related: [tavily, brave-search, firecrawl, perplexity]
 config: |
   {
     "mcpServers": {
