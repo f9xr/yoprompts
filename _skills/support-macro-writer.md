@@ -17,7 +17,7 @@ usage: |
 
   Issue and product details:
   [paste tickets or notes]
-related_skills: [copy-editing, internal-comms, api-docs-writer]
+related_skills: [copy-editing, customer-escalation-brief, internal-comms, api-docs-writer]
 skill_file: |
   ---
   name: support-macro-writer

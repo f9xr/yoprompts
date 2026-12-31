@@ -18,7 +18,7 @@ usage: |
 
   Contract text:
   [paste agreement]
-related_skills: [prd-writer, financial-model-review, research-synthesis]
+related_skills: [nda-review, prd-writer, financial-model-review, research-synthesis]
 skill_file: |
   ---
   name: contract-review

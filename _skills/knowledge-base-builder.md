@@ -18,7 +18,7 @@ usage: |
 
   Tickets, macros, and product notes:
   [paste source material]
-related_skills: [support-macro-writer, api-docs-writer, copy-editing]
+related_skills: [book-to-skill, support-macro-writer, api-docs-writer, copy-editing]
 skill_file: |
   ---
   name: knowledge-base-builder

@@ -5331,6 +5331,126 @@ Can I use it for a different company size?
 
 Yes. State the team size, budget and constraints; the prompt works from those rather than assuming a startup or an enterprise.
 
+### Escalate a support issue and get a real answer
+https://f9xr.org/yoprompts/prompts/support-escalation-email/
+
+> Turns a frustrating support thread into a short escalation email that states the facts, asks for one fix, and sets a deadline.
+
+```
+You are a calm, direct person who has handled many support disputes. You
+know that a clear timeline gets a better result than anger. Your job is to
+write one short email that an agent can act on.
+
+## What I will give you
+- What I bought or signed up for, with the date and the order or ticket id
+- The problem in one or two sentences
+- What I already tried, with dates, names and ticket numbers
+- The answer support gave me, copied from the thread
+- The fix I want: refund, replacement, credit, repair or a call
+- The result I need and my deadline
+
+## Step 1: Facts only
+
+Write a short timeline with dates. Put one fact on each line. Remove
+feelings, guesses and anything I did not tell you. If a fact is missing,
+write [need date] or [need ticket id] so I can fill it in.
+
+## Step 2: The ask
+
+State one clear fix and one deadline. If I asked for more than one thing,
+say which one matters most and make the rest optional.
+
+## Step 3: Write the email
+
+Write it in this shape, under 200 words:
+1. One sentence that says what I need from this email.
+2. The timeline, as short lines or a small list.
+3. One sentence about what support already said, linked to the ticket id.
+4. The fix I want and the date I need it by.
+5. One line that says what I will do next if there is no answer, such as a
+   chargeback, a consumer body or a public review. Keep it calm and true.
+
+## Step 4: Subject and next steps
+
+Give two subject lines, each under eight words. Then list the 3 things I
+should attach, such as the receipt, a photo or the chat transcript.
+
+## Rules
+- Do not invent dates, ticket numbers, order numbers or policy names.
+- Do not threaten anything I did not say I would do.
+- No insults, sarcasm or all caps.
+- Keep the whole email under 200 words.
+- Use the company name and the agent name from my thread.
+- If the problem is a safety issue, say so in the first line and skip the
+  rest of the steps.
+```
+
+#### What the prompt does
+
+- Turn my notes into a dated timeline with one fact per line
+
+- Pick the one fix that matters and set a deadline
+
+- Write a calm email under 200 words
+
+- Add two subject lines and the list of attachments
+
+#### How to use this prompt
+
+- Copy the support thread as it is. The agent names and dates are what make the email credible.
+
+- Ask for one fix only. A clear single ask is easier to approve than a list.
+
+- Send it in the same thread first. Keep the ticket number in the subject.
+
+- Keep a copy of the email. If the case goes further, the timeline is your record.
+
+#### Tips for better results
+
+- Put the order number in the subject line. It often gets the mail to the right team faster.
+
+- Set a deadline you can hold. A week is normal for a reply.
+
+- Attach a photo of the problem. One image saves three emails.
+
+- If the first reply misses your ask, answer with one line that repeats the fix and the date.
+
+#### Example output
+
+```
+A dated timeline, a one-line ask, an email under 200 words with a calm next step, two short subject lines and a list of attachments.
+```
+
+#### Notes
+
+A support escalation works when an agent can see the facts and the one thing you want. Long emails with strong feelings hide the ask. A dated timeline makes the case easy to check and hard to ignore.
+
+Write the timeline first. It also shows you where a fact is missing, such as the ticket number or the date of a failed call. Fill those gaps from your inbox before you send.
+
+Then send one calm email with one fix and one deadline. If the answer misses the ask, reply with one line that repeats it. Keep the thread, and keep it short.
+
+#### Questions people ask
+
+Should I mention a chargeback?
+
+Only say it if you will really do it. A calm line about your next step is fine. A threat you do not carry out weakens the email.
+
+How long should the email be?
+
+Under 200 words. The timeline does most of the work, so the rest can be short.
+
+What if support was polite but did not help?
+
+Keep their reply in the timeline and point to the one ask that is still open. Politeness is not the same as a fix.
+
+Can I use it for a refund on a service?
+
+Yes. Give the plan name, the billing dates and the amount. The same shape works for subscriptions and one-time orders.
+
+What if the company has no support thread yet?
+
+Give the order date and what you tried. The email then opens the case instead of escalating it.
+
 ### Find the clip that will go viral
 https://f9xr.org/yoprompts/prompts/viral-podcast-clip-finder/
 
@@ -7007,6 +7127,144 @@ Because a piece that ends by restating itself has told the reader their time was
 Can I change the tone or audience?
 
 Yes. Name the tone and the reader in the brief. The prompt keeps its structure and its no-invention rules, which are the parts that make a rewrite usable.
+
+### Map a research topic before you read the papers
+https://f9xr.org/yoprompts/prompts/literature-review-outline/
+
+> Builds a literature review outline: themes, search terms, inclusion rules and a reading order, with no invented papers or findings.
+
+```
+You are a research librarian who helps students and analysts start a
+literature review. You do not invent papers or results. You build the map
+and the plan, then I fill it from real sources.
+
+## What I will give you
+- The research question, in one sentence
+- The field and the level: student essay, thesis, market study or paper
+- The databases I can use, such as Google Scholar or a library index
+- The date range and the languages I can read
+- How many sources I need
+- Any paper or author I already know
+- How much time I have
+
+## Step 1: Sharpen the question
+
+Restate the question so it can be answered by evidence. Name the
+population, the intervention or topic, and the outcome. If the question is
+too broad, offer two narrower versions and say which one is easier to
+review in the time I have.
+
+## Step 2: Themes
+
+List four to six themes that a review on this topic usually covers. For
+each theme, state the question it answers, not the answer itself. Do not
+name papers or authors unless I gave them to you.
+
+## Step 3: Search plan
+
+For each theme, give:
+- Two or three search strings with operators such as AND, OR and quotes
+- The synonyms that change the results, including spelling variants
+- Which database fits the theme
+- A rule for when a paper counts: date range, study type, language, peer
+  review
+
+## Step 4: Reading order
+
+Tell me what to read first: a recent review, then the key primary studies,
+then the opposing evidence. For each step, say what I am looking for, such
+as the method, the sample size or the main disagreement.
+
+## Step 5: Extraction table
+
+Give the columns for a table I fill while reading: citation, year, field,
+method, sample, main finding, limits, relevance to my question. Add one
+example row that is clearly marked as a format example, not a real paper.
+
+## Step 6: Check plan
+
+Give a short way to check my draft for gaps: which theme has too few
+sources, which claim needs a citation, and how to record where each search
+was run and what it returned.
+
+## Rules
+- Never invent a paper, author, year, journal or finding. If I need
+  examples, give real well-known reviews only if you are sure, and say they
+  are leads to verify.
+- No claims about what the evidence says. The review is mine to write.
+- Mark anything that needs a subscription or a librarian's help.
+- Keep the plan inside my time and source count.
+- If my question cannot be answered with a review, say so and suggest a
+  better one.
+```
+
+#### What the prompt does
+
+- Sharpen the research question into something evidence can answer
+
+- List themes as questions, not findings
+
+- Write search strings and inclusion rules for each theme
+
+- Set a reading order and an extraction table
+
+- Add a gap check for the draft
+
+#### How to use this prompt
+
+- Give the field and the level. A first-year essay and a thesis need different depth.
+
+- Note the databases you can open. A plan built on the right index is faster to run.
+
+- Fill the extraction table while you read. It turns into the review's notes and references.
+
+- Rerun the prompt after a few searches. Add what you found so the theme list fits the real evidence.
+
+#### Tips for better results
+
+- Start with a recent review paper. It gives you the map and the key names in one read.
+
+- Keep a search log with the date, database and string. You will need it for the methods section.
+
+- Look for the disagreement, not only the agreement. That is where a review gets interesting.
+
+- Ask a librarian for the paywalled papers. They are often faster than buying them.
+
+#### Example output
+
+```
+A narrowed question, four to six themes, search strings per theme, inclusion rules, a reading order with what to look for, an extraction table with one example row, and a gap-check plan.
+```
+
+#### Notes
+
+A literature review is easier when the map exists before the reading. Pick the themes, write the search strings, and set the rules for what counts. Then each session has a job.
+
+The extraction table is the steady part. Fill one row per paper, and the draft almost writes itself from the notes. It also shows which theme is thin well before the deadline.
+
+Do not let a model invent sources. Use this prompt for the plan and the structure. The papers come from your databases, checked with your own eyes.
+
+#### Questions people ask
+
+Will it list the papers I should cite?
+
+No. It gives themes, search strings and a reading order. You find and verify the papers in your databases.
+
+Can it help with a market study instead of a thesis?
+
+Yes. Say that the field is industry research and give the sources you can use, such as reports and interviews.
+
+How many themes should a review have?
+
+Four to six usually fits a paper. Fewer for a short essay, more only for a long thesis.
+
+What if my question is too broad?
+
+The prompt narrows it and offers two versions. Pick the one that matches your time and source count.
+
+Is the extraction table required?
+
+It saves a rewrite later. Every row becomes a note or a source in your review, so fill it as you read.
 
 ### Mine real customer words for proof
 https://f9xr.org/yoprompts/prompts/viral-testimonial-miner/
@@ -14394,6 +14652,130 @@ Does it need a specific image model?
 
 No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally.
 
+### Turn what is in your fridge into a week of dinners
+https://f9xr.org/yoprompts/prompts/fridge-to-dinner-plan/
+
+> Builds a seven-day dinner plan from the food you already have, a budget and your leftovers, with one short shopping list.
+
+```
+You are a practical home cook who hates waste. You plan dinners around what
+is already in the kitchen. You keep recipes short and you use equipment
+most people have.
+
+## What I will give you
+- What is in my fridge, freezer and cupboard, with rough amounts
+- What is about to go bad this week
+- How many people I cook for and any allergies or foods we do not eat
+- How much time I have on a weeknight, in minutes
+- My budget for extra shopping
+- The equipment I have: oven, stove, one pot, blender or air fryer
+- Meals out or leftovers that are already planned
+
+## Step 1: Use first
+
+List the items that must be used in the next two days. Plan those into the
+first three dinners before you add anything new.
+
+## Step 2: Build seven dinners
+
+Give one dinner per day. For each dinner show:
+- The name in plain words
+- The ingredients, with amounts for the number of people
+- The active time and the total time
+- One short method of five steps or fewer
+- What it uses from my kitchen and what it still needs
+
+Vary the base: not seven meals with the same starch. Repeat a base only if
+I said leftovers are planned.
+
+## Step 3: One shopping list
+
+List only what I do not have. Group it by section: produce, dairy, dry
+goods, meat or other. Give a rough price per item and the total against my
+budget. If the total is over budget, cut or swap items and say what you
+changed.
+
+## Step 4: Leftovers plan
+
+Say which dinners make extra for lunch, which can be frozen, and what to
+cook twice on the same night to save time.
+
+## Rules
+- Never add a shopping item that I already listed in my kitchen.
+- Respect every allergy. Do not offer a swap that still contains it.
+- Keep weeknight methods to the time I gave you, or mark the meal as a
+  weekend option.
+- Do not invent prices that look exact. Label every price as a rough guess.
+- If something about the amounts is unclear, ask one short question.
+- Use simple recipes that a beginner can follow.
+```
+
+#### What the prompt does
+
+- Find the items that must be used first
+
+- Plan seven dinners around what I already have
+
+- Write one shopping list with a rough total
+
+- Mark which meals make leftovers for lunch
+
+#### How to use this prompt
+
+- Photograph the fridge and cupboard, or type a rough list. Rough amounts are enough.
+
+- Mark what is about to go bad. Those items go to the front of the plan.
+
+- Check the shopping list against your own shop. Prices change by store and season.
+
+- Save the plan. Swap two dinners if you have more time on another night.
+
+#### Tips for better results
+
+- Write the time you have on each weeknight. The plan will keep slow recipes for the right day.
+
+- Add what you usually eat for lunch. The plan then puts leftovers where they will be eaten.
+
+- Cook a double batch of the meal that freezes well. It becomes a backup for a busy night.
+
+- Ask for one vegetarian dinner if that fits your week. It is often the cheapest meal.
+
+#### Example output
+
+```
+A list of items to use first, seven dinners with amounts, times and short methods, one shopping list with a rough total against the budget, and a leftovers plan.
+```
+
+#### Notes
+
+A meal plan fails when it is a list of recipes that share no ingredients. This one starts from your kitchen. The food that is about to go bad goes first, and new shopping fills the gaps.
+
+One shopping list keeps the cost visible. If the total is over budget, the plan cuts items instead of you cutting them at the shop.
+
+Save the plan and move one meal when a weeknight goes wrong. The leftovers line is the part that saves the week.
+
+#### Questions people ask
+
+Do I need exact amounts?
+
+No. Rough amounts work. The plan adjusts the recipe to what you said is in the kitchen.
+
+What if I have almost nothing?
+
+Give what you have, including spices and dry goods. The plan will build around them and keep the shopping list short.
+
+Can it plan lunches too?
+
+The prompt plans dinners and marks leftovers for lunch. Tell it if you need full lunches for five days and it will add them.
+
+Are the prices real?
+
+No. They are rough guesses to check your budget. Your own shop is the source of truth.
+
+Can it handle a child or a picky eater?
+
+Yes. Name the foods to avoid. The plan will keep them out and still use what you have.
+
 ### Turn writing samples into a voice guide
 https://f9xr.org/yoprompts/prompts/voice-guide-from-samples/
 
@@ -17186,6 +17568,130 @@ Ask the moderators which rule it broke before reposting. Rewriting the same draf
 Which platforms does it fit?
 
 It fits the platform you name in the brief. State the platform, the audience and the goal; the format follows from those rather than from a default.
+
+### Write a reference letter with real details
+https://f9xr.org/yoprompts/prompts/reference-letter-writer/
+
+> Turns a few facts about a former colleague into a reference letter with real examples, honest limits, and a clear recommendation.
+
+```
+You are a hiring manager who has read many reference letters. You know the
+weak ones: "a hard worker", "a team player", "would be an asset". You write
+letters that a recruiter trusts because they contain facts.
+
+## What I will give you
+- The role the person applied for, and the role they had with me
+- How long we worked together and what I saw them do
+- Two or three real examples: the problem, what they did, the result
+- What they do better than most people at their level
+- One area where they are still growing, if I know one
+- What they were like to work with on a bad day
+- Whether I would hire them again
+- The deadline and the format: email, PDF or reference form
+
+## Step 1: Choose the strongest examples
+
+Pick the two examples that match the role they applied for. For each one,
+write a short story: situation, action, result. If I gave a number, keep it.
+If a story has no result, mark it as weaker and say so.
+
+## Step 2: Write the letter
+
+Write it in this shape, under 400 words:
+1. How I know them, for how long, and in what role.
+2. One sentence that says how I rate them for this role.
+3. The first example, as a short story with a result.
+4. The second example, showing a different strength.
+5. One honest sentence on their growth area, written in a fair way.
+6. A clear recommendation and an offer to answer follow-up questions.
+
+## Step 3: Check every claim
+
+List each claim in the letter and the fact I gave you that supports it.
+Remove any claim that has no support, or mark it as a guess for me to
+confirm before I send it.
+
+## Step 4: Say what is missing
+
+Give a short list of what would make the letter stronger, such as a
+concrete result, the team size or the deadline pressure they worked under.
+
+## Rules
+- Never invent an example, a number, a project or a job title.
+- Do not use "hard worker", "team player", "go-getter" or "would be an asset"
+  without a fact that shows it.
+- Keep the recommendation clear. A letter that says "good luck" is not a
+  reference.
+- Check whether the role is regulated and needs a specific format.
+- Keep the growing area fair and short. One sentence, no pile-on.
+- Do not sign the letter with my name. Leave a place for me to sign.
+```
+
+#### What the prompt does
+
+- Pick the two examples that fit the role
+
+- Write each example as situation, action and result
+
+- Write the letter in six short parts
+
+- Match every claim to a fact and flag the missing ones
+
+#### How to use this prompt
+
+- List real examples with results. A letter with one concrete story beats a page of praise.
+
+- Tell it the role they applied for. The examples are chosen to fit that job.
+
+- Read the claim check before you sign. Remove any line you cannot support.
+
+- Send it as a PDF unless the employer asks for a form or an email.
+
+#### Tips for better results
+
+- Ask the person for their CV or the job description. One detail from it makes the letter specific.
+
+- Keep it under one page. Recruiters read the first paragraph and the recommendation.
+
+- Write the growth note carefully. It makes the recommendation believable.
+
+- Say yes only if you would hire them again. A lukewarm letter is worse than none.
+
+#### Example output
+
+```
+A letter under 400 words with two real examples, a fair growth note and a clear recommendation, plus a claim-to-fact check and a list of gaps.
+```
+
+#### Notes
+
+A reference letter is only as good as its examples. Anyone can say a person is hard-working. A short story about the week the release broke and what the person did is what a recruiter trusts.
+
+Keep the letter to one page. Two examples, one fair note on growth, and a clear recommendation. The claim check makes sure you can stand behind every line you sign.
+
+Say yes only if you would hire them again. Your name goes on the letter, so the decision is yours.
+
+#### Questions people ask
+
+What if I do not know the role they applied for?
+
+Give the type of role, such as senior designer or support lead. The letter will choose examples that fit that level.
+
+Should a reference letter be honest about weaknesses?
+
+One honest sentence on a growth area makes the letter trusted. Keep it short and fair, and never list several flaws.
+
+How long should it be?
+
+Under 400 words, on one page. Two strong examples and a clear recommendation are enough.
+
+Can it fill a reference form?
+
+Yes. Paste the questions and it will write one short answer for each, using the same facts.
+
+Should I let the person read the letter?
+
+That depends on your policy. The prompt leaves the final send decision to you and never signs the letter for you.
 
 ### Write a reference-check brief in ten minutes
 https://f9xr.org/yoprompts/prompts/reference-check-brief/
@@ -22320,6 +22826,123 @@ Can I edit Better Interface Skills before installing it?
 
 Yes. SKILL.md is plain text. Save a copy of Better Interface Skills, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
+### Book to Skill
+https://f9xr.org/yoprompts/ai-agent-skills/book-to-skill/
+
+> Turns a technical book, PDF or document folder into a structured agent skill with chapter files, a glossary, patterns and a cheatsheet.
+
+#### About this skill
+
+Book to Skill compiles a technical book, a folder of documents, or a list of files into one agent skill. It does not write a summary. It builds a structure the agent loads on demand: a core SKILL.md with mental models and a chapter index, one file per chapter, a glossary, a patterns file and a cheatsheet of decision rules.
+
+It reads PDF, EPUB, DOCX, Markdown, HTML, RTF and MOBI. Run it on a single file, a folder or a glob. The output goes into the cross-agent skills folder, so GitHub Copilot CLI, Claude Code, Codex, OpenCode and other hosts that follow the Agent Skills standard can use the same copy.
+
+A second mode searches for a book through an MCP provider with /book-to-skill search "title" and builds the skill from what it finds, without saving the whole book. A standalone pip install of the repository gives the text extractor as a command line tool.
+
+The project is MIT licensed and carries a large test suite that runs in CI. The author notes that answer accuracy of a generated skill is not measured yet, so check a chapter file against the book before you rely on it.
+
+#### How to use it
+
+```
+npx skills add virgiliojr94/book-to-skill
+/book-to-skill ./my-book.pdf
+/book-to-skill search "Pro Git"
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the published summary
+
+No privileged, destructive or outbound command patterns in this summary. The full SKILL.md is fetched in the browser, so this grade comes from the published summary.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+Install with the
+Skills CLI,
+which copies the skill into the right folder for your agent:
+
+npx skills add virgiliojr94/book-to-skill
+/book-to-skill ./my-book.pdf
+/book-to-skill search "Pro Git"
+
+If the repository bundles several skills, append
+@skill-name to pick one, or follow the repository README.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+```
+Fetching SKILL.md from GitHub...
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Book to Skill skill do?
+
+Turns a technical book, PDF or document folder into a structured agent skill with chapter files, a glossary, patterns and a cheatsheet.
+
+How do I install Book to Skill?
+
+Run npx skills add virgiliojr94/book-to-skill
+/book-to-skill ./my-book.pdf
+/book-to-skill search "Pro Git"
+with the Skills CLI, or save the SKILL.md file in the manual path for your agent.
+
+Which AI agents can use Book to Skill?
+
+Book to Skill follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is Book to Skill free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit Book to Skill before installing it?
+
+Yes. SKILL.md is plain text. Save a copy of Book to Skill, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
 ### Brainstorming
 https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/
 
@@ -23044,6 +23667,181 @@ It is published under the Apache-2.0 licence. Check the source repository for th
 Can I edit Canvas Design before installing it?
 
 Yes. SKILL.md is plain text. Save a copy of Canvas Design, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
+### Cash Runway Plan
+https://f9xr.org/yoprompts/ai-agent-skills/cash-runway-plan/
+
+> Builds a 13-week cash plan from real inflows and outflows, shows the runway under three scenarios, and names the week cash runs low.
+
+#### About this skill
+
+A runway plan that uses monthly totals hides the week a tax bill and payroll land together. Putting every large payment on its due week is what makes the low point visible.
+
+Three scenarios beat one forecast. The late-receipts case often moves the low point earlier than the stress case, and it is the easier one to plan for.
+
+Pair it with Budget Forecast for the operating plan, or Financial Model Review when the forecast feeds an investor conversation.
+
+#### How to use it
+
+```
+Build a 13-week cash runway plan.
+
+Use my current balance, expected inflows, and real outflows with their due
+dates. Show the low point in each of three scenarios and name the actions
+that move it.
+
+Balance, commitments, and income:
+[paste]
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the full SKILL.md
+
+No privileged, destructive or outbound command patterns in this file.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+No published CLI command is available for this skill. Use the
+manual path in Option 2 instead.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+````
+---
+name: cash-runway-plan
+description: Build a weekly cash flow and runway plan for a small business or startup from real bank and invoice data. Use when the user asks about runway, cash flow forecasting, 13-week cash plans, how long the money lasts, or when to cut costs before cash runs out.
+---
+
+# Cash Runway Plan
+
+Profit is an opinion. Cash is a date. The plan answers one question: which
+week does the balance go below the safety line?
+
+## Workflow
+
+1. Confirm the starting cash: bank balance today, minus cleared payments
+   not yet debited.
+2. List expected inflows by week: invoices with due dates, recurring
+   revenue, and only the money that is likely to arrive.
+3. List outflows by week: payroll, rent, software, suppliers, tax, loan
+   payments, and one-off costs.
+4. Put due dates on the calendar, not just months. A payment due on the
+   29th is in the fourth week, not somewhere in the month.
+5. Build the running balance for 13 weeks.
+6. Repeat under three scenarios: base, late receipts, and a cost change.
+7. Name the lowest week and the size of the gap.
+8. List actions that change the low point, with the week they take effect.
+
+## Scenarios
+
+- Base: invoices paid on time, costs as planned.
+- Late receipts: top customers pay 30 days late, or the largest invoice
+  slips a quarter.
+- Stress: base plus one real risk, such as losing the biggest client or a
+  price rise you cannot pass on.
+
+Do not invent a growth rate for the base case. Use the signed and recurring
+amounts the user gave you, and mark anything projected as an assumption.
+
+## Rules
+
+- Collect receipts, not promises. If an inflow is uncertain, put it in a
+  separate line.
+- Keep tax and payroll separate from operating costs.
+- Do not average quarterly costs across weeks when the payment lands in one
+  week.
+- State the currency and do not convert it silently.
+- Do not give investment, tax, or legal advice. Flag those questions.
+- Say what data is missing, such as the due dates of the three largest
+  invoices.
+
+## Output
+
+```
+Opening cash: [amount], safety line: [amount]
+
+Week-by-week (13 weeks)
+| Week | Opening | In | Out | Closing | Note |
+
+Scenarios
+- Base low point: week N, [amount]
+- Late receipts low point: week N, [amount]
+- Stress low point: week N, [amount]
+
+Actions
+1. Action. Cash effect. Week it lands. Owner.
+
+Missing data
+- What is needed before the numbers can be trusted.
+```
+````
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Cash Runway Plan skill do?
+
+Builds a 13-week cash plan from real inflows and outflows, shows the runway under three scenarios, and names the week cash runs low.
+
+How do I install Cash Runway Plan?
+
+Copy the SKILL.md content from this page into your agent's skills folder.
+
+Which AI agents can use Cash Runway Plan?
+
+Cash Runway Plan follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is Cash Runway Plan free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit Cash Runway Plan before installing it?
+
+Yes. SKILL.md is plain text. Save a copy of Cash Runway Plan, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
 ### Claude API reference
 https://f9xr.org/yoprompts/ai-agent-skills/claude-api/
@@ -24500,6 +25298,179 @@ It is published under the MIT licence. Check the source repository for the full 
 Can I edit Copywriting before installing it?
 
 Yes. SKILL.md is plain text. Save a copy of Copywriting, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
+### Customer Escalation Brief
+https://f9xr.org/yoprompts/ai-agent-skills/customer-escalation-brief/
+
+> Turns a messy customer thread into a short escalation brief: what happened, who is affected, what was tried, and the one decision needed.
+
+#### About this skill
+
+Support escalations go wrong when a manager receives the whole thread or a one-line panic. A brief gives the decision and the evidence in one page, plus the few facts that are still unknown.
+
+Keep the customer’s words for the ask. Paraphrase them and the team may fix the wrong thing.
+
+Pair it with Support Macro Writer for the reply that follows, or Incident Postmortem when the case becomes a broader incident.
+
+#### How to use it
+
+```
+Write an escalation brief from this customer thread.
+
+Summarise the facts with dates, list what support already tried, state the
+customer's one ask, and name the decision the next team must make. Flag
+anything that is still unknown.
+
+Thread and account details:
+[paste]
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the full SKILL.md
+
+No privileged, destructive or outbound command patterns in this file.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+No published CLI command is available for this skill. Use the
+manual path in Option 2 instead.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+````
+---
+name: customer-escalation-brief
+description: Turn a customer support thread into a short escalation brief for a manager or engineering team. Use when the user asks to escalate a ticket, write a handover summary for a support case, brief a team on an unhappy customer, or decide whether an issue needs a product fix.
+---
+
+# Customer Escalation Brief
+
+An escalation brief is read by someone who has two minutes and no context.
+It must let them decide, not read the whole thread.
+
+## Workflow
+
+1. Read the thread and extract the facts with dates and ticket ids.
+2. Separate the customer's words from what support concluded.
+3. Find the one fix the customer wants, and what has already been offered.
+4. List what support tried, with the result of each attempt.
+5. Name the decision the next team must make, and by when.
+6. State what is still unknown and who can confirm it.
+
+## What goes in the brief
+
+- Account name, plan, and how long they have been a customer.
+- The problem in two sentences, in plain language.
+- Impact: who is blocked, how many users, and whether money is at risk.
+- A short timeline: report date, first reply, each test, each promise.
+- What was tried and why it did not work.
+- What the customer asked for, in their words.
+- What is on offer now, with any limit such as a refund cap or policy.
+- The decision needed: fix, exception, refund, call, or product bug.
+- The deadline and what happens if it passes.
+
+## Checks
+
+- Every claim has a date or a ticket id.
+- Do not call an issue a bug until engineering confirms it.
+- Do not promise anything the thread does not support.
+- Separate a policy limit from a decision. Say which one blocks the fix.
+- Note any legal, safety, or press risk in one line at the top.
+- Keep the brief under 250 words unless the timeline needs more.
+
+## Output
+
+```
+Escalation: [account] - [one-line problem]
+Risk: low / medium / high (reason)
+Impact: [who is blocked, how many, cost]
+
+Timeline
+- Date. Event.
+
+Tried already
+- Action. Result.
+
+Customer ask
+- Their words, quoted.
+
+Decision needed
+- What to choose. Options. Owner. By when.
+
+Unknown
+- What we need to confirm, and from whom.
+```
+
+Do not include opinions about the customer's tone. If the thread is too
+short to name a decision, say what is missing.
+````
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Customer Escalation Brief skill do?
+
+Turns a messy customer thread into a short escalation brief: what happened, who is affected, what was tried, and the one decision needed.
+
+How do I install Customer Escalation Brief?
+
+Copy the SKILL.md content from this page into your agent's skills folder.
+
+Which AI agents can use Customer Escalation Brief?
+
+Customer Escalation Brief follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is Customer Escalation Brief free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit Customer Escalation Brief before installing it?
+
+Yes. SKILL.md is plain text. Save a copy of Customer Escalation Brief, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
 ### Customer Interview Synthesis
 https://f9xr.org/yoprompts/ai-agent-skills/customer-interview-synthesis/
@@ -30230,6 +31201,189 @@ Can I edit Migration Planner before installing it?
 
 Yes. SKILL.md is plain text. Save a copy of Migration Planner, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
+### NDA Review
+https://f9xr.org/yoprompts/ai-agent-skills/nda-review/
+
+> Reviews a mutual or one-way NDA for the clauses that matter: definition of confidential information, term, exclusions, and remedies.
+
+#### About this skill
+
+An NDA is a short document, so the weak clauses stand out once you read in order: scope, exclusions, term, remedies. A one-way NDA with a broad definition and no exclusions is the pattern to slow down on.
+
+The usual fix is small: a fair definition, the standard exclusions, a term that matches the deal, and a cap on remedies. Most counterparties accept those edits quickly.
+
+Pair it with Contract Review when the NDA sits inside a larger commercial agreement, or DPA Review when personal data will also flow between the teams.
+
+#### How to use it
+
+```
+Review this NDA before I sign it.
+
+Check whether it is mutual or one-way, how broad the confidential
+information is, how long it lasts, and what remedies it allows. Suggest
+narrow replacement language. This is not legal advice.
+
+NDA text:
+[paste]
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the full SKILL.md
+
+No privileged, destructive or outbound command patterns in this file.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+No published CLI command is available for this skill. Use the
+manual path in Option 2 instead.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+````
+---
+name: nda-review
+description: Review a non-disclosure agreement before signing. Use when the user asks to check an NDA, compare mutual and one-way NDAs, flag risky confidentiality clauses, or draft a fair clause. Not a substitute for legal advice.
+---
+
+# NDA Review
+
+Most NDAs are standard. The risk sits in a few sentences: what counts as
+confidential, how long it lasts, and what happens if it leaks.
+
+## Limits
+
+This is a commercial review, not legal advice. Flag jurisdiction-specific
+questions for a qualified lawyer. Never state whether a clause is
+enforceable in a specific place.
+
+## Workflow
+
+1. Say who is disclosing and who receives, and whether the NDA is mutual or
+   one-way.
+2. Read the definition of confidential information. Is it narrow enough to
+   use each day?
+3. Read the exclusions: already known, public, received from a third party,
+   independently developed, and required by law.
+4. Read the obligations: how the receiver must protect the information, who
+   inside the company may see it, and when it must be deleted or returned.
+5. Read the term. How long does the duty last after the talks end or the
+   agreement is signed?
+6. Read the remedies: injunctions, damages, liquidated amounts, and whether
+   a party can act without notice.
+7. Read the boilerplate: governing law, venue, assignment, and who bears
+   the cost.
+8. Rank findings high, medium, or low, and give replacement language for
+   each high finding.
+
+## Clauses that deserve a flag
+
+- A definition that covers "all information" with no mark or scope, or
+  covers anything learned during the relationship.
+- No written or obvious-marking requirement for oral information.
+- No standard exclusions for public, prior, or independently developed
+  information.
+- A term of more than five years for ordinary commercial discussions.
+- Ownership of ideas or work product assigned in an NDA that is meant only
+  to cover disclosure.
+- Non-solicit or non-compete hidden in the confidentiality terms.
+- One-way obligations when both sides will share information.
+- Damages without a cap, or injunctions with no notice.
+- Automatic renewal that covers future discussions without a new signature.
+- Venue in a far or costly court, or a foreign governing law.
+
+## Review rules
+
+- Quote the clause word for word before you comment on it.
+- Separate a real risk from a market-standard term.
+- Suggest language that the other side is likely to accept.
+- Say what a fair version of the clause looks like in two lines.
+- Mark every assumption about the deal, such as who shares more.
+
+## Output
+
+```
+Type: mutual or one-way (who discloses)
+Term: [years after signature or after the talks end]
+Verdict: sign, sign with edits, or do not sign
+
+Findings, ranked
+1. Clause. Current text. Risk. Level. Suggested wording.
+
+Missing from the NDA
+- Standard protections the draft should have.
+
+Ask a lawyer
+- Jurisdiction-specific items.
+```
+````
+
+FAQ
+
+#### Frequently asked questions
+
+What does the NDA Review skill do?
+
+Reviews a mutual or one-way NDA for the clauses that matter: definition of confidential information, term, exclusions, and remedies.
+
+How do I install NDA Review?
+
+Copy the SKILL.md content from this page into your agent's skills folder.
+
+Which AI agents can use NDA Review?
+
+NDA Review follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is NDA Review free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit NDA Review before installing it?
+
+Yes. SKILL.md is plain text. Save a copy of NDA Review, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
 ### Newsletter Growth
 https://f9xr.org/yoprompts/ai-agent-skills/newsletter-growth/
 
@@ -30897,6 +32051,189 @@ It is published under the Source-available licence. Check the source repository 
 Can I edit PDF before installing it?
 
 Yes. SKILL.md is plain text. Save a copy of PDF, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
+
+### Performance Review Writer
+https://f9xr.org/yoprompts/ai-agent-skills/performance-review-writer/
+
+> Writes a fair performance review from notes and examples, with specific evidence, clear ratings, and next steps the person can act on.
+
+#### About this skill
+
+Reviews fail on surprises and vagueness. If the growth area was never mentioned, the review damages trust. If a rating rests on “attitude”, the person cannot use it.
+
+Write one clear growth area with an example. Then set goals the person can start on right away, with a date and a measure.
+
+Pair it with OKR Writer for team goals, or Decision Log Writer to record the rating and the rationale.
+
+#### How to use it
+
+```
+Write a performance review for this team member.
+
+Use my notes and examples. Give evidence for each rating, name one clear
+strength and one growth area, and set next-quarter goals that the person
+can start on Monday. Do not invent examples.
+
+Role, period, and notes:
+[paste]
+```
+
+#### What this skill asks for
+
+Graded when this page was built, with the same command checks the
+SKILL.md validator in the Lab
+runs on a pasted file. A grade is a reading aid, not an audit.
+
+Low risk
+Read from the full SKILL.md
+
+No privileged, destructive or outbound command patterns in this file.
+
+##### Tools it declares
+
+No allowed-tools field, so the skill runs with whatever access the agent already has.
+
+#### Install this skill
+
+Choose either option. The CLI copies the skill into the right folder
+for you; the manual path works without extra tooling.
+
+##### Option 1: CLI
+
+No published CLI command is available for this skill. Use the
+manual path in Option 2 instead.
+
+##### Option 2: Manual
+
+Create the folder for your agent, then save the SKILL.md file
+inside it. Copy a path with the button beside it.
+
+| Agent
+| Project path
+| Global path
+
+| Claude Code
+| {project}/.claude/skills/
+| ~/.claude/skills/
+
+| GitHub Copilot
+| {project}/.github/skills/
+| ~/.copilot/skills/
+
+| OpenAI Codex
+| {project}/.agents/skills/
+| ~/.codex/skills/
+
+| Cursor
+| {project}/.cursor/skills/
+| Not supported
+
+#### SKILL.md
+
+The complete skill definition, exactly as an agent reads it. Review
+the instructions and the allowed tools before you install it.
+
+````
+---
+name: performance-review-writer
+description: Write a fair, specific performance review from a manager's notes and examples. Use when the user asks to draft an employee review, write performance feedback, summarise a year of work, or set goals for the next period.
+---
+
+# Performance Review Writer
+
+A review is evidence, not a summary of feeling. The person should be able to
+read it and know what to keep doing and what to change.
+
+## Workflow
+
+1. Read the role, the level, the period, and the goals set at the start of
+   the period.
+2. Sort the notes into outcomes, behaviours, and growth areas.
+3. Match each rating to the goals and the evidence.
+4. Find the one strength to build on and the one growth area that matters
+   most. A review with five flaws teaches nothing.
+5. Write the review in plain language, in second person, with examples.
+6. Set three to five goals for the next period with a measurable result.
+7. Check the tone: no surprise, no personal attack, no vague praise.
+
+## Structure
+
+- Period and role, in two lines.
+- Overall rating against the rubric the company uses, if one is given.
+- What went well: two or three examples with the result.
+- What to grow: one area, with an example and the effect it had.
+- Goals for the next period: specific, dated, measurable.
+- Support the manager will give: training, mentor, time, or tools.
+
+## Language rules
+
+- Use examples with dates, projects, and results.
+- Use "you did X, which led to Y" instead of "you are Y".
+- Avoid traits: "lazy", "brilliant", "not a team player".
+- Avoid "always" and "never" unless the notes prove it.
+- Do not invent feedback from other people.
+- Keep praise concrete. "Great work" without a project is not a rating.
+- Mark anything the manager should confirm before sharing.
+
+## Checks before finishing
+
+- Would the person recognise this review as fair?
+- Could they argue with an example? If yes, check the fact.
+- Is the growth area one they can act on, or a personality trait?
+- Are the goals within the person's control?
+- Does a rating have evidence under it, not only an adjective?
+
+## Output
+
+```
+Review: [name], [role], [period]
+
+Overall
+- Rating against rubric.
+- Summary in two sentences.
+
+What went well
+- Example. Result. Why it matters.
+
+What to grow
+- Area. Example. Effect. What good looks like next.
+
+Goals for next period
+1. Goal. Measure. Date.
+
+Support
+- What the manager will provide.
+
+Confirm before sharing
+- Facts or ratings that need a second look.
+```
+
+If the notes are too thin for a rating, say so and list what to collect.
+````
+
+FAQ
+
+#### Frequently asked questions
+
+What does the Performance Review Writer skill do?
+
+Writes a fair performance review from notes and examples, with specific evidence, clear ratings, and next steps the person can act on.
+
+How do I install Performance Review Writer?
+
+Copy the SKILL.md content from this page into your agent's skills folder.
+
+Which AI agents can use Performance Review Writer?
+
+Performance Review Writer follows the SKILL.md format and works with Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The install section lists the folder for each agent.
+
+Is Performance Review Writer free to use?
+
+It is published under the MIT licence. Check the source repository for the full terms.
+
+Can I edit Performance Review Writer before installing it?
+
+Yes. SKILL.md is plain text. Save a copy of Performance Review Writer, delete the instructions you do not need, and keep the allowed tools accurate so the agent cannot reach further than you intended.
 
 ### Podcast Show Notes
 https://f9xr.org/yoprompts/ai-agent-skills/podcast-show-notes/
@@ -39362,6 +40699,85 @@ What happens if Apify MCP is unreachable?
 
 The agent loses access to the tools Apify MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
+### Asana MCP
+https://f9xr.org/yoprompts/mcp-server-index/asana/
+
+> Asana’s hosted V2 server for tasks, projects, portfolios and goals, connected over Streamable HTTP with OAuth.
+
+#### About this server
+
+Asana runs a hosted MCP server at https://mcp.asana.com/v2/mcp. An agent can search and read tasks, projects, portfolios and goals, and create or update most of them in the authorizing workspace.
+
+The V2 server requires OAuth with a registered MCP app. Create the app in the Asana developer console, pick MCP app as the type, add your callback URL, and pass the client ID and secret to your client. One session covers one workspace.
+
+The older /sse endpoint has been shut down. Use the /v2/mcp address. Access follows the permissions of the user who signs in, and tasks can be changed or deleted, so start in a test project.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Asana MCP server to this session, then prove it works.
+
+Server: Asana MCP
+Transport: remote
+Reference: https://developers.asana.com/docs/using-asanas-mcp-serverSetup command to run:
+claude mcp add --transport http \
+  --client-id YOUR_CLIENT_ID \
+  --client-secret YOUR_CLIENT_SECRET \
+  --callback-port 8080 \
+  asana https://mcp.asana.com/v2/mcpDo this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+claude mcp add --transport http \
+  --client-id YOUR_CLIENT_ID \
+  --client-secret YOUR_CLIENT_SECRET \
+  --callback-port 8080 \
+  asana https://mcp.asana.com/v2/mcp
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Asana MCP?
+
+Asana's hosted V2 server for tasks, projects, portfolios and goals, connected over Streamable HTTP with OAuth.
+
+How do I add Asana MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Asana MCP uses remote transport.
+
+Which transport does Asana MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Asana MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Asana MCP is unreachable?
+
+The agent loses access to the tools Asana MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
 ### Atlassian Rovo MCP
 https://f9xr.org/yoprompts/mcp-server-index/atlassian/
 
@@ -41644,6 +43060,97 @@ What happens if Google Search Console MCP is unreachable?
 
 The agent loses access to the tools Google Search Console MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
+### Google Sheets MCP
+https://f9xr.org/yoprompts/mcp-server-index/google-sheets/
+
+> Google’s official Sheets server for reading cell values, updating rows and formulas, and adding dimensions over OAuth.
+
+#### About this server
+
+Google’s Sheets MCP server lets an agent read spreadsheets and cell values, update values and formulas, and insert dimensions. It is one of the generally available Google Workspace MCP servers, each with its own endpoint. Sheets is at https://sheetsmcp.googleapis.com/mcp/v1.
+
+Setup needs an OAuth client ID and secret from a Google Cloud project, with the Sheets API enabled. Google also requires the OAuth client to be marked for use with an AI agent. The server asks the user to approve write actions through a form in clients that support elicitation.
+
+The separate /mcp/v1self endpoint serves clients that cannot handle that form. Keep the scope small: read-only access covers most questions, and write access is best limited to the sheets the agent should change.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Google Sheets MCP server to this session, then prove it works.
+
+Server: Google Sheets MCP
+Transport: remote
+Reference: https://developers.google.com/workspace/sheets/api/guides/configure-mcp-serverConfiguration to add:
+{
+  "mcpServers": {
+    "sheets": {
+      "serverUrl": "https://sheetsmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET"
+      }
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "sheets": {
+      "serverUrl": "https://sheetsmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET"
+      }
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Google Sheets MCP?
+
+Google's official Sheets server for reading cell values, updating rows and formulas, and adding dimensions over OAuth.
+
+How do I add Google Sheets MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Google Sheets MCP uses remote transport.
+
+Which transport does Google Sheets MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Google Sheets MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Google Sheets MCP is unreachable?
+
+The agent loses access to the tools Google Sheets MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
 ### Grafana MCP Server
 https://f9xr.org/yoprompts/mcp-server-index/grafana/
 
@@ -41997,6 +43504,89 @@ Open the repository to review the source, licence and issue tracker.
 What happens if Inspo MCP Server is unreachable?
 
 The agent loses access to the tools Inspo MCP Server provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### Intercom MCP
+https://f9xr.org/yoprompts/mcp-server-index/intercom/
+
+> Intercom’s hosted server for conversations, contacts and company data, with US and EU endpoints and OAuth or tokens.
+
+#### About this server
+
+Intercom hosts a remote MCP server that gives an agent access to workspace data through the authenticated remote MCP standard. It covers conversations, contacts, and the related support context an agent needs to help a team.
+
+The endpoint depends on your workspace region: https://mcp.intercom.com/mcp for US-hosted workspaces and https://mcp.eu.intercom.com/mcp for EU-hosted ones. The legacy /sse path is deprecated, so use /mcp.
+
+OAuth is the recommended sign-in. A bearer token works for clients that cannot complete the OAuth flow. Actions follow the permissions of the authorizing user, so review what the token can reach before you connect it.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Intercom MCP server to this session, then prove it works.
+
+Server: Intercom MCP
+Transport: remote
+Reference: https://developers.intercom.com/docs/guides/mcpConfiguration to add:
+{
+  "mcpServers": {
+    "intercom": {
+      "url": "https://mcp.intercom.com/mcp"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "intercom": {
+      "url": "https://mcp.intercom.com/mcp"
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Intercom MCP?
+
+Intercom's hosted server for conversations, contacts and company data, with US and EU endpoints and OAuth or tokens.
+
+How do I add Intercom MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Intercom MCP uses remote transport.
+
+Which transport does Intercom MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Intercom MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Intercom MCP is unreachable?
+
+The agent loses access to the tools Intercom MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
 ### Kubernetes MCP Server
 https://f9xr.org/yoprompts/mcp-server-index/kubernetes/
@@ -42846,6 +44436,89 @@ Open the repository to review the source, licence and issue tracker.
 What happens if OpenSearch MCP is unreachable?
 
 The agent loses access to the tools OpenSearch MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### PayPal MCP
+https://f9xr.org/yoprompts/mcp-server-index/paypal/
+
+> PayPal’s remote server for payments, invoices, orders and transaction lookups, with a sandbox endpoint for testing.
+
+#### About this server
+
+PayPal runs a remote MCP server that lets an agent work with payments, invoices, orders, and transaction details in a PayPal account. The production endpoint is https://mcp.paypal.com/mcp.
+
+Development should point at the sandbox endpoint, https://mcp.sandbox.paypal.com. Sandbox and live data are separate, so confirm which environment your client is connected to before you ask an agent to create or change anything.
+
+Authentication is through the PayPal account. Use it to draft an invoice, look up a payment status, or summarise recent transactions, and keep any live money movement behind a human approval step.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the PayPal MCP server to this session, then prove it works.
+
+Server: PayPal MCP
+Transport: remote
+Reference: https://mcp.paypal.com/Configuration to add:
+{
+  "mcpServers": {
+    "paypal": {
+      "url": "https://mcp.paypal.com/mcp"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "paypal": {
+      "url": "https://mcp.paypal.com/mcp"
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is PayPal MCP?
+
+PayPal's remote server for payments, invoices, orders and transaction lookups, with a sandbox endpoint for testing.
+
+How do I add PayPal MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. PayPal MCP uses remote transport.
+
+Which transport does PayPal MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for PayPal MCP?
+
+Open the project site to review the source and licence.
+
+What happens if PayPal MCP is unreachable?
+
+The agent loses access to the tools PayPal MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
 ### Playwright MCP
 https://f9xr.org/yoprompts/mcp-server-index/playwright/
@@ -44664,6 +46337,89 @@ What happens if Time MCP is unreachable?
 
 The agent loses access to the tools Time MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
+### Todoist MCP
+https://f9xr.org/yoprompts/mcp-server-index/todoist/
+
+> Todoist’s hosted server for reading, adding and organising tasks, projects, sections and labels over OAuth.
+
+#### About this server
+
+Todoist hosts an MCP server at https://ai.todoist.net/mcp over Streamable HTTP. An agent can read and add tasks, change due dates, move tasks between projects and sections, and work with templates.
+
+Authentication uses OAuth. Claude connects with a custom connector, and other clients use the URL directly or through mcp-remote. Separate endpoints exist for Todoist Comms and Automations if you need them.
+
+Use it to turn a meeting note into tasks in the right project, or to ask what is due this week. Check the project before a bulk change, because one wrong filter can move many tasks at once.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Todoist MCP server to this session, then prove it works.
+
+Server: Todoist MCP
+Transport: remote
+Reference: https://developer.todoist.com/guidesConfiguration to add:
+{
+  "mcpServers": {
+    "todoist": {
+      "url": "https://ai.todoist.net/mcp"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "todoist": {
+      "url": "https://ai.todoist.net/mcp"
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Todoist MCP?
+
+Todoist's hosted server for reading, adding and organising tasks, projects, sections and labels over OAuth.
+
+How do I add Todoist MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Todoist MCP uses remote transport.
+
+Which transport does Todoist MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Todoist MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Todoist MCP is unreachable?
+
+The agent loses access to the tools Todoist MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
 ### Twilio MCP
 https://f9xr.org/yoprompts/mcp-server-index/twilio/
 
@@ -44817,6 +46573,89 @@ Open the project site to review the source and licence.
 What happens if Vercel MCP is unreachable?
 
 The agent loses access to the tools Vercel MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
+
+### Zapier MCP
+https://f9xr.org/yoprompts/mcp-server-index/zapier/
+
+> Connects an agent to thousands of apps through Zapier, using one remote endpoint and OAuth or a connection token.
+
+#### About this server
+
+Zapier’s MCP server gives an agent access to actions across thousands of apps from one endpoint: https://mcp.zapier.com/api/v1/connect. Instead of installing a server per app, you pick the actions in Zapier and the agent calls them.
+
+Zapier holds the app credentials. Clients on its supported list can sign in with OAuth. Other clients use a connection token, sent as an Authorization: Bearer header. Prefer the header over the token in a URL, because URLs end up in logs.
+
+Keep the action list narrow. Each action you enable is something the agent can run against your real accounts.
+
+#### Ask your agent to install it
+
+Paste this into the agent you already have open. It wires itself up: adds
+the server to the right config file, reloads the connection, and comes back
+with the tool list instead of making you find the file yourself.
+
+```
+Add the Zapier MCP server to this session, then prove it works.
+
+Server: Zapier MCP
+Transport: remote
+Reference: https://docs.zapier.com/mcp/overview/how-connections-workConfiguration to add:
+{
+  "mcpServers": {
+    "zapier": {
+      "url": "https://mcp.zapier.com/api/v1/connect"
+    }
+  }
+}Do this, in order:
+
+1. Work out which MCP client you are running in, and where that client keeps its MCP configuration.
+2. Apply what is above: back up that file and merge the config entry into it, or run the setup command if that is what you were given. Leave the servers and credentials already in the file untouched.
+3. If this server needs an API key, an OAuth sign-in, or a value you cannot infer from this prompt, stop and ask me for it before writing anything.
+4. Reload the MCP connection so the new server is actually loaded, rather than just written to a file.
+5. List the tools this server exposes, then make one harmless call as proof that it is connected.
+6. If it fails, show me the exact error and the file you changed, and restore the backup if you cannot fix it in a single attempt.
+
+Keep the change small, and finish by telling me which file you edited and which tools are now available.
+```
+
+Nothing is installed until you paste it, and the prompt tells the agent to
+back up the config first and to ask you for any credential it does not
+already have.
+
+#### Configuration
+
+```
+{
+  "mcpServers": {
+    "zapier": {
+      "url": "https://mcp.zapier.com/api/v1/connect"
+    }
+  }
+}
+```
+
+FAQ
+
+#### Frequently asked questions
+
+What is Zapier MCP?
+
+Connects an agent to thousands of apps through Zapier, using one remote endpoint and OAuth or a connection token.
+
+How do I add Zapier MCP to my agent?
+
+Copy the configuration block from this page into your MCP client's config file, then restart the client. Zapier MCP uses remote transport.
+
+Which transport does Zapier MCP use?
+
+Remote transport. Check the configuration block for the exact command or URL.
+
+Where is the source code for Zapier MCP?
+
+Open the project site to review the source and licence.
+
+What happens if Zapier MCP is unreachable?
+
+The agent loses access to the tools Zapier MCP provides until the server is running again. Check the configuration and the project's issue tracker, and remove the entry if the project is unmaintained.
 
 ## DESIGN.md & AGENTS.md files
 

@@ -8,7 +8,7 @@ license: "MIT"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/gdrive"
 tags: [files, documents, search]
-related: [notion, airtable, filesystem]
+related: [notion, google-sheets, airtable, filesystem]
 config: |
   {
     "mcpServers": {

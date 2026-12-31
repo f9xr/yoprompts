@@ -18,7 +18,7 @@ usage: |
 
   Prompt:
   [paste prompt]
-related_skills: [find-skills, skill-creator, agent-memory-architect]
+related_skills: [book-to-skill, find-skills, skill-creator, agent-memory-architect]
 skill_file: |
   ---
   name: prompt-optimizer

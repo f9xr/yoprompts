@@ -7,7 +7,7 @@ creator: "HubSpot"
 transport: "remote"
 homepage: "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server"
 tags: [sales, marketing, deals]
-related: [stripe, shopify, slack]
+related: [stripe, zapier, shopify, slack]
 config: |
   {
     "mcpServers": {

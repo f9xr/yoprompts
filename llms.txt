@@ -61,6 +61,7 @@ results, an example of the output shape, and an FAQ.
 - [Design analytics events that answer real questions](https://f9xr.org/yoprompts/prompts/analytics-event-plan/): Starts from the questions the team needs to answer, then defines the events, properties, types, owners, and QA that make the numbers comparable.
 - [Design and build a complete blog site from one brief](https://f9xr.org/yoprompts/prompts/blog-site-design-system/): Turns one design brief into a full blog layout: palette, type scale, navigation, hero, archive grid and footer, as semantic HTML and one stylesheet.
 - [Draft a privacy policy that matches the product](https://f9xr.org/yoprompts/prompts/privacy-policy-draft/): Drafts a plain-language privacy policy from a data inventory and flags every claim that needs verification, a lawyer, or a product change.
+- [Escalate a support issue and get a real answer](https://f9xr.org/yoprompts/prompts/support-escalation-email/): Turns a frustrating support thread into a short escalation email that states the facts, asks for one fix, and sets a deadline.
 - [Find the clip that will go viral](https://f9xr.org/yoprompts/prompts/viral-podcast-clip-finder/): Finds the 10 most clippable moments in a transcript, scores each for hook, emotion and payoff, then writes captions for the top three.
 - [Find the real cause of an error](https://f9xr.org/yoprompts/prompts/debug-this-error/): Works from the actual error output, separates the symptom from the cause, and gives ranked hypotheses with the check that tells each one apart.
 - [Find the real reason customers churn, not the stated one](https://f9xr.org/yoprompts/prompts/churn-analysis/): Separates logo churn from revenue churn, finds the behaviour that precedes cancellation, and gives you a testable hypothesis instead of a correlation.
@@ -72,6 +73,7 @@ results, an example of the output shape, and an FAQ.
 - [Make a ChatGPT image that stops the scroll](https://f9xr.org/yoprompts/prompts/scroll-stopping-image/): Designs an image for the size it will actually be seen at: one idea, one subject, and a composition that survives being shrunk to a stamp.
 - [Make a slow SQL query fast without changing the answer](https://f9xr.org/yoprompts/prompts/sql-performance-tuning/): Reads a slow query and its execution plan, finds the real bottleneck, and returns a safer rewrite with the index and the tradeoff named.
 - [Make AI writing sound like a person wrote it](https://f9xr.org/yoprompts/prompts/humanize-ai-text/): Rewrites machine-sounding prose into something a specific person wrote, by naming the tells, removing them, and showing every change it made.
+- [Map a research topic before you read the papers](https://f9xr.org/yoprompts/prompts/literature-review-outline/): Builds a literature review outline: themes, search terms, inclusion rules and a reading order, with no invented papers or findings.
 - [Mine real customer words for proof](https://f9xr.org/yoprompts/prompts/viral-testimonial-miner/): Turns customer calls and messages into exact quotes, proof blocks, and ad angles without inventing a single result.
 - [Negotiate a job offer without guessing](https://f9xr.org/yoprompts/prompts/job-offer-negotiation/): Prepares a negotiation from the offer, your alternatives, and the market range, with a script, a walk-away point, and the questions that reveal flexibility.
 - [Outline a conference talk that survives the first five minutes](https://f9xr.org/yoprompts/prompts/conference-talk-outline/): Turns a topic and an audience into a talk outline with one argument, a concrete opening, a demo that earns its slot, and speaker notes that fit the time.
@@ -120,6 +122,7 @@ results, an example of the output shape, and an FAQ.
 - [Turn one asset into a week of native posts](https://f9xr.org/yoprompts/prompts/viral-content-repurposer/): Keeps one core idea, then writes native versions for X, LinkedIn, a newsletter, and a short video instead of copy-pasting the same caption.
 - [Turn one idea into a week of social posts](https://f9xr.org/yoprompts/prompts/one-idea-post-week/): Takes a single idea and cuts it into seven platform-native posts, each with its own angle, so a week of content comes from one thing you actually believe.
 - [Turn one photo into a believable movie poster](https://f9xr.org/yoprompts/prompts/cinematic-movie-poster/): Builds a poster around one image and a small, legible title, then enforces the layout rules that make it read as a real film.
+- [Turn what is in your fridge into a week of dinners](https://f9xr.org/yoprompts/prompts/fridge-to-dinner-plan/): Builds a seven-day dinner plan from the food you already have, a budget and your leftovers, with one short shopping list.
 - [Turn writing samples into a voice guide](https://f9xr.org/yoprompts/prompts/voice-guide-from-samples/): Reads a handful of writing samples, finds the moves that actually repeat, and turns them into a one screen voice guide a teammate can follow.
 - [Turn your photo into a collectible figure in its box](https://f9xr.org/yoprompts/prompts/collectible-figure-photo/): Turns a photo of a person into a boxed vinyl figure, with proportion rules, packaging layout and studio light described so it reads as a product shot.
 - [Write 30 hooks and find the one that travels](https://f9xr.org/yoprompts/prompts/viral-hook-generator/): Generates 30 hooks across five proven shapes, then ranks them by what they promise, so you ship the one that earns the watch.
@@ -138,6 +141,7 @@ results, an example of the output shape, and an FAQ.
 - [Write a pricing page that answers objections](https://f9xr.org/yoprompts/prompts/viral-pricing-page-copy/): Turns plans and prices into a page that explains who each plan is for, answers the real objections, and makes the next step obvious.
 - [Write a pull request a reviewer can actually review](https://f9xr.org/yoprompts/prompts/pull-request-description/): Turns a diff into a pull request description with the reason for the change, a test plan you can run, and the risks a reviewer should check first.
 - [Write a Reddit post people actually upvote](https://f9xr.org/yoprompts/prompts/viral-reddit-post/): Turns one real experience into Reddit posts that fit the subreddit, survive its rules, and invite discussion instead of a removal.
+- [Write a reference letter with real details](https://f9xr.org/yoprompts/prompts/reference-letter-writer/): Turns a few facts about a former colleague into a reference letter with real examples, honest limits, and a clear recommendation.
 - [Write a reference-check brief in ten minutes](https://f9xr.org/yoprompts/prompts/reference-check-brief/): Prepares your referees and yourself for the call: what each should say, the stories they should tell, and the questions they should expect.
 - [Write a technical spec that prevents rework](https://f9xr.org/yoprompts/prompts/technical-spec/): Turns a feature request into a technical spec with goals, non-goals, constraints, alternatives, interfaces, migration, and the risks that decide the design.
 - [Write a thread that earns the next post](https://f9xr.org/yoprompts/prompts/viral-thread-writer/): Turns one idea into a short thread where every post earns the next, with a hook that stands on its own and a payoff that does not repeat it.
@@ -175,11 +179,13 @@ results, an example of the output shape, and an FAQ.
 - [API Contract Review](https://f9xr.org/yoprompts/ai-agent-skills/api-contract-review/): Compares two API contract versions, separates breaking from compatible changes, and writes the migration note clients actually need.
 - [API Docs Writer](https://f9xr.org/yoprompts/ai-agent-skills/api-docs-writer/): Turns an endpoint, schema, or OpenAPI file into reference docs with real request examples, error cases, and the details developers actually search for.
 - [Better Interface Skills](https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/): Sixteen review and build skills for interface craft, covering accessibility, layout, typography, colour, motion, UI polish, and interface writing.
+- [Book to Skill](https://f9xr.org/yoprompts/ai-agent-skills/book-to-skill/): Turns a technical book, PDF or document folder into a structured agent skill with chapter files, a glossary, patterns and a cheatsheet.
 - [Brainstorming](https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/): Runs a structured question-and-answer before any building starts, so the first draft is aimed at the real problem.
 - [Brand Guidelines](https://f9xr.org/yoprompts/ai-agent-skills/brand-guidelines/): Applies Anthropic’s official colors and typography to artifacts, with the rules for when each style belongs.
 - [Budget Forecast](https://f9xr.org/yoprompts/ai-agent-skills/budget-forecast/): Builds a rolling budget from real drivers, separates committed from discretionary spend, and shows which variance would actually change the plan.
 - [Bug Triage](https://f9xr.org/yoprompts/ai-agent-skills/bug-triage/): Turns a vague bug report into a reproducible case with a severity, a suspected layer, and the one detail a developer needs next.
 - [Canvas Design](https://f9xr.org/yoprompts/ai-agent-skills/canvas-design/): Creates original posters, art, and static visuals as PNG or PDF by defining a visual philosophy before generating the canvas.
+- [Cash Runway Plan](https://f9xr.org/yoprompts/ai-agent-skills/cash-runway-plan/): Builds a 13-week cash plan from real inflows and outflows, shows the runway under three scenarios, and names the week cash runs low.
 - [Claude API reference](https://f9xr.org/yoprompts/ai-agent-skills/claude-api/): A loaded reference for model ids, pricing, streaming, tool use, caching and token counting, so the agent stops answering API questions from memory.
 - [Claude SEO](https://f9xr.org/yoprompts/ai-agent-skills/claude-seo/): Open-source SEO plugin for Claude Code that runs 25 sub-skills and 18 specialist agents across technical SEO, content, schema, local search, and AI visibility.
 - [Cold Email](https://f9xr.org/yoprompts/ai-agent-skills/cold-email/): Writes B2B cold email and follow-up sequences, plus LinkedIn and multichannel cadences, with deliverability and reply handling built in.
@@ -191,6 +197,7 @@ results, an example of the output shape, and an FAQ.
 - [Conversion Rate Optimization](https://f9xr.org/yoprompts/ai-agent-skills/cro/): Diagnoses why a marketing page or form is not converting, then returns prioritized fixes, copy alternatives, and experiment ideas.
 - [Copy Editing](https://f9xr.org/yoprompts/ai-agent-skills/copy-editing/): Edits existing marketing copy in focused sweeps, removing AI tells, weak openings, buried calls to action, and unsupported claims.
 - [Copywriting](https://f9xr.org/yoprompts/ai-agent-skills/copywriting/): Writes and rewrites marketing copy for homepages, landing pages, pricing, features, and about pages without the usual AI tells.
+- [Customer Escalation Brief](https://f9xr.org/yoprompts/ai-agent-skills/customer-escalation-brief/): Turns a messy customer thread into a short escalation brief: what happened, who is affected, what was tried, and the one decision needed.
 - [Customer Interview Synthesis](https://f9xr.org/yoprompts/ai-agent-skills/customer-interview-synthesis/): Turns raw customer interviews into a weighted insight map with verbatim evidence, contradictions kept visible, and a short list of decisions the team can make.
 - [Data Dictionary Writer](https://f9xr.org/yoprompts/ai-agent-skills/data-dictionary-writer/): Documents tables and metrics with grain, owners, null semantics, PII flags, caveats and validation queries so analysts stop guessing.
 - [Data Story Builder](https://f9xr.org/yoprompts/ai-agent-skills/data-story/): Turns a table or metric into a short narrative with the right chart, an honest caveat, and a decision the reader can act on.
@@ -229,10 +236,12 @@ results, an example of the output shape, and an FAQ.
 - [MCP Builder](https://f9xr.org/yoprompts/ai-agent-skills/mcp-builder/): Builds production-quality MCP servers in Python or TypeScript, from tool design and schema to evaluations and documentation.
 - [Meeting to Action](https://f9xr.org/yoprompts/ai-agent-skills/meeting-to-action/): Converts notes or a transcript into decisions, owned actions, dates, and open questions without inventing anything that was not said.
 - [Migration Planner](https://f9xr.org/yoprompts/ai-agent-skills/migration-planner/): Plans a framework, database, or platform migration as reversible steps with a compatibility window, a verification gate at each step, and an honest rollback.
+- [NDA Review](https://f9xr.org/yoprompts/ai-agent-skills/nda-review/): Reviews a mutual or one-way NDA for the clauses that matter: definition of confidential information, term, exclusions, and remedies.
 - [Newsletter Growth](https://f9xr.org/yoprompts/ai-agent-skills/newsletter-growth/): Builds a weekly newsletter growth plan from one offer, one audience, and one measurable test, instead of a list of generic growth hacks.
 - [OKR Writer](https://f9xr.org/yoprompts/ai-agent-skills/okr-writer/): Turns a strategy into a small set of measurable OKRs with baselines, guardrails, owners, and explicit anti-goals.
 - [Open Source License Review](https://f9xr.org/yoprompts/ai-agent-skills/open-source-license-review/): Checks dependency licences against how the product ships, separates copyleft obligations from attribution chores, and flags packages that need a decision.
 - [PDF](https://f9xr.org/yoprompts/ai-agent-skills/pdf/): Extract text and tables from PDFs, fill forms, merge and split files, and generate new PDFs with layout control.
+- [Performance Review Writer](https://f9xr.org/yoprompts/ai-agent-skills/performance-review-writer/): Writes a fair performance review from notes and examples, with specific evidence, clear ratings, and next steps the person can act on.
 - [Podcast Show Notes](https://f9xr.org/yoprompts/ai-agent-skills/podcast-show-notes/): Turns a podcast transcript into publish-ready show notes with a hook, chapter timestamps, key quotes, and a search-friendly summary.
 - [PPTX](https://f9xr.org/yoprompts/ai-agent-skills/pptx/): Build and edit PowerPoint decks with real layouts, speaker notes, charts, and consistent visual structure.
 - [PR Description Writer](https://f9xr.org/yoprompts/ai-agent-skills/pr-description-writer/): Turns a diff and a branch name into a pull request description with context, a change summary, a test plan, and the risks a reviewer should check.
@@ -296,6 +305,7 @@ results, an example of the output shape, and an FAQ.
 - [Ahrefs MCP](https://f9xr.org/yoprompts/mcp-server-index/ahrefs/): Ahrefs’ official remote server for keyword research, backlink profiles, competitor analysis, and rank tracking on paid plans.
 - [Airtable MCP Server](https://f9xr.org/yoprompts/mcp-server-index/airtable/): Connect an agent to Airtable bases and tables for record search, filtering, and updates through a personal access token.
 - [Apify MCP](https://f9xr.org/yoprompts/mcp-server-index/apify/): Runs Apify actors from an agent, turning scrapers and browser automation into callable tools with structured output.
+- [Asana MCP](https://f9xr.org/yoprompts/mcp-server-index/asana/): Asana’s hosted V2 server for tasks, projects, portfolios and goals, connected over Streamable HTTP with OAuth.
 - [Atlassian Rovo MCP](https://f9xr.org/yoprompts/mcp-server-index/atlassian/): Connect an agent to Jira, Confluence, Jira Service Management, Bitbucket, and Loom through Atlassian’s Rovo MCP server.
 - [AWS MCP Server](https://f9xr.org/yoprompts/mcp-server-index/aws/): AWS’s managed remote MCP server for API calls, documentation search, and official guidance, with IAM permissions and CloudTrail audit logging.
 - [Awwwards MCP Server](https://f9xr.org/yoprompts/mcp-server-index/awwwards/): Free MIT MCP server that gives coding agents design inspiration from award-winning sites: screenshots, design DNA, motion capture, and build briefs.
@@ -323,10 +333,12 @@ results, an example of the output shape, and an FAQ.
 - [GitLab MCP Server](https://f9xr.org/yoprompts/mcp-server-index/gitlab/): Connect an agent to GitLab projects, issues, merge requests, pipelines, and code search through GitLab’s built-in MCP endpoint.
 - [Google Drive MCP Server](https://f9xr.org/yoprompts/mcp-server-index/google-drive/): Give an agent scoped access to Drive files for search, reading, and summarising documents with a service account or OAuth credentials.
 - [Google Search Console MCP](https://f9xr.org/yoprompts/mcp-server-index/google-search-console/): A community Google Search Console server with search analytics, URL inspection, sitemap management, and period-over-period comparisons.
+- [Google Sheets MCP](https://f9xr.org/yoprompts/mcp-server-index/google-sheets/): Google’s official Sheets server for reading cell values, updating rows and formulas, and adding dimensions over OAuth.
 - [Grafana MCP Server](https://f9xr.org/yoprompts/mcp-server-index/grafana/): Lets an agent search dashboards, query Prometheus and Loki, inspect alerts, and read incidents in a Grafana instance.
 - [HubSpot MCP Server](https://f9xr.org/yoprompts/mcp-server-index/hubspot/): HubSpot’s remote MCP server for reading and updating CRM records, activities, and marketing content over OAuth.
 - [Hugging Face MCP](https://f9xr.org/yoprompts/mcp-server-index/hugging-face/): Searches Hugging Face models, datasets, Spaces and docs, and can inspect or run Jobs and Sandboxes from a connected agent.
 - [Inspo MCP Server](https://f9xr.org/yoprompts/mcp-server-index/inspo/): Free hosted MCP server over 832 production sites and 2,320 screens, with 68 reference components and a DESIGN.md extracted from each site.
+- [Intercom MCP](https://f9xr.org/yoprompts/mcp-server-index/intercom/): Intercom’s hosted server for conversations, contacts and company data, with US and EU endpoints and OAuth or tokens.
 - [Kubernetes MCP Server](https://f9xr.org/yoprompts/mcp-server-index/kubernetes/): Let an agent inspect pods, deployments, events, and logs in a Kubernetes cluster through the local kubeconfig context.
 - [Linear MCP](https://f9xr.org/yoprompts/mcp-server-index/linear/): Linear’s official remote server for issues, projects, cycles, comments, initiatives, and project updates.
 - [Memory MCP](https://f9xr.org/yoprompts/mcp-server-index/memory/): A knowledge-graph memory server that lets an agent persist entities, relations, and observations across sessions.
@@ -337,6 +349,7 @@ results, an example of the output shape, and an FAQ.
 - [Notion MCP](https://f9xr.org/yoprompts/mcp-server-index/notion/): Official hosted Notion server for creating pages, querying databases, managing comments, and searching a workspace over OAuth.
 - [Obsidian MCP Server](https://f9xr.org/yoprompts/mcp-server-index/obsidian/): Give an agent access to an Obsidian vault for note search, reading, and creation through the local REST API plugin.
 - [OpenSearch MCP](https://f9xr.org/yoprompts/mcp-server-index/opensearch/): Connects an agent to OpenSearch clusters for index inspection, mappings and search queries, including clusters running on AWS.
+- [PayPal MCP](https://f9xr.org/yoprompts/mcp-server-index/paypal/): PayPal’s remote server for payments, invoices, orders and transaction lookups, with a sandbox endpoint for testing.
 - [Playwright MCP](https://f9xr.org/yoprompts/mcp-server-index/playwright/): Give an agent a real browser: navigate pages, click, type, and read the accessibility tree through Playwright.
 - [PostgreSQL MCP Server](https://f9xr.org/yoprompts/mcp-server-index/postgres/): Connect an agent to a PostgreSQL database for schema inspection, read queries, and controlled data exploration.
 - [PostHog MCP](https://f9xr.org/yoprompts/mcp-server-index/posthog/): PostHog’s hosted MCP server for product analytics, feature flags, error tracking, session replays, and HogQL queries.
@@ -358,8 +371,10 @@ results, an example of the output shape, and an FAQ.
 - [Tavily MCP](https://f9xr.org/yoprompts/mcp-server-index/tavily/): AI-powered real-time web search and content extraction, available as a hosted MCP endpoint with OAuth or an API key.
 - [Terraform MCP Server](https://f9xr.org/yoprompts/mcp-server-index/terraform/): Connects an agent to the Terraform Registry and HCP Terraform for provider docs, module discovery, and workspace operations.
 - [Time MCP](https://f9xr.org/yoprompts/mcp-server-index/time/): Gives an agent the current time in a chosen timezone and converts between zones, so schedules and deadlines stop drifting.
+- [Todoist MCP](https://f9xr.org/yoprompts/mcp-server-index/todoist/): Todoist’s hosted server for reading, adding and organising tasks, projects, sections and labels over OAuth.
 - [Twilio MCP](https://f9xr.org/yoprompts/mcp-server-index/twilio/): Sends SMS, reads message logs and manages Twilio resources from an agent, so notifications and support replies can be automated.
 - [Vercel MCP](https://f9xr.org/yoprompts/mcp-server-index/vercel/): Vercel’s hosted MCP server for project and deployment management, logs, analytics, and documentation search.
+- [Zapier MCP](https://f9xr.org/yoprompts/mcp-server-index/zapier/): Connects an agent to thousands of apps through Zapier, using one remote endpoint and OAuth or a connection token.
 
 ## DESIGN.md & AGENTS.md files
 

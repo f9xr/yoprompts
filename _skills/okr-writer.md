@@ -18,7 +18,7 @@ usage: |
 
   Strategy and current metrics:
   [describe]
-related_skills: [experiment-design, data-story, financial-model-review]
+related_skills: [performance-review-writer, experiment-design, data-story, financial-model-review]
 skill_file: |
   ---
   name: okr-writer

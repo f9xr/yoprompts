@@ -74,6 +74,7 @@
     "upstash/context7": 66850,
     "vercel-labs/agent-skills": 36232,
     "vercel-labs/skills": 44816,
+    "virgiliojr94/book-to-skill": 41398,
     "withastro/astro": 64836
   },
   "meta": {
@@ -430,6 +431,11 @@
     "vercel-labs/skills": {
       "forks": 4060,
       "pushed_at": "2026-12-23T06:25:26Z",
+      "archived": false
+    },
+    "virgiliojr94/book-to-skill": {
+      "forks": 4454,
+      "pushed_at": "2026-12-28T13:15:09Z",
       "archived": false
     },
     "withastro/astro": {

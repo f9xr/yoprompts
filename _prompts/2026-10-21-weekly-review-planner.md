@@ -13,7 +13,7 @@ read_time: 5
 seo:
   type: "WebPage"
 picks: []
-related: [meeting-to-action-plan, one-idea-post-week, learn-any-skill-30-days, chat-with-your-data]
+related: [meeting-to-action-plan, fridge-to-dinner-plan, one-idea-post-week, learn-any-skill-30-days, chat-with-your-data]
 art: workflow
 tags: [planning, productivity, time management, goals, review]
 excerpt: "Runs a 20 minute weekly review that produces an honest scorecard and a next-week plan with three priorities, instead of a to-do list nobody reads."

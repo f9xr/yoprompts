@@ -18,7 +18,7 @@ usage: |
 
   Current spend, headcount plan, and revenue:
   [provide]
-related_skills: [financial-model-review, pricing, okr-writer]
+related_skills: [financial-model-review, cash-runway-plan, pricing, okr-writer]
 skill_file: |
   ---
   name: budget-forecast
