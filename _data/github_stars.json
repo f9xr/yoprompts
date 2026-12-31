@@ -78,7 +78,8 @@
     "vercel-labs/agent-skills": 36232,
     "vercel-labs/skills": 44816,
     "virgiliojr94/book-to-skill": 41398,
-    "withastro/astro": 64836
+    "withastro/astro": 64836,
+    "dipakkr/awesome-agent-skills": 3
   },
   "meta": {
     "AgriciDaniel/claude-seo": {
@@ -459,6 +460,11 @@
     "withastro/astro": {
       "forks": 4012,
       "pushed_at": "2026-12-22T20:14:28Z",
+      "archived": false
+    },
+    "dipakkr/awesome-agent-skills": {
+      "forks": 0,
+      "pushed_at": "2026-11-06T00:30:59Z",
       "archived": false
     }
   }

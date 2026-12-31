@@ -21,6 +21,7 @@ https://f9xr.org/yoprompts/ai-agent-skills/algorithmic-art/
 https://f9xr.org/yoprompts/ai-agent-skills/analytics-tracking-plan/
 https://f9xr.org/yoprompts/ai-agent-skills/api-contract-review/
 https://f9xr.org/yoprompts/ai-agent-skills/api-docs-writer/
+https://f9xr.org/yoprompts/ai-agent-skills/awesome-agent-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/better-interface-skills/
 https://f9xr.org/yoprompts/ai-agent-skills/book-to-skill/
 https://f9xr.org/yoprompts/ai-agent-skills/brainstorming/
