@@ -9,7 +9,7 @@ transport: "local + remote"
 repo_url: "https://github.com/cloudinary/mcp-servers"
 homepage: "https://cloudinary.com/documentation/cloudinary_llm_mcp"
 tags: [image generation, video, api]
-related: [hugging-face, postman, figma, canva]
+related: [hugging-face, postman, canva, figma]
 config: |
   {
     "mcpServers": {
