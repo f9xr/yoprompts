@@ -17,7 +17,7 @@ usage: |
 
   Feature or architecture:
   [paste the design, data flow, or diagram description]
-related_skills: [security-questionnaire-review, security-review, agent-permissions-audit, privacy-policy-writer]
+related_skills: [security-questionnaire-review, security-review, agent-permissions-audit]
 skill_file: |
   ---
   name: threat-model

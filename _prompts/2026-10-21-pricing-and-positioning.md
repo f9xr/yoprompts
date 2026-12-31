@@ -13,7 +13,7 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [landing-page-copy, deep-research-synthesis, idea-roast, financial-model-audit]
+related: [landing-page-copy, financial-model-audit, idea-roast]
 art: chart
 tags: [pricing, positioning, value metric, packaging, monetization]
 excerpt: "Finds the price from the value delivered and the cost to deliver it, then tests three tiers and a value metric against the objections each one raises."

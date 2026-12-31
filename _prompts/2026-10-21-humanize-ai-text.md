@@ -14,7 +14,7 @@ seo:
   type: "WebPage"
 featured: true
 picks: [weekly]
-related: [linkedin-post-writer, viral-thread-writer, wedding-speech-writer, blog-site-design-system]
+related: [linkedin-post-writer, viral-thread-writer, wedding-speech-writer]
 art: workflow
 tags: [writing, editing, humanize, tone, blog, style]
 excerpt: "Rewrites machine-sounding prose into something a specific person wrote, by naming the tells, removing them, and showing every change it made."

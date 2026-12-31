@@ -10,7 +10,7 @@ read_time: 8
 seo:
   type: "WebPage"
 picks: []
-related: [technical-spec, slo-and-error-budget, terraform-module-review, data-retention-policy]
+related: [technical-spec, slo-and-error-budget, terraform-module-review]
 skills: [api-docs-writer, slo-designer]
 art: workflow
 tags: [api, backend, architecture, reliability]

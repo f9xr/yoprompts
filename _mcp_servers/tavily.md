@@ -8,7 +8,7 @@ transport: "remote"
 repo_url: "https://github.com/tavily-ai/tavily-mcp"
 homepage: "https://tavily.com"
 tags: [search, ai, extraction]
-related: [exa, brave-search, perplexity, firecrawl]
+related: [exa, brave-search, perplexity]
 config: |
   claude mcp add --transport http tavily https://mcp.tavily.com/mcp
 ---

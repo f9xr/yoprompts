@@ -10,7 +10,7 @@ read_time: 4
 seo:
   type: "WebPage"
 picks: []
-related: [cold-email-writer, support-escalation-email, onboarding-email-sequence, email-deliverability-audit]
+related: [email-deliverability-audit, support-escalation-email, onboarding-email-sequence]
 skills: [support-macro-writer, support-kb-article]
 art: workflow
 tags: [support, macros, tone, writing]

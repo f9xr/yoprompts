@@ -11,7 +11,7 @@ seo:
   type: "WebPage"
 picks: []
 date: 2026-12-17
-related: [technical-spec, api-rate-limit-design, debug-this-error, code-review-audit]
+related: [technical-spec, api-rate-limit-design, debug-this-error]
 skills: [dependency-upgrade-review, unit-test-writer]
 mcp_servers: [github]
 art: workflow

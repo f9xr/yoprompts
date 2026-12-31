@@ -11,7 +11,7 @@ seo:
   type: "WebPage"
 picks: []
 date: 2026-12-17
-related: [privacy-policy-draft, data-retention-policy, security-threat-model, contract-review-brief]
+related: [privacy-policy-draft, data-retention-policy, security-threat-model]
 skills: [security-questionnaire-review, dpa-review, privacy-data-map]
 art: workflow
 tags: [security, compliance, privacy, policy, evidence]

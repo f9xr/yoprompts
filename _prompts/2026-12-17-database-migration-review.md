@@ -11,7 +11,7 @@ seo:
   type: "WebPage"
 picks: []
 date: 2026-12-17
-related: [sql-performance-tuning, terraform-module-review, api-rate-limit-design, incident-postmortem-prompt]
+related: [sql-performance-tuning, terraform-module-review, api-rate-limit-design]
 skills: [database-migration-review, slo-designer]
 mcp_servers: [postgres, github]
 art: terminal

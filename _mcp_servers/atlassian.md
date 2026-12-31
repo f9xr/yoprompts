@@ -7,7 +7,7 @@ creator: "Atlassian"
 transport: "remote"
 homepage: "https://developer.atlassian.com/cloud/rovo-mcp/guides/getting-started/"
 tags: [project management, documentation]
-related: [linear, asana, gitlab, notion]
+related: [linear, asana, gitlab]
 config: |
   {
     "mcpServers": {

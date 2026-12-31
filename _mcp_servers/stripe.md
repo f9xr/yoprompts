@@ -9,7 +9,7 @@ transport: "remote"
 repo_url: "https://github.com/stripe/agent-toolkit"
 homepage: "https://docs.stripe.com/mcp"
 tags: [payments, customers, stripe]
-related: [shopify, paypal, hubspot, vercel]
+related: [shopify, paypal, hubspot]
 config: |
   {
     "mcpServers": {

@@ -10,7 +10,7 @@ read_time: 5
 seo:
   type: "WebPage"
 picks: []
-related: [weekly-review-planner, handover-notes, learn-any-skill-30-days, meeting-to-action-plan]
+related: [weekly-review-planner, handover-notes, learn-any-skill-30-days]
 art: workflow
 tags: [email, triage, time management]
 excerpt: "Sorts a messy inbox into five actions, writes the replies that only need one, and names the messages that are actually decisions in disguise."

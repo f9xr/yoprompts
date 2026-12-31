@@ -10,7 +10,7 @@ read_time: 5
 seo:
   type: "WebPage"
 picks: []
-related: [mock-interview-loop, reference-letter-writer, resume-roast, job-offer-negotiation]
+related: [mock-interview-loop, reference-letter-writer, resume-roast]
 skills: []
 art: workflow
 tags: [reference, job search, hiring, career, interview]

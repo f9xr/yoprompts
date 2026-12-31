@@ -10,7 +10,7 @@ read_time: 8
 seo:
   type: "WebPage"
 picks: []
-related: [document-to-deck, speaker-notes-builder, idea-roast, workshop-run-sheet]
+related: [document-to-deck, speaker-notes-builder, idea-roast]
 art: chart
 tags: [pitch deck, storytelling]
 excerpt: "Reads a pitch deck slide by slide the way an investor with forty decks would, names where attention dies, and rewrites the first three slides."

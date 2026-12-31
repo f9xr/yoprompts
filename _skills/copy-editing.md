@@ -13,7 +13,7 @@ usage: |
   /copy-editing [paste the copy]
 install: |
   npx skills add coreyhaines31/marketingskills@copy-editing
-related_skills: [ux-writing-review, human-article-writer, humanizer, writing-guidelines]
+related_skills: [ux-writing-review, human-article-writer, humanizer]
 skill_file: |
   ---
   name: copy-editing

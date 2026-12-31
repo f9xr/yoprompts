@@ -648,7 +648,7 @@ def main(root, report=False, network=False):
     # duplicates and a missing pair all read the same way: a page with nothing
     # linking to it.
     def audit_related(docs, label, key='related'):
-        """Return the four rule violations, per-slug paths and inbound counts."""
+        """Return the rule violations, per-slug paths and inbound counts."""
         paths = {slug: path for path, slug, _ in docs}
         inbound = {slug: 0 for slug in paths}
         problems = []
@@ -660,6 +660,9 @@ def main(root, report=False, network=False):
                 problems.append('%s: %d related %s entr%s, at least 2 are required'
                                 % (path, len(related), label,
                                    'y' if len(related) == 1 else 'ies'))
+            if len(related) > 3:
+                problems.append('%s: %d related %s entries, at most 3 are shown'
+                                % (path, len(related), label))
 
             seen = set()
             for target in related:

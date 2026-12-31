@@ -7,7 +7,7 @@ creator: "Linear"
 transport: "remote"
 homepage: "https://linear.app/docs/mcp"
 tags: [issues, project management, planning]
-related: [atlassian, asana, todoist, github, slack]
+related: [atlassian, asana, todoist]
 config: |
   {
     "mcpServers": {

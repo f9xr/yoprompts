@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [data-dictionary, chat-with-your-data, viral-data-story-chart, pricing-and-positioning]
+related: [data-dictionary, chat-with-your-data, viral-data-story-chart]
 skills: [analytics-tracking-plan, data-story]
 art: chart
 tags: [analytics, events, data, product, metrics]

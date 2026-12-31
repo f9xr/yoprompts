@@ -75,7 +75,7 @@ skill_file: |
 
   A reader should be able to repeat the finding to a colleague, name the
   caveat, and know what to do next without opening the spreadsheet.
-related_skills: [data-dictionary-writer, xlsx, research-synthesis, pricing]
+related_skills: [data-dictionary-writer, xlsx, research-synthesis]
 ---
 
 This skill is built for the moment after the analysis, when the numbers are correct but the explanation is not. It forces one finding, one comparison, and one caveat instead of a dashboard tour.

@@ -18,7 +18,7 @@ usage: |
   Build the pricing section for this file. Reuse the existing variables
   and text styles first. Bind every fill, padding, gap, and radius to a
   token. Add hover, focus, and disabled states.
-related_skills: [landing-page-design, taste-skill, theme-factory, web-design-guidelines]
+related_skills: [landing-page-design, taste-skill, theme-factory]
 skill_file: |
   ---
   name: figma-designer

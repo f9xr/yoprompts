@@ -18,7 +18,7 @@ usage: |
 
   What is moving, from what, to what:
   [describe]
-related_skills: [database-migration-review, api-docs-writer, unit-test-writer, runbook-writer]
+related_skills: [database-migration-review, api-docs-writer, unit-test-writer]
 skill_file: |
   ---
   name: migration-planner

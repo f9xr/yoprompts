@@ -11,7 +11,7 @@ seo:
   type: "WebPage"
 picks: []
 date: 2026-12-17
-related: [okr-draft, decision-memo, technical-spec, performance-review-self-assessment]
+related: [okr-draft, decision-memo, technical-spec]
 skills: [interview-scorecard-builder, research-brief-validator]
 art: workflow
 tags: [hiring, interview, feedback, evidence]

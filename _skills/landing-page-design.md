@@ -19,7 +19,7 @@ usage: |
   Audience: studio owners with 2 to 10 people
   Primary action: start a free trial
   Traffic source: search and referrals
-related_skills: [figma-designer, taste-skill, frontend-design, cro]
+related_skills: [figma-designer, taste-skill, frontend-design]
 skill_file: |
   ---
   name: landing-page-design

@@ -7,7 +7,7 @@ creator: "Intercom"
 transport: "remote"
 homepage: "https://developers.intercom.com/docs/guides/mcp"
 tags: [customer support, conversations, crm]
-related: [slack, telegram, hubspot, notion]
+related: [slack, telegram, hubspot]
 config: |
   {
     "mcpServers": {

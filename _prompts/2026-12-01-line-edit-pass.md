@@ -10,7 +10,7 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [error-message-rewrite, voice-guide-from-samples, wedding-speech-writer, humanize-ai-text, podcast-episode-notes]
+related: [error-message-rewrite, voice-guide-from-samples, wedding-speech-writer]
 art: terminal
 tags: [editing, style]
 excerpt: "Marks up a draft line by line like a tough editor, separates what is broken from what is merely different, and rewrites only the lines that earn it."

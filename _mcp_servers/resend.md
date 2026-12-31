@@ -9,7 +9,7 @@ transport: "remote"
 repo_url: "https://github.com/resend/resend-mcp"
 homepage: "https://resend.com/"
 tags: [email, api, automation]
-related: [postman, gmail, cloudinary, stripe]
+related: [postman, gmail, cloudinary]
 config: |
   {
     "mcpServers": {

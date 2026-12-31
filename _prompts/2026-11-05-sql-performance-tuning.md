@@ -10,7 +10,7 @@ read_time: 9
 seo:
   type: "WebPage"
 picks: []
-related: [database-migration-review, chat-with-your-data, website-code-audit, debug-this-error]
+related: [database-migration-review, chat-with-your-data, website-code-audit]
 art: chart
 tags: [sql, database, performance, query, indexing, data]
 excerpt: "Reads a slow query and its execution plan, finds the real bottleneck, and returns a safer rewrite with the index and the tradeoff named."

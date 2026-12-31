@@ -8,7 +8,7 @@ license: "MIT"
 transport: "local"
 repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/slack"
 tags: [slack, notifications, collaboration]
-related: [notion, intercom, telegram, linear, hubspot]
+related: [notion, intercom, telegram]
 config: |
   {
     "mcpServers": {

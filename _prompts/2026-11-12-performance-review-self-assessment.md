@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [interview-scorecard-builder, promotion-case, okr-draft, weekly-review-planner]
+related: [interview-scorecard-builder, promotion-case, okr-draft]
 skills: []
 art: workflow
 tags: [career, feedback, goals, writing, manager]

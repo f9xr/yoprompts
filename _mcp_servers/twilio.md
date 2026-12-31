@@ -9,7 +9,7 @@ transport: "local"
 repo_url: "https://github.com/twilio-labs/mcp"
 homepage: "https://www.twilio.com"
 tags: [sms, notifications]
-related: [slack, telegram, stripe, apify]
+related: [slack, telegram, apify]
 config: |
   npx -y @twilio-alpha/mcp ACCOUNT_SID/API_KEY:API_SECRET
 ---

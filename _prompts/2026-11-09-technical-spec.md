@@ -10,7 +10,7 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [dependency-upgrade-plan, website-code-audit, code-review-audit, rag-system-design]
+related: [dependency-upgrade-plan, website-code-audit, code-review-audit]
 skills: [prd-writer, api-docs-writer]
 art: workflow
 tags: [architecture, engineering, planning, api]

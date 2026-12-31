@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [pitch-deck-teardown, meeting-to-action-plan, learn-any-skill-30-days, decision-memo]
+related: [pitch-deck-teardown, meeting-to-action-plan, learn-any-skill-30-days]
 art: workflow
 tags: [decision making]
 excerpt: "Turns a vague half day into a run sheet with a decision at the end, timings that add up, and prompts a facilitator can read out loud."

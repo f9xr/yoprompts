@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [line-edit-pass, humanize-ai-text, wedding-speech-writer, customer-support-macro-writer]
+related: [line-edit-pass, humanize-ai-text, wedding-speech-writer]
 art: workflow
 tags: [voice, tone, style guide, editing]
 excerpt: "Reads a handful of writing samples, finds the moves that actually repeat, and turns them into a one screen voice guide a teammate can follow."

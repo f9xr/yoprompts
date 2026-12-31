@@ -11,7 +11,7 @@ seo:
   type: "WebPage"
 picks: []
 date: 2026-12-17
-related: [analytics-event-plan, product-analytics-dashboard-brief, chat-with-your-data, sql-performance-tuning]
+related: [analytics-event-plan, product-analytics-dashboard-brief, chat-with-your-data]
 skills: [data-dictionary-writer, data-story]
 mcp_servers: [postgres]
 art: terminal

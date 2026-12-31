@@ -17,7 +17,7 @@ usage: |
 
   Idea and context:
   [paste notes]
-related_skills: [interview-scorecard-builder, customer-interview-synthesis, meeting-to-action, pricing]
+related_skills: [interview-scorecard-builder, customer-interview-synthesis, meeting-to-action]
 skill_file: |
   ---
   name: prd-writer
