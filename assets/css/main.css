@@ -1560,7 +1560,8 @@ hr {
 
 /* Skill risk grade, computed by _plugins/skill_risk.rb. Three tones and a
    neutral fallback, so a card never carries a colour nobody can decode. */
-.risk-pill {
+.risk-pill,
+.archived-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1587,6 +1588,12 @@ hr {
 .risk-pill--high {
   color: var(--signal-risk);
   border-color: rgba(238, 0, 0, 0.35);
+}
+
+/* Archived repository marker on cards and detail pages. Neutral on purpose:
+   archived is a fact about the repo, not a risk grade. */
+.archived-pill {
+  color: var(--body-mid);
 }
 
 .skill-card__flags {

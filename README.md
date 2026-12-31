@@ -71,32 +71,32 @@ anything visual.
 
 ## Running it locally
 
-Ruby and Jekyll **are** installed in this environment, pinned to the exact
-versions GitHub Pages uses (`jekyll 3.10.0`, `liquid 4.0.4`), so a local build
-matches CI. On a fresh machine:
+Local Ruby does **not** work on the current Windows machine: Application
+Control blocks Ruby from loading `monitor.so`. Build in Docker instead. The
+image pins Ruby 3.2 and the gems live in a named volume, so the versions match
+CI (`jekyll 3.10.0`, `liquid 4.0.4`):
 
-```powershell
-winget install RubyInstallerTeam.Ruby.3.2
-# restart the shell, then:
-gem install jekyll -v 3.10.0 --no-document
-gem install jekyll-seo-tag -v 2.8.0 jekyll-sitemap -v 1.4.0
-jekyll serve
+```bash
+tar --exclude=.git --exclude=_site --exclude=.jekyll-cache --exclude=vendor --exclude=node_modules -cf "$TEMP/yprepo.tar" .
+MSYS2_ARG_CONV_EXCL='*' docker run -d --name ypflow -v yoprompts-gems:/gems -e BUNDLE_PATH=/gems ruby:3.2 sleep 3600
+docker cp "$(cygpath -w "$TEMP/yprepo.tar")" ypflow:/tmp/repo.tar
+docker exec ypflow bash -lc 'rm -rf /repo && mkdir -p /repo && tar -xf /tmp/repo.tar -C /repo && rm -rf "/repo/C:" /repo/.bundle && cd /repo && bundle install --quiet && bundle exec jekyll build'
+docker cp ypflow:/repo/_site ./_site
+docker rm -f ypflow
 ```
 
-`jekyll 3.10.0` pulls `em-websocket` → `eventmachine`, a C++ extension, which
-needs a compiler on Windows. If that fails, install the MSYS2 devkit
-(`winget install RubyInstallerTeam.RubyWithDevKit.3.2`, then `ridk install 1 2 3`).
+The build runs outside safe mode, so `_plugins/` is active. The site uses the
+`/yoprompts` base path from `baseurl` in `_config.yml`, so the built pages sit
+under `_site/yoprompts/`.
 
-The site then runs at <http://127.0.0.1:4000/yoprompts/> - note the `/yoprompts`
-base path, which comes from `baseurl` in `_config.yml`.
+On a machine with a working Ruby 3.2, `bundle install` then
+`bundle exec jekyll serve` does the same and serves the site at
+<http://127.0.0.1:4000/yoprompts/>. `Gemfile` and `Gemfile.lock` pin the
+versions CI uses. `jekyll serve` pulls `eventmachine`, a C++ extension, so it
+needs a compiler on Windows; `jekyll build` does not.
 
-`Gemfile` and `Gemfile.lock` pin the same versions CI uses, so
-`bundle exec jekyll serve` and `bundle exec jekyll build` match the workflow.
-GitHub Pages' own build ignores the Gemfile and runs in safe mode, which is why
-`_plugins/` only runs in CI and in local builds (see Deploying).
-
-If you only need the design system and do not want to install Ruby, open the
-generated specimen page instead (see [Validating changes](#validating-changes)).
+If you only need the design system and do not want to run a build, read
+`DESIGN.md` and `assets/css/main.css` instead.
 
 ### Two Liquid traps this site has already hit
 
@@ -143,7 +143,7 @@ _data/                   ai_tools, categories, nav, skill_categories, faqs, gith
 _includes/               head, header, footer, nav, cards, search, consent, FAQ
 _layouts/                default, prompt, skill, skill-category, mcp-server,
                          agent-file, tag, prompt-hub, redirect
-_plugins/                tag_pages.rb, skill_risk.rb (local and CI only)
+_plugins/                tag_pages.rb, skill_risk.rb (skipped by the legacy Pages build)
 _prompts/                the prompt library (collection)
 _skills/                 AI Agent Skills collection
 _mcp_servers/            MCP server collection
@@ -311,47 +311,47 @@ control all content selection.
 Run the real build first. It catches Liquid and include-tag errors that no
 static check will, and it is now the authority:
 
-```powershell
-$env:PATH = "C:\Ruby32-x64\bin;$env:PATH"
-jekyll build
+```bash
+bundle exec jekyll build
+python3 scripts/check_site.py _site
 ```
 
-A clean build takes about 0.3s and should print `done in ...` with no
-`Liquid Exception`. Two supporting scripts live outside the repo in
-`%LOCALAPPDATA%\Temp\opencode\`:
+A clean build takes about 30 seconds and prints `done in ...` with no
+`Liquid Exception`. `.github/workflows/site.yml` runs the same script on every
+push and pull request, so a local pass means CI will pass.
+
+`scripts/check_site.py` reads the built `_site/` and fails on any problem. It
+checks:
+
+- front matter and required fields for every collection document, unique
+  slugs and unique `title_tag` values
+- the `related` link graph for prompts and MCP servers, and `related_files` for
+  agent files
+- that every `repo_url` has a count in `_data/github_stars.json`
+- one `<h1>` per page, unique ids, valid JSON-LD, internal link targets, and
+  that the desktop nav matches the drawer at the same URLs
+- SEO: `<title>` length, meta description length, one canonical URL under the
+  site base path, Open Graph and Twitter meta tags, sitemap coverage, and
+  `robots.txt`
+- accessibility: `lang` on `<html>`, image `alt` text, no skipped heading
+  level, link text or an `aria-label`, iframe `title`, no positive `tabindex`,
+  and `rel="noopener"` on links that open a new tab
+
+Redirect stubs, which carry a meta refresh, are skipped by the page checks.
+Pages marked noindex are not expected in the sitemap.
+
+`python3 scripts/check_site.py _site --network` also checks every upstream
+source URL, the reproduced file and the branch name. It is off by default so a
+normal build stays offline.
+
+Two more scripts support the build:
 
 | Script | Purpose |
 |---|---|
-| `validate_yoprompts.py` | Front matter YAML, include and layout resolution, Liquid block balance, HTML tag balance, `site.*` keys, prompt required fields, taxonomy slug integrity, internal link targets, CSS classes used but never defined, compound `where_exp` conditions, and the long-dash rule |
-| `build_specimen.py` | Regenerates a standalone design-system specimen HTML from the live `main.css` |
-| `seo_audit_yoprompts.py` | Walks `_site/` after a build: one `<h1>` per page, title and meta description length, canonical and Open Graph tags, JSON-LD validity, heading level order, `alt` text, internal link targets, sitemap coverage, `robots.txt`, and long dashes in the rendered output |
+| `scripts/fetch_stars.py` | Refreshes `_data/github_stars.json`. It fails when a `repo_url` returns 404 |
+| `scripts/refresh_inventories.py` | Rewrites `all-urls.txt`, `llms.txt` and `llms-full.txt`; `--check` fails when they differ from the build |
 
-```powershell
-jekyll build
-python "$env:LOCALAPPDATA\Temp\opencode\validate_yoprompts.py"
-python "$env:LOCALAPPDATA\Temp\opencode\seo_audit_yoprompts.py"
-python "$env:LOCALAPPDATA\Temp\opencode\build_specimen.py"
-```
-
-Both site-level scripts should report **0 errors**. Warnings mean one of:
-
-- an internal link points at a page that does not exist yet (expected until the
-  remaining pages are built)
-- a CSS class appears in HTML but is not defined in `main.css` or `main.js`
-- a homepage row does not have enough prompts to fill it
-- a title or meta description is shorter or longer than the search snippet
-  budget, which is worth a look but not a failure
-
-The validator's `sitemap.xml` and `robots.txt` link warnings are expected.
-Those two files are generated by `jekyll-sitemap` at build time, so they do
-not exist in the source tree the validator reads.
-
-The specimen page is a way to *see* the design without a server. Open
-`%LOCALAPPDATA%\Temp\opencode\yoprompts-specimen.html` in a browser, and resize
-past 1024px and 767px to check the breakpoints. Note it renders `main.css` only,
-so it will not exercise Liquid.
-
-None of these scripts are committed, deliberately.
+The workflow runs both before the checks.
 
 ---
 
@@ -374,15 +374,21 @@ Push to `main`. In the repository settings, **Pages → Source** is
 *Deploy from a branch*, branch `main`, directory `/ (root)`, so GitHub Pages
 builds the site itself with Jekyll.
 
-That build runs in safe mode and skips `_plugins/`. Tag hubs
-(`_plugins/tag_pages.rb`) and skill risk grades (`_plugins/skill_risk.rb`)
-therefore exist in local builds and in CI, but not on the deployed site.
-`.github/workflows/site.yml` builds and validates the site yet ships no deploy
-job by default. A guarded deploy job (`upload-pages-artifact` plus
-`deploy-pages`) is now in the workflow behind the repository variable
-`PAGES_DEPLOY=true`; set **Settings → Pages → Source → GitHub Actions** and
-that variable together to switch production to the CI artifact. Until both are
-changed, treat anything produced by `_plugins/` as preview-only.
+That branch build runs in safe mode and skips `_plugins/`, so it serves no tag
+hubs (`_plugins/tag_pages.rb`) and no skill risk grades
+(`_plugins/skill_risk.rb`).
+
+`.github/workflows/site.yml` builds with `_plugins/` and has a guarded deploy
+job (`upload-pages-artifact` plus `deploy-pages`) behind the repository variable
+`PAGES_DEPLOY=true`. Set **Settings → Pages → Source → GitHub Actions** and set
+that variable to `true`, and production serves the workflow build with tag hubs
+and risk grades. Both settings must change together. Until then the live site
+skips `_plugins/`: `/tags/seo/` returns 404 and skill cards carry
+`data-risk=""`.
+
+The workflow also runs on a weekly schedule (Mondays, 04:23 UTC). The run
+refreshes `_data/github_stars.json`, runs every check, and commits the snapshot
+only when it changed. It uses `GITHUB_TOKEN`, so it needs no setup.
 
 The custom 404 page works because `404.html` has an explicit
 `permalink: /404.html`.
@@ -395,9 +401,10 @@ Honest list of what is not finished.
 
 **Blocking launch:**
 
-- **Production does not run `_plugins/`.** GitHub Pages builds in safe mode, so
-  tag hubs and skill risk grades are missing from the deployed site while CI
-  validates them. See [Deploying](#deploying).
+- **Tag hubs and risk grades wait on the Pages settings.** The workflow build
+  runs `_plugins/`, but production serves the branch build until **Pages →
+  Source** is set to *GitHub Actions* and `PAGES_DEPLOY=true` is set. See
+  [Deploying](#deploying).
 
 **Not yet built:**
 

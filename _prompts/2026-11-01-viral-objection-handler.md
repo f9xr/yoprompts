@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [viral-pricing-page-copy, pricing-and-positioning, cold-email-writer]
+related: [viral-pricing-page-copy, pricing-and-positioning, idea-roast, cold-email-writer]
 art: chart
 tags: [sales, pricing, b2b, conversion, negotiation]
 excerpt: "Turns the objections you hear into a proof-backed response matrix, one-line replies, and follow-up emails without pressure tactics."

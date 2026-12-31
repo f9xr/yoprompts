@@ -13,7 +13,7 @@ read_time: 5
 seo:
   type: "WebPage"
 picks: []
-related: [studio-product-photo, night-flash-fashion-portrait, image-brief-builder]
+related: [studio-product-photo, night-flash-fashion-portrait, storybook-portrait, image-brief-builder]
 art: palette
 tags: [image generation, editorial, viral content]
 excerpt: "Restages the objects on your desk as an editorial still life: one hard shadow, negative space that is doing work, and colours chosen rather than found."

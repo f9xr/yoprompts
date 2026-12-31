@@ -112,12 +112,13 @@ def get_json(url: str, token: str | None) -> dict | None:
 
 
 def lookup(repo: str, token: str | None) -> dict | None:
-    """Return stars, forks and the last push time for one repository.
+    """Return stars, forks, the last push time and the archived flag for one repository.
 
-    Stars are the number every card renders. Forks and the push timestamp feed
-    the Project panel on detail pages, which used to ask api.github.com from
-    the browser for the same three facts. Keeping them in the build snapshot
-    means a detail page renders server-side and costs no API request.
+    Stars are the number every card renders. Forks, the push date and the
+    archived flag feed the card and the Project panel on detail pages, which
+    used to ask api.github.com from the browser for the same facts. Keeping
+    them in the build snapshot means a page costs no API request. Only the
+    tokened api.github.com call reports archived; ungh.cc leaves it unknown.
     """
     if token:
         data = get_json(f"https://api.github.com/repos/{repo}", token)
@@ -126,6 +127,7 @@ def lookup(repo: str, token: str | None) -> dict | None:
                 "stars": data["stargazers_count"],
                 "forks": data.get("forks_count"),
                 "pushed_at": data.get("pushed_at"),
+                "archived": bool(data.get("archived")),
             }
         return None
     try:
@@ -139,15 +141,19 @@ def lookup(repo: str, token: str | None) -> dict | None:
                 "stars": data["stargazers_count"],
                 "forks": data.get("forks_count"),
                 "pushed_at": data.get("pushed_at"),
+                "archived": bool(data.get("archived")),
             }
         raise
     if isinstance(data, dict):
         repo_data = data.get("repo")
         if isinstance(repo_data, dict) and isinstance(repo_data.get("stars"), int):
+            # ungh.cc does not report the archived flag. None means unknown,
+            # so the caller keeps the last value from a tokened run.
             return {
                 "stars": repo_data["stars"],
                 "forks": repo_data.get("forks"),
                 "pushed_at": repo_data.get("pushedAt"),
+                "archived": None,
             }
     return None
 
@@ -199,9 +205,13 @@ def main() -> int:
                     meta[repo] = existing_meta[repo]
             else:
                 stars[repo] = value["stars"]
+                archived = value.get("archived")
+                if archived is None:
+                    archived = existing_meta.get(repo, {}).get("archived")
                 meta[repo] = {
                     "forks": value.get("forks"),
                     "pushed_at": value.get("pushed_at"),
+                    "archived": archived,
                 }
             time.sleep(0.02)
 

@@ -21,16 +21,22 @@
   {%- assign repo_parts = repo_path | split: "/" -%}
   {%- assign repo = repo_parts[0] | append: "/" | append: repo_parts[1] -%}
 {%- endif -%}
+{%- assign repo_meta = site.data.github_stars.meta[repo] -%}
 <article class="skill-card{% if include.delay %} reveal {{ include.delay }}{% endif %}" data-page-item
   data-title="{{ item.title | downcase | escape }}"
   data-tags="{{ item.tags | join: ',' | downcase | escape }}"
   data-type="{{ item.file_type | escape }}"
   data-slug="{{ item.slug }}">
   <div class="skill-card__head">
-    <span class="tag-mono tag-mono--icon skill-card__badge">
-      {% include icon.html name='file-text' class='icon--xs' %}
-      {{ type_label }}
-    </span>
+    <div class="skill-card__flags">
+      <span class="tag-mono tag-mono--icon skill-card__badge">
+        {% include icon.html name='file-text' class='icon--xs' %}
+        {{ type_label }}
+      </span>
+      {%- if repo_meta.archived -%}
+      <span class="archived-pill" title="This repository is archived and read-only">Archived</span>
+      {%- endif -%}
+    </div>
     {%- if repo != "" -%}
     {%- assign star_count = site.data.github_stars.stars[repo] | default: 0 -%}
     <span class="skill-card__stars" data-stars data-repo="{{ repo }}" data-stars-count="{{ star_count }}" title="GitHub stars">
@@ -51,6 +57,7 @@
     <div class="skill-card__byline">
       {%- if item.creator -%}<span class="meta-mono skill-card__author">{{ item.creator }}</span>{%- endif -%}
       {%- if item.license -%}<span class="meta-mono">{{ item.license }}</span>{%- endif -%}
+      {%- if repo_meta.pushed_at -%}<span class="meta-mono">Pushed {{ repo_meta.pushed_at | date: "%b %-d, %Y" }}</span>{%- endif -%}
     </div>
     <a class="button button--sm" href="{{ item.url | relative_url }}">Open</a>
   </div>

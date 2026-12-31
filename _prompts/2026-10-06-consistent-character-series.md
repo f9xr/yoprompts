@@ -13,7 +13,7 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: [essential]
-related: [image-brief-builder, scroll-stopping-image]
+related: [image-brief-builder, scroll-stopping-image, storybook-portrait]
 art: palette
 tags: [image generation, consistency, chatgpt]
 excerpt: "Builds a reusable character sheet with fixed facts, then generates scene prompts that repeat those facts verbatim, so a series never drifts."

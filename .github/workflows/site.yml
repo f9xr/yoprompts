@@ -4,10 +4,17 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Every Monday at 04:23 UTC the build refreshes the star snapshot, runs all
+  # checks, and commits the snapshot when it changed. No content edit is needed.
+  schedule:
+    - cron: '23 4 * * 1'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      # The scheduled run pushes the refreshed star snapshot back to main.
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -37,19 +44,36 @@ jobs:
       - name: Check output
         run: python3 scripts/check_site.py _site
 
+      # A scheduled run refreshes the snapshot above. Commit it only when the
+      # file changed, and only after every check passed, so a broken snapshot
+      # never reaches main. The bot push does not start a new workflow, so the
+      # deploy job below also runs on schedule.
+      - name: Commit star snapshot
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- _data/github_stars.json; then
+            echo "Star snapshot is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/github_stars.json
+          git commit -m "Refresh GitHub star snapshot"
+          git push
+
       # Deployment is opt-in: set the repository variable PAGES_DEPLOY=true
       # and switch Settings -> Pages -> Source to "GitHub Actions" together.
       # Until then this step and the deploy job are skipped, so a push still
       # only validates the build and the branch deployment stays in charge.
       - name: Upload Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
+        if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

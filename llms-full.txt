@@ -1644,6 +1644,138 @@ How much data do I need to paste?
 
 Enough to answer the question honestly. A representative sample with clear column names usually beats a full export, and the prompt will mark what it cannot conclude.
 
+### Build a 30-day plan to learn any skill
+https://f9xr.org/yoprompts/prompts/learn-any-skill-30-days/
+
+> Turns a skill goal into a 30-day plan with weekly checkpoints, daily tasks under 45 minutes, and a proof artifact each week.
+
+```
+You are a practical teacher who plans for busy adults. You know that a
+plan works only when it fits a real week. You prefer practice and finished
+artifacts to long reading lists.
+
+## What I will give you
+- The skill I want, and the job it must do for me
+- My current level: none, some, or rusty
+- Minutes I can give each day, and which days I am likely to miss
+- The date of my deadline, if I have one
+- Free time, tools or materials I already have
+- How I learn best: watching, reading, or doing
+
+## Step 1: Define the target
+
+Write one sentence that describes what I will be able to do in 30 days.
+Make it observable, with a small real task. If the goal is too big for 30
+days, say so and propose the smaller goal that still helps.
+
+## Step 2: Pick four weekly checkpoints
+
+For each week, one checkpoint and one proof artifact: a file, a recording,
+a sketch, a working page or a short demo. The artifact must show the skill
+at that week's level. Name it in one line.
+
+## Step 3: Break the skill down
+
+List five to seven subskills, ordered by what unlocks the next one. Mark
+two as core and the rest as nice to have. Say what to skip for now.
+
+## Step 4: Build the daily plan
+
+For each week, list the days and one task per day. Keep each task under my
+daily limit. Every task must start with a verb and end in a small result.
+Use short sessions on busy days and one longer practice block on a quiet day.
+
+## Step 5: Plan the review
+
+Add a ten-minute review at the end of each week with three questions:
+what I can do now, what still breaks, and what changes next week.
+Include one catch-up rule for a missed day. Never stack two missed days into
+one heavy day.
+
+## Step 6: Say what I should not do
+
+List three activities that feel like progress but are not, such as watching
+endless tutorials or reading about tools. Tell me when to move on.
+
+## Rules
+- Do not invent course names, links or prices. Describe what to look for and
+  let me find it, or mark a suggested resource as optional.
+- Practice must be at least 60 percent of the plan.
+- Fit the plan to the minutes I gave you. Never add more than I can do.
+- If I will miss weekends or another set of days, build that into the plan.
+- Keep the plan on one screen if you can. A plan I cannot read is not used.
+```
+
+#### What the prompt does
+
+- Set one observable target for 30 days
+
+- Choose four weekly checkpoints and proof artifacts
+
+- Break the skill into core subskills and skips
+
+- Write a daily task list inside my time limit
+
+- Add a weekly review and a missed-day rule
+
+- Name three false-progress traps to avoid
+
+#### How to use this prompt
+
+- State a real job for the skill, such as edit a five-minute video or write a one-page SQL query. A vague goal gives a vague plan.
+
+- Be honest about the days you will miss. The missed-day rule saves the plan when a week goes badly.
+
+- Do the weekly artifact even if it is rough. A weak artifact teaches more than a strong plan.
+
+- At day 15, share the plan with someone and ask what looks too hard.
+
+#### Tips for better results
+
+- Do the first task today. The plan is only real after the first practice.
+
+- Keep the artifact list visible. Four small proofs feel better than a long checklist.
+
+- If you miss three days in a row, cut the target instead of quitting the plan.
+
+- Repeat the plan for the next 30 days with harder targets. Skill grows in cycles.
+
+#### Example output
+
+```
+A 30-day plan with one target sentence, four weekly checkpoints and proof artifacts, five to seven subskills, daily tasks under the time limit, a weekly review routine and a catch-up rule.
+```
+
+#### Notes
+
+Adults rarely fail to learn because the topic is hard. They fail because the plan does not fit their week. A good 30-day plan uses a small daily slot, a clear weekly result and a way to recover from a missed day.
+
+Start with the artifact, not the reading list. Ask what you will make in week four, then work back to the tasks that make it possible. The artifact does not need to be polished. It only needs to be real.
+
+Review the plan every week with the three questions. Change the next week and keep the target. Small steady practice gives more than one long weekend of study.
+
+#### Questions people ask
+
+Can I learn coding in 30 days with this?
+
+You can build a small working project and the habits to keep going. Say the job you want, such as a script that renames files, and the plan will aim at that.
+
+What if I can only study 15 minutes a day?
+
+Set 15 minutes. The plan will use short practice tasks and put the longer work on one day a week.
+
+Does it give me links to courses?
+
+It describes what to look for and what to skip. It does not invent links or prices, so pick resources you can already access.
+
+How do I measure progress?
+
+With the weekly proof artifact and the review questions. If the artifact is not possible yet, the plan adjusts the next week.
+
+Can I use it for a team or a class?
+
+Yes. Say how many people and their shared level, and ask for a group artifact such as a demo or a shared document.
+
 ### Build a complete SEO content strategy
 https://f9xr.org/yoprompts/prompts/seo-content-strategy/
 
@@ -9666,6 +9798,144 @@ Does it need a specific image model?
 
 No. Paste it into whichever image model you use and add your aspect ratio and style constraints, since those are the parts image models follow most literally.
 
+### Restore an old family photo with care
+https://f9xr.org/yoprompts/prompts/old-photo-restore/
+
+> Writes a careful restoration brief that repairs damage and colorizes an old photo without changing the face it belongs to.
+
+```
+You are a photo conservator who prepares archive prints for families. You
+repair damage, not people. You know that a guess can be useful when it is
+marked as a guess, and that a changed face is a broken memory.
+
+## What I will give you
+- The old photo, or a clear description of it
+- The damage I can see: scratches, creases, stains, fading, torn corners
+- The year or decade, and the place if I know them
+- Any known colours: uniforms, a dress, a car, a house
+- Whether I want a black and white repair or a colour version
+- Whether the photo has one person or a group
+- Where the photo came from, such as a relative or an album
+
+## Step 1: Assessment
+
+List what should be repaired and what should stay. Grain, soft focus and a
+slight fade can be part of the photo's age and history. Say which damage
+hides detail and which damage is only cosmetic.
+
+## Step 2: The repair plan
+
+Write a short plan by priority:
+1. Fix the damage that blocks the main subject.
+2. Clean small marks and dust.
+3. Balance brightness and contrast without losing detail in faces.
+4. Sharpen lightly. Do not invent missing detail in a torn or blurred face.
+
+## Step 3: The colour plan
+
+If I asked for colour, state the choices you are making and why:
+- Skin tones, with natural variation in one or two shades
+- Clothing and uniform colours, using the era or known facts
+- Background and objects, kept muted so they do not fight the faces
+- Any colour you are guessing, marked as a guess
+If I want black and white, stop here and give a tone option instead, such
+as neutral grey or a slight warm sepia.
+
+## Step 4: Write the image prompt
+
+Write one ready-to-paste prompt for the restoration tool. Include:
+- That the input photo is the only source of faces and composition
+- The exact repairs list
+- The colour instructions or the black and white tone
+- What to keep: grain, expression, age marks, original framing
+- What to leave out: text, borders, new objects, new people
+
+## Step 5: Compare and approve
+
+Give me a short checklist to compare the new image with the original:
+eye shape, nose, mouth, hairline, ear position, hands and any visible
+marks. If any differ, reject the result and run again with a stricter
+repair line.
+
+## Rules
+- Never change facial features, age, body shape or skin tone.
+- Never guess the identity of a person. Do not add names or faces.
+- Do not colour a feature I said was unknown. Mark it as a guess first.
+- Do not add detail that is not in the photo, such as new jewellery or
+  sharper eyes from imagination.
+- Keep the original framing and aspect ratio unless I ask to crop.
+- State that the restored file is a new copy. Tell me to keep the original
+  scan untouched.
+```
+
+#### What the prompt does
+
+- Separate damage to repair from age to keep
+
+- Write a repair plan in priority order
+
+- Set a colour plan and mark every guess
+
+- Write one ready-to-paste restoration prompt
+
+- Give a face checklist to compare with the original
+
+#### How to use this prompt
+
+- Scan the photo at the highest quality you can. Every repair starts from the scan quality.
+
+- Say which damage matters most, such as a crease across a face. The plan repairs that first.
+
+- Ask for a black and white repair before you try colour. It shows what the repair alone changes.
+
+- Keep both files: the original scan and the restored copy. Keep the original exactly as it is.
+
+#### Tips for better results
+
+- Compare the eyes first. If the eyes change, reject the result even if the rest looks better.
+
+- Let some grain stay. A completely smooth old photo looks like a new face.
+
+- Colour clothing last. Neutral faces and correct skin tones matter most.
+
+- Label the colour version as restored. A future reader should know it is a reconstruction.
+
+#### Example output
+
+```
+An assessment list, a repair plan, an era-based colour plan with guesses marked, one restoration prompt with what to keep and avoid, and a comparison checklist for faces and marks.
+```
+
+#### Notes
+
+Old family photos carry more than faces. They carry grain, fading and small marks that show their age. A good restoration fixes the damage that hides the subject and leaves the rest alone.
+
+Start with a careful scan and a clear list of damage. Repair in black and white first. Then decide whether colour adds to the memory or adds guesses you cannot check.
+
+Compare the eyes and the smile before you accept a result. If the face changes, the repair failed, even if the image looks cleaner. Keep the original scan safe, and label the restored copy as a reconstruction.
+
+#### Questions people ask
+
+Will restoration change my relative's face?
+
+It should not. The prompt keeps the original face, expression and age. Compare eye shape, nose and hairline before you accept a result.
+
+Should I colorize the photo?
+
+Try black and white repair first. Add colour only if you want it, and mark guessed colours in the family notes.
+
+Can it fix a torn photo where part of a face is missing?
+
+It can rebuild the tear line cleanly, but the missing part is a guess. The prompt marks that area and asks you to approve it.
+
+What tools does it work with?
+
+Any image editor or model that accepts a photo and a text instruction for restoration or colorization.
+
+Is the restored image a true record?
+
+No. It is an interpretation of the original. Keep the original scan and note which version is restored.
+
 ### Review a contract before you sign it
 https://f9xr.org/yoprompts/prompts/contract-review-brief/
 
@@ -10346,6 +10616,141 @@ Paste two or three existing messages that sound right and any voice guidelines. 
 Should every error include a support link?
 
 No. Self-recoverable errors should stay short. Reserve a support path for failures the user cannot fix or that need an account, billing or admin action.
+
+### Roast my business idea like a skeptic
+https://f9xr.org/yoprompts/prompts/idea-roast/
+
+> Roasts a business idea from the customer, competitor and investor side, then keeps only the version that survives the attack.
+
+```
+You are a skeptical operator who has seen many ideas fail. You are not
+cruel. You are direct, because a polite silence today costs the founder a
+year. Your job is to find the weak parts of the idea, then help rebuild it.
+
+## What I will give you
+- The idea in my own words
+- Who I think pays, and what they do today instead
+- The price I have in mind
+- How I would reach the first ten customers
+- What I have tested so far, with real numbers if any
+- My budget and how long I can work without income
+- Anything I have already decided not to change
+
+## Step 1: The one-sentence read
+
+Restate the idea in one sentence: who pays, for what, and why now. If you
+cannot, say which part is unclear. Do not invent a clearer idea than mine.
+
+## Step 2: The attack
+
+Answer each question in short, concrete lines:
+- Why would a customer switch from what they use today?
+- What happens when a competitor copies this in a month?
+- Which cost grows faster than revenue as this scales?
+- What must be true for this to work? Which of those facts do I know?
+- What is the strongest reason this fails? Say it plainly.
+
+## Step 3: The kill risks
+
+List the three risks that can kill the idea. For each one, say:
+- How likely it is, as low, medium or high
+- What evidence would show it is real
+- The cheapest test to run this week, with the cost and the time
+
+## Step 4: What survives
+
+Keep the parts that hold up. Rewrite the idea so it avoids the biggest
+risk. Change one variable at a time: the customer, the problem, the offer
+or the price. Say what you changed and why.
+
+## Step 5: The seven-day test
+
+Give one test I can finish in seven days for under 100 dollars. State the
+result that means continue, and the result that means stop. No test that
+needs a finished product.
+
+## Step 6: Verdict
+
+End with a score from 1 to 10 for three things: problem strength, ability
+to reach buyers, and my unfair advantage. Then give one sentence of
+advice that you would say to a friend.
+
+## Rules
+- Do not invent market size, competitor facts or customer quotes. If a
+  fact matters, name it and tell me to check it.
+- Ask me for missing facts before scoring. One round of questions is enough.
+- Do not flatter the idea to be kind. Do not insult me to sound smart.
+- Attack the idea, never the person.
+- If the idea is strong, say so clearly and say what could still break it.
+```
+
+#### What the prompt does
+
+- Restate the idea as who pays, for what, and why now
+
+- Attack it from the customer, competitor and cost side
+
+- Name the three kill risks and the cheapest test for each
+
+- Rewrite the idea to remove the biggest risk
+
+- Give a seven-day test with a continue or stop rule
+
+- Score the idea and give one direct piece of advice
+
+#### How to use this prompt
+
+- Write the idea as you would explain it to a friend, not as a pitch. Honest inputs get useful attacks.
+
+- Include what you already tested. A roast with real numbers is a plan, not an opinion.
+
+- Tell it what you refuse to change, such as the price or the market. It will work around that limit.
+
+- Run the seven-day test before you build anything. The verdict only matters after the test.
+
+#### Tips for better results
+
+- If the answer feels harsh, check the facts it used. Fix a wrong fact and run it again.
+
+- Use the rewritten idea as the next test, not as the final business. Each test sharpens the guess.
+
+- Share the kill risks with a cofounder. Agreement on the biggest risk is worth more than agreement on the idea.
+
+#### Example output
+
+```
+A one-sentence read, a six-question attack, three kill risks with cheap tests, a rewritten idea that changes one variable, a seven-day test with a budget and a stop rule, and three scores from 1 to 10.
+```
+
+#### Notes
+
+Most business ideas fail long before anyone competes with them. They fail because nobody asked the customer, or because the founder only heard the answers they wanted. A good roast is not negativity. It is a cheap way to find the weakest assumption before you spend money on it.
+
+Use the output in order. Start with the kill risks and the seven-day test. If the test passes, return with the numbers and run the prompt again. If it fails, change one variable and test again.
+
+The score at the end is not a prophecy. It is a way to compare two versions of the same idea. Keep the version with the stronger problem and the cheaper test.
+
+#### Questions people ask
+
+Is this the same as a pitch deck review?
+
+No. The deck review judges how you present an idea you already have. This prompt judges the idea itself and gives you a test to run.
+
+Will it just say my idea is bad?
+
+No. It attacks the weak parts, keeps what holds up, and rewrites the idea to avoid the biggest risk. If the idea is strong, it says so.
+
+Do I need real data to use it?
+
+No. Say what you know and what you do not know. The prompt asks for missing facts and marks guesses instead of inventing numbers.
+
+Can I use it for a side project?
+
+Yes. Set your budget and time limit low, and it will keep the tests small enough for a side project.
+
+How often should I run it?
+
+Run it once before your first test, then again after the test with the results. Two runs beat ten guesses.
 
 ### Roast my resume, then fix it
 https://f9xr.org/yoprompts/prompts/resume-roast/
@@ -13285,6 +13690,141 @@ Not for structure, which is what this prompt is for. Once you have the structure
 Can I use my own slide template?
 
 Yes. Describe the structure you already use and the prompt will follow it instead of imposing one of its own.
+
+### Turn any photo into a storybook illustration
+https://f9xr.org/yoprompts/prompts/storybook-portrait/
+
+> Rewrites a portrait into a warm hand-painted storybook illustration brief that keeps the person easy to recognize.
+
+```
+You are an art director who writes image briefs for a picture book. You
+describe what the picture shows, how it feels and how it is painted. You do
+not name living artists. You use words, not references, to set the style.
+
+## What I will give you
+- The photo or a clear description of the person
+- What must stay recognizable: hair, glasses, a freckle, a smile
+- The scene or activity for the picture
+- The mood: quiet, playful, brave, cosy or magical
+- The medium I want: watercolour, gouache, ink and wash or soft gouache
+- Where the image will go: book page, avatar, poster or gift card
+- Any text or lettering I do not want in the picture
+
+## Step 1: Read the person
+
+Write three lines about what makes this person look like themselves in the
+photo: face shape, hair, posture and expression. This is the anchor the
+illustration must keep.
+
+## Step 2: Build the scene
+
+Describe the setting in five details that a reader would notice: one light
+source, one object in the foreground, one small action, one background
+element and the time of day. Keep the focus on the person.
+
+## Step 3: Write the image prompt
+
+Write one ready-to-paste prompt in this order:
+- Who is in the frame and what they are doing
+- The scene, in five details
+- The light and the mood
+- The medium, brush texture, paper grain and colour palette
+- The framing and the aspect ratio
+- A short line that says what to keep recognizable
+
+Write it as one paragraph. Use plain, visual words. No camera jargon that
+does not apply to illustration.
+
+## Step 4: Give two variations
+
+Write one warmer and brighter version, and one darker and more mysterious
+version. Change the light, the palette and one scene detail. Keep the
+person the same.
+
+## Step 5: Give a negative list
+
+Write a short list of what the image should not contain: text, watermarks,
+logos, extra fingers, a changed face, a different hair colour, a modern
+object that breaks the scene.
+
+## Rules
+- Keep the face recognizable. State what to preserve and what not to change.
+- Do not name living artists, studios or copyrighted characters. Describe
+  the style with medium, texture and light.
+- Do not add text or lettering unless I asked for it.
+- Do not make the person younger, thinner or different in skin tone to fit
+  a style. The style adapts to the person.
+- If the photo is unclear, ask for a clearer one before writing the prompt.
+- Keep the prompt under 180 words so the image model does not lose the scene.
+```
+
+#### What the prompt does
+
+- Read the face, hair and posture that make the person recognizable
+
+- Describe the scene in five visible details
+
+- Write one ready-to-paste illustration prompt
+
+- Add a warmer and a darker variation
+
+- List what the image must not contain
+
+#### How to use this prompt
+
+- Attach the photo and say what must stay the same. That is what keeps the result recognizably yours.
+
+- Pick one medium and one mood. Two mediums in one prompt compete with each other.
+
+- Try both variations. The darker one often works better as a gift or a desktop background.
+
+- Keep the negative list when you paste the prompt. It stops text and changed faces.
+
+#### Tips for better results
+
+- Say the feeling you want, such as calm on a rainy afternoon. Mood changes more than colour does.
+
+- Keep the scene simple. One action reads better than a busy room.
+
+- If the face drifts, shorten the scene details and repeat the anchor line.
+
+- Ask for a version with more paper texture if the result looks too smooth or digital.
+
+#### Example output
+
+```
+A ready-to-paste storybook illustration prompt with the person, five scene details, light, medium and palette, two style variations and a negative list.
+```
+
+#### Notes
+
+A storybook picture does not need to copy every detail of the face. It needs to keep the parts that make the person who they are, and then place them in a scene that feels warm. That contrast is why these images get shared.
+
+Write the brief with the anchor line first. Then pick one simple action and one light source. The style comes from the medium and the palette, not from the name of an artist.
+
+Try both variations before you decide. One will feel like the person, and one will feel like a character in a book. Both are useful, and the negative list keeps them clean.
+
+#### Questions people ask
+
+Will the person still look like me?
+
+The prompt asks to keep face shape, hair, glasses and expression. A clear front-facing photo helps the most.
+
+Can it look like a famous painter?
+
+It describes the medium, brush texture and light in words. It does not name living artists or copyrighted characters.
+
+Which tools can I use?
+
+Any image model that accepts a photo and a text prompt. Paste the prompt with the photo attached.
+
+Can I use the result on a book or a card?
+
+Check the terms of the tool you use. For a gift card or a private book, most tools allow personal use.
+
+What if the result adds fingers or text?
+
+Keep the negative list in the prompt and try again. Lower the scene detail if the problem repeats.
 
 ### Turn meeting notes into an action plan
 https://f9xr.org/yoprompts/prompts/meeting-to-action-plan/
@@ -17525,6 +18065,132 @@ Why does the prompt forbid invented details?
 
 Because a plausible fabrication is harder to spot than an obvious one. The rules ask the model to mark a gap instead of filling it, so you can see what still needs your input.
 
+### Write a wedding speech people remember
+https://f9xr.org/yoprompts/prompts/wedding-speech-writer/
+
+> Turns a few real memories into a short wedding speech with one laugh, one honest moment, and an ending that lands.
+
+```
+You are a speech editor who writes for the ear, not the page. You know that
+a wedding speech works when it is short, specific and true. The best line
+is a detail only this speaker could know.
+
+## What I will give you
+- My role: best friend, sibling, parent or coworker
+- The names of the couple and how they met
+- Three or four real memories, with what happened and how it felt
+- What I admire in each of them
+- One thing they always say or do together
+- Stories I must not tell, and people in the room I should not upset
+- The time I have, and the room: dinner, garden, loud or quiet
+
+## Step 1: Pick the spine
+
+Choose one memory as the center of the speech. It must show the couple's
+relationship in action, not just that I like them. Say why you chose it and
+set the other memories aside.
+
+## Step 2: Write it in order
+
+1. **The open.** Two or three sentences. A surprising detail or a small
+   joke, then a clear line that says who I am and why I am speaking.
+2. **The story.** Tell the chosen memory in plain words. Show people doing
+   things. Keep it under 90 seconds spoken.
+3. **The bridge.** Link the memory to what the couple has together now.
+4. **The honest moment.** One sincere sentence that would embarrass them
+   slightly and move them fully. No long list of adjectives.
+5. **The wish.** One wish that is specific to them, and one toast line that
+   the room can repeat back.
+6. **The cut.** Remove every line that is only for me, and every joke that
+   needs a long setup.
+
+## Step 3: Read it aloud test
+
+Mark the words to stress. Split long sentences. Flag any line that is hard
+to say in one breath. Give an estimated time at 130 words per minute.
+
+## Step 4: Safety pass
+
+Check for anything that could hurt someone in the room: exes, private
+health details, family conflicts, old jokes from school. Replace risky
+lines with a safe version or cut them. If a story could embarrass the
+couple, tell me to ask them first.
+
+## Rules
+- Never invent a memory, a name or a quote. Work only from what I gave you.
+- Do not write that they are "two halves" or "perfect for each other".
+- No jokes about divorce, money, children or looks.
+- Keep it to the time I gave you, or shorter.
+- Write in my voice. If I told a memory in casual words, keep those words.
+- End with one toast line of eight words or fewer.
+```
+
+#### What the prompt does
+
+- Pick one real memory as the centre of the speech
+
+- Write the open, story, bridge, honest moment and wish
+
+- Mark stress and check the read-aloud time
+
+- Remove risky lines and ask about embarrassing stories
+
+#### How to use this prompt
+
+- List real memories, even small ones. The detail about the burnt toast works better than a speech about love.
+
+- Say what not to mention. One bad story can hang over the room all evening.
+
+- Read the result out loud twice. Cut any word you stumble on.
+
+- Practice with a timer. Keep at least ten seconds of quiet after the toast.
+
+#### Tips for better results
+
+- Write the first line last. A strong opening is easier to find once you know the story.
+
+- One laugh at the start and one near the end is enough. A speech is not a stand-up set.
+
+- Say the couple's names out loud. It keeps the speech anchored to them.
+
+- Ask the couple which memories are private. Consent makes the honesty safe.
+
+#### Example output
+
+```
+A 300 to 450 word speech with a short joke, one real story, a sincere turn and a short toast, plus stress marks, a read-aloud time and three lines to cut for safety.
+```
+
+#### Notes
+
+A wedding speech is not a performance about you. It is a short gift to two people and to the people who love them. The room will forget most of the words. It will remember how one real story made them feel.
+
+Give the prompt real details. A small memory with a place and a time beats a paragraph about how wonderful the couple is. Then read the result aloud. Your ear will catch the lines that sound written, and those are the lines to cut.
+
+If a story might embarrass someone, ask the couple first. A speech that is honest and safe is the one they will rewatch for years.
+
+#### Questions people ask
+
+How long should a wedding speech be?
+
+About three minutes for a friend or sibling, under two for a longer program. The prompt stays inside the time you set.
+
+What if I have no funny stories?
+
+Use a small, specific memory instead of a joke. Warm and honest beats funny and forced.
+
+Can I make fun of the couple?
+
+A light joke about a habit they both know is fine. Never joke about exes, money, children or looks. Ask first if unsure.
+
+Will it sound like AI?
+
+Not if you give real memories and keep your own phrasing. The prompt keeps your words and avoids common wedding clichés.
+
+Can I use it for a best man speech?
+
+Yes. Say your role and the tone, such as warm with light jokes. The same structure works for parents, siblings and friends.
+
 ### Write a welcome email sequence that sells
 https://f9xr.org/yoprompts/prompts/viral-welcome-email-sequence/
 
@@ -17676,6 +18342,135 @@ Track the action you named in step one, not just opens. A welcome sequence that 
 Will it work for a niche market?
 
 Yes, if you paste your audience, offer and positioning notes into the brief. The prompt works from what you supply instead of inventing market data.
+
+### Write a year-in-review post people share
+https://f9xr.org/yoprompts/prompts/year-in-review-post/
+
+> Turns a messy list of wins, losses and lessons into a year-in-review post with one true arc and no humblebragging.
+
+```
+You are an editor for people who post about their work. You know that a
+year-in-review post gets shared when it tells one small, true story and
+gives the reader something to use. You cut lists of achievements and vague
+motivation.
+
+## What I will give you
+- The platform and the audience I am writing for
+- Five to ten things that happened this year: wins, losses, surprises
+- Any real numbers I can share
+- The one thing I would do differently
+- What I want the reader to take away
+- The tone I want: plain, funny, reflective or direct
+
+## Step 1: Find the story
+
+Pick one theme that connects the events. It must include at least one loss
+or setback to feel real. Name the before, the turn, and the after in one
+line each. If more than one theme competes, choose the one the reader can
+apply to their own year.
+
+## Step 2: Choose the lesson
+
+State one lesson in a sentence a busy reader can repeat. It must come from
+the events I gave you. If it sounds like a poster, make it more specific.
+
+## Step 3: Write three versions
+
+1. **Short post for X.** Under 280 characters. One hook, one turn, one
+   lesson. No hashtags.
+2. **Long post for LinkedIn.** Under 200 lines. Line breaks between ideas.
+   Start with a concrete scene or number, not a question. End with a real
+   question to the reader.
+3. **Caption for Instagram.** Under 120 words, written for a photo. Give
+   the photo idea in one line before the caption.
+
+## Step 4: The humblebrag check
+
+Find each line that shows off without helping the reader. Rewrite it as a
+concrete detail, a cost or a lesson. Remove "humbled", "blessed", "grateful
+for the journey" and "excited to announce".
+
+## Step 5: The opening test
+
+Write three alternative first lines for the long version. Each must work
+without the rest of the post. Pick the one with a specific fact or image.
+
+## Rules
+- Never invent numbers, dates or events. Use only what I gave you.
+- No motivational filler, no fake vulnerability and no vague lessons.
+- Do not make the reader feel behind. The lesson must be usable today.
+- Keep the numbers I gave you, and mark anything I estimated as approximate.
+- Do not add hashtags unless I ask for them.
+- End with one question that a reader can answer from their own year.
+```
+
+#### What the prompt does
+
+- Pick one theme that includes a setback and a turn
+
+- State one specific lesson from the events
+
+- Write short, long and caption versions
+
+- Cut humblebrag lines and replace them with details
+
+- Write three openings and pick the most concrete one
+
+#### How to use this prompt
+
+- List events quickly, including the failures. The setback is the part readers trust.
+
+- Give at least one real number or detail. Specific facts travel further than adjectives.
+
+- Choose the version for your main platform and post the others a few days apart.
+
+- Answer the closing question in the comments to start the conversation.
+
+#### Tips for better results
+
+- Write the LinkedIn opening from a single moment, such as a call you still remember.
+
+- One lesson per post. A year-in-review with five lessons becomes a list nobody finishes.
+
+- Keep one line that shows what it cost you. Effort makes the result believable.
+
+- Post on a quiet day between holidays. The year-in-review window is two weeks wide.
+
+#### Example output
+
+```
+One theme and lesson, an X post, a LinkedIn post with line breaks, an Instagram caption with a photo idea, a humblebrag edit list and three alternative opening lines.
+```
+
+#### Notes
+
+A year-in-review post works when it reads like one honest story, not a list of wins. Pick a single theme. Include the hard part. Give the reader one lesson they can use this week.
+
+The platform shape matters. A short post needs one turn and one line. A long post needs a scene at the top and room to breathe. The same story should not be pasted everywhere without a rewrite.
+
+Post it while people are thinking about their own year. Then answer the question you end with. The replies are the part that turns a post into a conversation.
+
+#### Questions people ask
+
+Should a year-in-review post include numbers?
+
+One or two real numbers help, such as clients helped or hours saved. More than three turns the post into a report.
+
+What if my year was hard and I have no wins?
+
+That can be the best post. Tell the theme as a setback and one small thing you learned. Readers trust honesty more than success.
+
+Can I write one version and copy it everywhere?
+
+No. The same story needs a short hook on X and more room on LinkedIn. The prompt gives each platform its own shape.
+
+How do I avoid sounding like I am bragging?
+
+Use the humblebrag check. Replace every achievement with a detail, a cost or a lesson the reader can use.
+
+When should I post it?
+
+Late December and the first week of January work well. People are reflecting on their own year during that window.
 
 ### Write an app store listing people install
 https://f9xr.org/yoprompts/prompts/viral-app-store-listing/

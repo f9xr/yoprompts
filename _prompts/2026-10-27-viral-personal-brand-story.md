@@ -10,7 +10,7 @@ read_time: 6
 seo:
   type: "WebPage"
 picks: []
-related: [resume-roast, mock-interview-loop, viral-podcast-guest-pitch]
+related: [resume-roast, mock-interview-loop, year-in-review-post, viral-podcast-guest-pitch]
 art: workflow
 tags: [personal brand, career, storytelling, positioning]
 excerpt: "Finds the real narrative in a career timeline, then writes a bio, intro, and LinkedIn story without inventing a transformation."

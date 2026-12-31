@@ -4,6 +4,21 @@ related-link graph for both the MCP and prompt collections, that every
 repository a page links to has a star count in the snapshot, and that every
 desktop-bar entry also exists in the drawer at the same URL.
 
+The SEO and accessibility checks used to live in scratch scripts outside the
+repo. They run here now, on every page of the built site:
+
+  SEO             one descriptive <title> up to 60 characters, a meta
+                  description of 70 to 160 characters, one canonical URL under
+                  the site base path, Open Graph and Twitter meta tags, and
+                  sitemap.xml plus robots.txt, with every indexable page in
+                  the sitemap.
+  Accessibility   lang on <html>, image alt text, no skipped heading level,
+                  link text or an aria-label, iframe titles, no positive
+                  tabindex, and rel="noopener" on links that open a new tab.
+
+Pages with a meta refresh are redirect stubs. They are skipped by these
+checks, and noindex pages are not expected in the sitemap.
+
 Run after `jekyll build`:
 
     python3 scripts/check_site.py _site            # fail on any related-link problem
@@ -35,6 +50,7 @@ import sys
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from html import unescape
 from html.parser import HTMLParser
 
 # AGENTS.md and DESIGN.md entries are editorial picks, not generated prose, so
@@ -61,6 +77,14 @@ GITHUB_URL = re.compile(r'^https?://(?:www\.)?github\.com/([^/]+)/([^/#?]+)(.*)$
 # Written by scripts/fetch_stars.py before the build, so every repository a
 # page links to must be a key here. A missing key renders no star count.
 STAR_SNAPSHOT = os.path.join('_data', 'github_stars.json')
+
+# Canonical URLs and the sitemap must stay under this prefix.
+SITE_URL = 'https://f9xr.org'
+SEO_TITLE_MAX = 60
+SEO_DESCRIPTION_MIN = 70
+SEO_DESCRIPTION_MAX = 160
+SEO_META_TAGS = ('og:title', 'og:description', 'og:url', 'og:image', 'og:type',
+                 'twitter:card', 'twitter:title')
 
 
 def read(path):
@@ -429,6 +453,128 @@ def audit_network():
     return problems
 
 
+def is_redirect(html):
+    """True for a moved-URL stub, which renders none of the page metadata."""
+    return 'http-equiv="refresh"' in html
+
+
+def meta_content(html, key):
+    """Return the content of a <meta> tag by name or property, or None."""
+    match = re.search(r'<meta\s+(?:name|property)="%s"\s+content="([^"]*)"'
+                      % re.escape(key), html)
+    return unescape(match.group(1)) if match else None
+
+
+def audit_page_seo_and_a11y(page, html):
+    """Return the SEO and accessibility problems of one built page."""
+    problems = []
+
+    title = re.search(r'<title>(.*?)</title>', html, re.S)
+    if not title or not title.group(1).strip():
+        problems.append('%s: missing <title>' % page)
+    else:
+        text = unescape(title.group(1).strip())
+        if len(text) > SEO_TITLE_MAX:
+            problems.append('%s: <title> is %d characters and will truncate (max %d): %r'
+                            % (page, len(text), SEO_TITLE_MAX, text))
+
+    description = meta_content(html, 'description')
+    if description is not None:
+        length = len(description.strip())
+        if length > SEO_DESCRIPTION_MAX:
+            problems.append('%s: meta description is %d characters and will truncate (max %d)'
+                            % (page, length, SEO_DESCRIPTION_MAX))
+        elif length < SEO_DESCRIPTION_MIN:
+            problems.append('%s: meta description is only %d characters (min %d)'
+                            % (page, length, SEO_DESCRIPTION_MIN))
+
+    canonical = re.findall(r'<link\s+rel="canonical"\s+href="([^"]*)"', html)
+    if len(canonical) != 1:
+        problems.append('%s: expected one canonical link, found %d' % (page, len(canonical)))
+    elif not canonical[0].startswith('%s%s/' % (SITE_URL, BASEURL)):
+        problems.append('%s: canonical URL %s is not under %s%s/'
+                        % (page, canonical[0], SITE_URL, BASEURL))
+
+    for key in SEO_META_TAGS:
+        value = meta_content(html, key)
+        if value is None:
+            problems.append('%s: missing meta tag %s' % (page, key))
+        elif not value.strip():
+            problems.append('%s: meta tag %s is empty' % (page, key))
+
+    if '<html' in html and not re.search(r'<html\b[^>]*\slang="[^"]+"', html):
+        problems.append('%s: <html> has no lang attribute' % page)
+
+    previous = 0
+    for match in re.finditer(r'<h([1-6])[\s>][^>]*>(.*?)</h\1>', html, re.S):
+        level = int(match.group(1))
+        text = re.sub(r'<[^>]+>', '', match.group(2)).strip()
+        if previous and level > previous + 1:
+            problems.append('%s: heading jumps from h%d to h%d at %r'
+                            % (page, previous, level, text[:40]))
+            break
+        previous = level
+
+    for match in re.finditer(r'<img\b([^>]*)>', html):
+        if not re.search(r'\salt=', match.group(1)):
+            problems.append('%s: <img> has no alt text: %s' % (page, match.group(1)[:60]))
+
+    for match in re.finditer(r'<a\b([^>]*)>(.*?)</a>', html, re.S):
+        attrs, inner = match.group(1), match.group(2)
+        text = re.sub(r'<[^>]+>', '', inner).strip()
+        if (not text and not re.search(r'\saria-label(?:ledby)?=', attrs)
+                and '<img' not in inner and '<svg' not in inner):
+            problems.append('%s: link has no text or aria-label: %s' % (page, attrs[:60]))
+        if 'target="_blank"' in attrs and 'noopener' not in attrs and 'noreferrer' not in attrs:
+            problems.append('%s: target="_blank" link has no rel="noopener": %s'
+                            % (page, attrs[:60]))
+
+    for match in re.finditer(r'<iframe\b([^>]*)>', html):
+        if not re.search(r'\stitle=', match.group(1)):
+            problems.append('%s: <iframe> has no title: %s' % (page, match.group(1)[:60]))
+
+    if re.search(r'tabindex="[1-9]\d*"', html):
+        problems.append('%s: positive tabindex moves focus out of page order' % page)
+
+    return problems
+
+
+def audit_seo_files(root):
+    """Check robots.txt, sitemap.xml and that every indexable page is in it."""
+    problems = []
+    expected_sitemap = '%s%s/sitemap.xml' % (SITE_URL, BASEURL)
+
+    robots_path = os.path.join(root, 'robots.txt')
+    if not os.path.isfile(robots_path):
+        problems.append('robots.txt is missing from %s' % root)
+    else:
+        robots = read(robots_path)
+        if expected_sitemap not in robots:
+            problems.append('robots.txt does not point at %s' % expected_sitemap)
+
+    sitemap_path = os.path.join(root, 'sitemap.xml')
+    if not os.path.isfile(sitemap_path):
+        problems.append('sitemap.xml is missing from %s' % root)
+        return problems
+    locs = set(re.findall(r'<loc>\s*([^<]+?)\s*</loc>', read(sitemap_path)))
+
+    for page in html_pages(root):
+        html = read(page)
+        if is_redirect(html) or 'name="robots" content="noindex' in html:
+            continue
+        rel = os.path.relpath(page, root).replace(os.sep, '/')
+        if rel == 'index.html':
+            url = '%s%s/' % (SITE_URL, BASEURL)
+        elif rel.endswith('/index.html'):
+            url = '%s%s/%s' % (SITE_URL, BASEURL, rel[:-len('index.html')])
+        else:
+            url = '%s%s/%s' % (SITE_URL, BASEURL, rel)
+        if url not in locs:
+            problems.append('%s: page is not in sitemap.xml (%s)' % (page, url))
+
+    return problems
+
+
 def main(root, report=False, network=False):
     errors = []
 
@@ -595,6 +741,9 @@ def main(root, report=False, network=False):
             key = title.group(1).strip()
             titles.setdefault(key, []).append(page)
 
+        if not is_redirect(html):
+            errors.extend(audit_page_seo_and_a11y(page, html))
+
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
             try:
                 json.loads(block)
@@ -604,6 +753,8 @@ def main(root, report=False, network=False):
         for match in re.finditer(r'(?:href|src)="(' + BASEURL + r'[^"#?]*)"', html):
             if not resolve(root, page, match.group(1)):
                 errors.append('%s: broken internal link %s' % (page, match.group(1)))
+
+    errors.extend(audit_seo_files(root))
 
     for problem, page in nav_problems.items():
         errors.append('%s: %s' % (page, problem))

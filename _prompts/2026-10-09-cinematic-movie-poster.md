@@ -13,7 +13,7 @@ read_time: 7
 seo:
   type: "WebPage"
 picks: []
-related: [scroll-stopping-image, collectible-figure-photo]
+related: [scroll-stopping-image, collectible-figure-photo, storybook-portrait, old-photo-restore]
 art: palette
 tags: [image generation, chatgpt, viral content]
 excerpt: "Builds a poster around one image and a small, legible title, then enforces the layout rules that make it read as a real film."

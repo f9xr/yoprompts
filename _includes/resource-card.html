@@ -1,5 +1,15 @@
 {%- assign r = include.item -%}
 {%- assign card_heading = include.heading_tag | default: 'h2' -%}
+{%- assign repo = "" -%}
+{%- assign repo_url = r.repo_url | default: r.source_url -%}
+{%- if repo_url and repo_url contains "github.com" -%}
+  {%- assign repo_path = repo_url | remove: "https://github.com/" | remove: "http://github.com/" | remove: ".git" -%}
+  {%- assign repo_parts = repo_path | split: "/" -%}
+  {%- if repo_parts.size >= 2 -%}
+    {%- assign repo = repo_parts[0] | append: "/" | append: repo_parts[1] -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign repo_meta = site.data.github_stars.meta[repo] -%}
 <article class="prompt-card reveal {% if include.delay %}{{ include.delay }}{% endif %}" data-page-item
   data-filter-item
   data-title="{{ r.title | escape }}"
@@ -7,6 +17,9 @@
   <div class="prompt-card__body">
     <div class="prompt-card__tags">
       <span class="tag-mono tag-mono--accent">{{ include.eyebrow }}</span>
+      {%- if repo_meta.archived -%}
+      <span class="archived-pill" title="This repository is archived and read-only">Archived</span>
+      {%- endif -%}
       {%- for tag in r.tags limit: 2 -%}
       {% include tag-link.html tag=tag %}
       {%- endfor -%}
@@ -22,6 +35,7 @@
       {%- if r.creator %}<span class="meta-mono">{{ r.creator }}</span>{% endif -%}
       {%- if r.license %}<span class="meta-mono">{{ r.license }}</span>{% endif -%}
       {%- if include.meta %}<span class="meta-mono">{{ include.meta }}</span>{% endif -%}
+      {%- if repo_meta.pushed_at -%}<span class="meta-mono">Pushed {{ repo_meta.pushed_at | date: "%b %-d, %Y" }}</span>{%- endif -%}
     </div>
   </div>
 </article>

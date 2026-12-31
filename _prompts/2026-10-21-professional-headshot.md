@@ -13,7 +13,7 @@ read_time: 5
 seo:
   type: "WebPage"
 picks: []
-related: [studio-product-photo, night-flash-fashion-portrait, decade-reboot-selfie]
+related: [studio-product-photo, night-flash-fashion-portrait, old-photo-restore, decade-reboot-selfie]
 art: palette
 tags: [headshot, linkedin, portrait, image generation, resume]
 excerpt: "Builds a studio headshot prompt from your actual face and setting, so the result looks like a photograph of you on a good day rather than a different person."
