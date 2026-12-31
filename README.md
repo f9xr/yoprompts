@@ -370,21 +370,15 @@ nonce-based policy.
 
 ## Deploying
 
-Push to `main`. In the repository settings, **Pages → Source** is
-*Deploy from a branch*, branch `main`, directory `/ (root)`, so GitHub Pages
-builds the site itself with Jekyll.
+Push to `main`. The repository has **Settings → Pages → Source** set to
+*GitHub Actions* and the repository variable `PAGES_DEPLOY=true`. The build job
+in `.github/workflows/site.yml` runs Jekyll with `_plugins/`, then the deploy
+job (`upload-pages-artifact` plus `deploy-pages`) publishes `_site`.
 
-That branch build runs in safe mode and skips `_plugins/`, so it serves no tag
-hubs (`_plugins/tag_pages.rb`) and no skill risk grades
-(`_plugins/skill_risk.rb`).
-
-`.github/workflows/site.yml` builds with `_plugins/` and has a guarded deploy
-job (`upload-pages-artifact` plus `deploy-pages`) behind the repository variable
-`PAGES_DEPLOY=true`. Set **Settings → Pages → Source → GitHub Actions** and set
-that variable to `true`, and production serves the workflow build with tag hubs
-and risk grades. Both settings must change together. Until then the live site
-skips `_plugins/`: `/tags/seo/` returns 404 and skill cards carry
-`data-risk=""`.
+Both settings must stay set together. If either is missing, the deploy job is
+skipped and the site keeps its last deployment. A branch build in safe mode
+skips `_plugins/`, so it would serve no tag hubs (`_plugins/tag_pages.rb`) and
+no skill risk grades (`_plugins/skill_risk.rb`).
 
 The workflow also runs on a weekly schedule (Mondays, 04:23 UTC). The run
 refreshes `_data/github_stars.json`, runs every check, and commits the snapshot
@@ -398,13 +392,6 @@ The custom 404 page works because `404.html` has an explicit
 ## Known gaps
 
 Honest list of what is not finished.
-
-**Blocking launch:**
-
-- **Tag hubs and risk grades wait on the Pages settings.** The workflow build
-  runs `_plugins/`, but production serves the branch build until **Pages →
-  Source** is set to *GitHub Actions* and `PAGES_DEPLOY=true` is set. See
-  [Deploying](#deploying).
 
 **Not yet built:**
 

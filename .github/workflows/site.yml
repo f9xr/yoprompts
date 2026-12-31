@@ -61,10 +61,10 @@ jobs:
           git commit -m "Refresh GitHub star snapshot"
           git push
 
-      # Deployment is opt-in: set the repository variable PAGES_DEPLOY=true
-      # and switch Settings -> Pages -> Source to "GitHub Actions" together.
-      # Until then this step and the deploy job are skipped, so a push still
-      # only validates the build and the branch deployment stays in charge.
+      # Deployment needs two repository settings together: the variable
+      # PAGES_DEPLOY=true and Settings -> Pages -> Source set to "GitHub Actions".
+      # If either is missing this step and the deploy job are skipped, so a push
+      # only validates the build and the last deployment stays live.
       - name: Upload Pages artifact
         if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
         uses: actions/upload-pages-artifact@v3

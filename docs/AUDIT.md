@@ -155,12 +155,11 @@ behind Cloudflare, so the headers can be set at the edge.
 
 ## Second pass: fixes applied
 
-1. **Deploy gap prepared, not switched.** `.github/workflows/site.yml` now
-   has an opt-in deploy job (`upload-pages-artifact` + `deploy-pages`) gated on
-   the repository variable `PAGES_DEPLOY=true`. Flipping that without switching
-   **Settings -> Pages -> Source** to **GitHub Actions** would fail the deploy,
-   so both must change together. Until then production still builds from the
-   branch and skips `_plugins/`.
+1. **Deploy gap closed.** `.github/workflows/site.yml` has a deploy job
+   (`upload-pages-artifact` + `deploy-pages`) gated on the repository variable
+   `PAGES_DEPLOY=true`. **Settings -> Pages -> Source** is now **GitHub Actions**
+   and the variable is set, so production serves the workflow build with
+   `_plugins/`. Both settings must stay set together.
 2. **FAQs deduplicated.** Every generated skill, MCP and category question now
    includes the page title or category label, so no two pages share a question
    verbatim. Also fixed a Liquid JSON-LD bug where a missing repo/homepage emitted
@@ -201,8 +200,6 @@ behind Cloudflare, so the headers can be set at the edge.
 
 ## Remaining, requiring repo settings or a real build
 
-- **Switch Pages to GitHub Actions** and set `PAGES_DEPLOY=true` to close the
-  plugin gap (item 1 above). Needs repo admin; `gh` is not installed here.
 - **Apply the headers at Cloudflare.** `_headers` is inert on GitHub Pages and
   Cloudflare Pages; the zone is proxied Cloudflare, so a Transform Rule or
   Worker is required. The CSP keeps `'unsafe-inline'` for inline scripts.
