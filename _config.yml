@@ -135,6 +135,8 @@ exclude:
   - demo-html-site
   - README.md
   - todo.txt
+  # Repository-only URL inventory, rewritten by scripts/refresh_inventories.py.
+  # It is a maintainer file, not a served page, so it stays out of the build.
   - all-urls.txt
   - .kilo
   - .github

@@ -7,7 +7,10 @@ to forget, so they drifted from the site whenever prompts or skills were added.
 This script reads the build in `_site` and rewrites all three from what the site
 actually publishes.
 
-- all-urls.txt: every published page, one URL per line.
+- all-urls.txt: every published page, one URL per line, excluding the tag hubs
+  that the sitemap covers. It is a repository inventory only: `_config.yml`
+  excludes it, so it never lands in `_site` and /all-urls.txt returns 404 on the
+  live site. Use sitemap.xml for the public URL list.
 - llms.txt: the index agents read first, one line per entry.
 - llms-full.txt: the same entries, each with the readable text of its page, so
   an agent can read the whole library without crawling the site.

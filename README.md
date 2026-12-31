@@ -351,6 +351,11 @@ Two more scripts support the build:
 | `scripts/fetch_stars.py` | Refreshes `_data/github_stars.json`. It fails when a `repo_url` returns 404 |
 | `scripts/refresh_inventories.py` | Rewrites `all-urls.txt`, `llms.txt` and `llms-full.txt`; `--check` fails when they differ from the build |
 
+`all-urls.txt` is a repository inventory only. `_config.yml` excludes it, so it
+is never copied to `_site` and `/yoprompts/all-urls.txt` returns 404 on the live
+site. For the public list of pages use `sitemap.xml`; `llms.txt` and
+`llms-full.txt` are served as static files.
+
 The workflow runs both before the checks.
 
 ---
