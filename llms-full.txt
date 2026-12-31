@@ -58029,7 +58029,7 @@ Add the Google Drive MCP server to this session, then prove it works.
 
 Server: Google Drive MCP Server
 Transport: local
-Reference: https://github.com/modelcontextprotocol/servers/tree/main/src/gdriveConfiguration to add:
+Reference: https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gdriveConfiguration to add:
 {
   "mcpServers": {
     "gdrive": {
@@ -59845,7 +59845,7 @@ Add the PostgreSQL MCP server to this session, then prove it works.
 
 Server: PostgreSQL MCP Server
 Transport: local
-Reference: https://github.com/modelcontextprotocol/servers/tree/main/src/postgresConfiguration to add:
+Reference: https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgresConfiguration to add:
 {
   "mcpServers": {
     "postgres": {
@@ -60721,7 +60721,7 @@ Add the Slack MCP server to this session, then prove it works.
 
 Server: Slack MCP Server
 Transport: local
-Reference: https://github.com/modelcontextprotocol/servers/tree/main/src/slackConfiguration to add:
+Reference: https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slackConfiguration to add:
 {
   "mcpServers": {
     "slack": {
@@ -60980,7 +60980,7 @@ Add the SQLite MCP server to this session, then prove it works.
 
 Server: SQLite MCP Server
 Transport: local
-Reference: https://github.com/modelcontextprotocol/servers/tree/main/src/sqliteConfiguration to add:
+Reference: https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqliteConfiguration to add:
 {
   "mcpServers": {
     "sqlite": {

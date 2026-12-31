@@ -6,7 +6,7 @@ excerpt: "Give an agent scoped access to Drive files for search, reading, and su
 creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
-repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/gdrive"
+repo_url: "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gdrive"
 tags: [files, documents, search]
 related: [notion, google-sheets, box]
 config: |

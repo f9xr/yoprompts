@@ -6,7 +6,7 @@ excerpt: "Connect an agent to a PostgreSQL database for schema inspection, read 
 creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
-repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres"
+repo_url: "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres"
 tags: [postgres, database, sql, data]
 related: [neon, supabase, sqlite]
 config: |

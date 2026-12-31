@@ -6,7 +6,7 @@ excerpt: "Give an agent read and write access to a local SQLite database file fo
 creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
-repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite"
+repo_url: "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite"
 tags: [database, sql, local]
 related: [postgres, filesystem, neon]
 config: |

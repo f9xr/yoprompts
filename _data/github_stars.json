@@ -54,6 +54,7 @@
     "jakubkrehel/skills": 14557,
     "microsoft/playwright-mcp": 41375,
     "modelcontextprotocol/servers": 93130,
+    "modelcontextprotocol/servers-archived": 306,
     "mongodb-js/mongodb-mcp-server": 1176,
     "motherduckdb/mcp-server-motherduck": 548,
     "neo4j-contrib/mcp-neo4j": 1000,
@@ -334,6 +335,11 @@
       "forks": 12086,
       "pushed_at": "2026-12-21T03:41:25Z",
       "archived": false
+    },
+    "modelcontextprotocol/servers-archived": {
+      "forks": 170,
+      "pushed_at": "2025-05-28T17:57:12Z",
+      "archived": true
     },
     "mongodb-js/mongodb-mcp-server": {
       "forks": 300,

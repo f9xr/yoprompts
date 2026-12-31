@@ -6,7 +6,7 @@ excerpt: "Connect an agent to Slack to read channel history, search messages, an
 creator: "Model Context Protocol"
 license: "MIT"
 transport: "local"
-repo_url: "https://github.com/modelcontextprotocol/servers/tree/main/src/slack"
+repo_url: "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack"
 tags: [slack, notifications, collaboration]
 related: [notion, intercom, telegram]
 config: |

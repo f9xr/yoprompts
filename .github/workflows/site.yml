@@ -49,6 +49,16 @@ jobs:
       - name: Check output
         run: python3 scripts/check_site.py _site
 
+      # Once a week, also verify every upstream source URL, represented file,
+      # and declared branch. This runs only on schedule so push and pull request
+      # builds stay offline and fast. A dead source URL fails the job before
+      # the deploy job can run.
+      - name: Check network sources
+        if: github.event_name == 'schedule'
+        run: python3 scripts/check_site.py _site --network
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # A scheduled run refreshes the snapshot above. Commit it only when the
       # file changed, and only after every check passed, so a broken snapshot
       # never reaches main. The bot push does not start a new workflow, so the
