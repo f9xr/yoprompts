@@ -195,15 +195,10 @@
       if (body.split(/\s+/).filter(Boolean).length < 30) { warns.push('Body is very short. Skills usually need a goal, a workflow and rules.'); }
     }
 
-    var risky = [
-      { pattern: /\bsudo\b/, label: 'sudo' },
-      { pattern: /rm\s+-rf\s+[\/\~\*]/, label: 'rm -rf' },
-      { pattern: /chmod\s+777/, label: 'chmod 777' },
-      { pattern: /curl[^\n|]*\|\s*(ba)?sh/, label: 'curl piped into a shell' },
-      { pattern: /wget[^\n|]*\|\s*(ba)?sh/, label: 'wget piped into a shell' }
-    ];
+    // Shared rules from _data/risk_rules.json, loaded as /assets/js/risk-rules.js.
+    var risky = (window.YOP && YOP.riskFindings) ? YOP.riskFindings(text) : [];
     risky.forEach(function (rule) {
-      if (rule.pattern.test(text)) { warns.push('Possible risky command: ' + rule.label + '.'); }
+      warns.push('Possible risky command: ' + rule.label + '.');
     });
 
     return { errors: errors, warns: warns, passed: passed, stats: stats };

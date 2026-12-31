@@ -2,82 +2,33 @@
 
 # A risk grade for every skill, computed when the site is built.
 #
-# The Lab validator (assets/js/lab.js, validateSkill) already flags the command
-# patterns that make a SKILL.md worth reading twice, and the detail-page scan
-# (assets/js/enhancements.js, scanSecurity) checks the same file for network,
-# secret and privilege access. Both run only after someone pastes or opens a
-# file, which is too late to help a reader choosing between two cards. This
-# generator runs the same rule set over every skill document at build time and
-# writes the grade onto the document, so a card, the directory filter and the
-# skill page all read the same verdict.
+# The rules live in _data/risk_rules.json, one shared source for this plugin,
+# the Lab validator (assets/js/lab.js, validateSkill) and the detail-page scan
+# (assets/js/enhancements.js, scanSecurity). The browser reads the same rules
+# through /assets/js/risk-rules.js, generated from that file. Both browser
+# checks run only after someone pastes or opens a file, which is too late to
+# help a reader choosing between two cards. This generator runs the shared rule
+# set over every skill document at build time and writes the grade onto the
+# document, so a card, the directory filter and the skill page all read the
+# same verdict.
 #
 # The scan covers the text the build actually has: the inline skill_file when
 # the entry ships one, otherwise the entry's own summary. The grade says which,
 # because a summary can never be as conclusive as the instructions themselves.
 
+require "json"
+
 module YoPrompts
   module SkillRisk
-    # Same patterns as the Lab validator and the detail-page scan. The level is
-    # what the finding costs the reader: high means the skill asks for
-    # privilege, deletion or secrets; medium means outbound or generated code;
-    # low is reported but does not move the grade on its own.
-    RULES = [
-      { "id" => "sudo",
-        "label" => "sudo",
-        "level" => "high",
-        "pattern" => /\bsudo\b/,
-        "note" => "asks for elevated privileges" },
-      { "id" => "rm-rf",
-        "label" => "rm -rf",
-        "level" => "high",
-        "pattern" => /rm\s+-rf\s+[\/\~\*]/,
-        "note" => "deletes a path recursively" },
-      { "id" => "remove-item-recurse",
-        "label" => "Remove-Item -Recurse",
-        "level" => "high",
-        "pattern" => /Remove-Item[^\n]*-Recurse/i,
-        "note" => "deletes a folder tree in PowerShell" },
-      { "id" => "chmod-777",
-        "label" => "chmod 777",
-        "level" => "high",
-        "pattern" => /chmod\s+777/,
-        "note" => "opens a file or folder to every user" },
-      { "id" => "pipe-shell",
-        "label" => "curl or wget piped into a shell",
-        "level" => "high",
-        "pattern" => /(curl|wget)[^\n|]*\|\s*(ba)?sh/,
-        "note" => "runs a downloaded script without review" },
-      { "id" => "secret",
-        "label" => "hardcoded secret",
-        "level" => "high",
-        "pattern" => /(api[_-]?key|token|secret|password)\s*[:=]\s*["']?[A-Za-z0-9_\-]{16,}/i,
-        "note" => "makes a credential part of the instructions" },
-      { "id" => "ssh",
-        "label" => "SSH or private key material",
-        "level" => "high",
-        "pattern" => /ssh-rsa|BEGIN [A-Z ]*PRIVATE KEY/,
-        "note" => "references key material" },
-      { "id" => "eval",
-        "label" => "eval or exec",
-        "level" => "medium",
-        "pattern" => /\b(eval|exec)\s*\(/,
-        "note" => "builds code from a string at run time" },
-      { "id" => "network",
-        "label" => "network fetch (curl, wget, Invoke-WebRequest)",
-        "level" => "medium",
-        "pattern" => /\b(curl|wget|Invoke-WebRequest)\b/i,
-        "note" => "reaches the network, so it can send whatever it reads" },
-      { "id" => "base64",
-        "label" => "base64 decode",
-        "level" => "medium",
-        "pattern" => /base64\s+(-d|--decode)|atob\(/i,
-        "note" => "unpacks content a reader cannot see in the file" },
-      { "id" => "port",
-        "label" => "local server or port bind",
-        "level" => "low",
-        "pattern" => /\b(localhost|127\.0\.0\.1|0\.0\.0\.0):\d{2,5}\b/,
-        "note" => "opens a local port" }
-    ].freeze
+    # One shared source for the build, the Lab validator and the detail-page
+    # scan. The level is what the finding costs the reader: high means the skill
+    # asks for privilege, deletion or secrets; medium means outbound or
+    # generated code; low is reported but does not move the grade on its own.
+    RULES_PATH = File.expand_path("../_data/risk_rules.json", __dir__)
+    RULES = JSON.parse(File.read(RULES_PATH)).map do |rule|
+      flags = rule["flags"].to_s.include?("i") ? Regexp::IGNORECASE : 0
+      rule.merge("regexp" => Regexp.new(rule["pattern"], flags)).freeze
+    end.freeze
 
     # Tools that widen what the agent can touch beyond reading. Same list the
     # detail-page tool check uses.
@@ -125,7 +76,7 @@ module YoPrompts
 
     def self.findings_in(text)
       RULES.map do |rule|
-        next unless rule["pattern"].match?(text)
+        next unless rule["regexp"].match?(text)
 
         {
           "id" => rule["id"],

@@ -34,6 +34,11 @@ jobs:
       - name: Build
         run: bundle exec jekyll build
 
+      # One rule file feeds the build, the detail-page scan and the Lab. This
+      # runs the same samples through all three and fails if they disagree.
+      - name: Test shared risk rules
+        run: node scripts/test_risk_rules.mjs
+
       # all-urls.txt, llms.txt and llms-full.txt are tracked but not produced by
       # Jekyll, so they silently fell behind whenever a page was added. This
       # recomputes all three from the build just made and fails if any differs

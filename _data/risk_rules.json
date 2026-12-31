@@ -1,0 +1,90 @@
+[
+  {
+    "id": "sudo",
+    "label": "sudo",
+    "level": "high",
+    "pattern": "\\bsudo\\b",
+    "flags": "",
+    "note": "asks for elevated privileges"
+  },
+  {
+    "id": "rm-rf",
+    "label": "rm -rf",
+    "level": "high",
+    "pattern": "rm\\s+-rf\\s+[\\/\\~\\*]",
+    "flags": "",
+    "note": "deletes a path recursively"
+  },
+  {
+    "id": "remove-item-recurse",
+    "label": "Remove-Item -Recurse",
+    "level": "high",
+    "pattern": "Remove-Item[^\\n]*-Recurse",
+    "flags": "i",
+    "note": "deletes a folder tree in PowerShell"
+  },
+  {
+    "id": "chmod-777",
+    "label": "chmod 777",
+    "level": "high",
+    "pattern": "chmod\\s+777",
+    "flags": "",
+    "note": "opens a file or folder to every user"
+  },
+  {
+    "id": "pipe-shell",
+    "label": "curl or wget piped into a shell",
+    "level": "high",
+    "pattern": "(curl|wget)[^\\n|]*\\|\\s*(ba)?sh",
+    "flags": "",
+    "note": "runs a downloaded script without review"
+  },
+  {
+    "id": "secret",
+    "label": "hardcoded secret",
+    "level": "high",
+    "pattern": "(api[_-]?key|token|secret|password)\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-]{16,}",
+    "flags": "i",
+    "note": "makes a credential part of the instructions"
+  },
+  {
+    "id": "ssh",
+    "label": "SSH or private key material",
+    "level": "high",
+    "pattern": "ssh-rsa|BEGIN [A-Z ]*PRIVATE KEY",
+    "flags": "i",
+    "note": "references key material"
+  },
+  {
+    "id": "eval",
+    "label": "eval or exec",
+    "level": "medium",
+    "pattern": "\\b(eval|exec)\\s*\\(",
+    "flags": "",
+    "note": "builds code from a string at run time"
+  },
+  {
+    "id": "network",
+    "label": "network fetch (curl, wget, Invoke-WebRequest)",
+    "level": "medium",
+    "pattern": "\\b(curl|wget|Invoke-WebRequest)\\b",
+    "flags": "i",
+    "note": "reaches the network, so it can send whatever it reads"
+  },
+  {
+    "id": "base64",
+    "label": "base64 decode",
+    "level": "medium",
+    "pattern": "base64\\s+(-d|--decode)|atob\\(",
+    "flags": "i",
+    "note": "unpacks content a reader cannot see in the file"
+  },
+  {
+    "id": "port",
+    "label": "local server or port bind",
+    "level": "low",
+    "pattern": "\\b(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0):\\d{2,5}\\b",
+    "flags": "",
+    "note": "opens a local port"
+  }
+]

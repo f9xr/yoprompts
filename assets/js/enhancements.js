@@ -636,17 +636,9 @@
 
     function scanSecurity() {
       var text = source();
-      var checks = [
-        { label: 'Network fetch (curl/wget)', test: /\b(curl|wget|Invoke-WebRequest)\b/i, level: 'warn' },
-        { label: 'Privilege escalation (sudo)', test: /\bsudo\b/i, level: 'high' },
-        { label: 'Destructive delete (rm -rf)', test: /rm\s+-rf|Remove-Item[^\n]*-Recurse/i, level: 'high' },
-        { label: 'Remote code (eval/exec)', test: /\b(eval|exec)\s*\(/i, level: 'warn' },
-        { label: 'Hardcoded secret pattern', test: /(api[_-]?key|token|secret|password)\s*[:=]\s*['"]?[A-Za-z0-9_\-]{16,}/i, level: 'high' },
-        { label: 'Local server / port bind', test: /\b(localhost|127\.0\.0\.1|0\.0\.0\.0):\d{2,5}\b/i, level: 'warn' },
-        { label: 'Base64 decode', test: /base64\s+(-d|--decode)|atob\(/i, level: 'warn' },
-        { label: 'SSH / key material', test: /ssh-rsa|BEGIN [A-Z ]*PRIVATE KEY/i, level: 'high' }
-      ];
-      var findings = checks.filter(function (check) { return check.test.test(text); });
+      // The rules live in _data/risk_rules.json and reach the browser through
+      // /assets/js/risk-rules.js, the same file the build and the Lab read.
+      var findings = (window.YOP && YOP.riskFindings) ? YOP.riskFindings(text) : [];
       var output = document.querySelector('[data-security-scan]');
       if (!output) { return; }
       if (!findings.length) {
